@@ -96,6 +96,13 @@
         "TWITCH_CLIENT_SECRET",
         "YOUTUBE_API_KEY"
       ]
+    },
+    "XbFoundry": {
+      "variables": [],
+      "actions_secrets": [
+        "GH_BOT_TOKEN"
+      ],
+      "dependabot_secrets": []
     }
   }
 }
