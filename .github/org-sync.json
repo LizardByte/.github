@@ -417,7 +417,8 @@
         "from_source": "DOCKER_HUB_USERNAME",
         "organizations": [
           "SunshineStream",
-          "Themerr"
+          "Themerr",
+          "XbFoundry"
         ]
       },
       {
@@ -425,7 +426,8 @@
         "from_source": "GH_BOT_NAME",
         "organizations": [
           "SunshineStream",
-          "Themerr"
+          "Themerr",
+          "XbFoundry"
         ]
       }
     ],
@@ -563,7 +565,8 @@
         "value_env": "DOCKER_HUB_ACCESS_TOKEN",
         "organizations": [
           "SunshineStream",
-          "Themerr"
+          "Themerr",
+          "XbFoundry"
         ]
       },
       {
@@ -572,7 +575,8 @@
         "value_env": "DOCKER_HUB_PASSWORD",
         "organizations": [
           "SunshineStream",
-          "Themerr"
+          "Themerr",
+          "XbFoundry"
         ]
       },
       {
