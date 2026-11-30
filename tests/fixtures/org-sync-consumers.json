@@ -98,8 +98,13 @@
       ]
     },
     "XbFoundry": {
-      "variables": [],
+      "variables": [
+        "DOCKER_HUB_USERNAME",
+        "GH_BOT_NAME"
+      ],
       "actions_secrets": [
+        "DOCKER_HUB_ACCESS_TOKEN",
+        "DOCKER_HUB_PASSWORD",
         "GH_BOT_TOKEN"
       ],
       "dependabot_secrets": []
