@@ -1281,6 +1281,8 @@ test('resolves existing consumer entry points through all split presets', async 
     assert.deepEqual(config.customDatasources, renovateConfig.customDatasources);
     assert.equal(config.ansible?.enabled, true);
     assert.equal(config['ansible-galaxy']?.enabled, true);
+    assert.equal(config.dependencyDashboard?.enabled, true);
+    assert.deepEqual(config.dependencyDashboard?.labels, ['dependencies']);
     assert.equal(config.timezone, 'America/New_York');
     assert.equal(config.forkProcessing, inputConfig.forkProcessing);
   }
