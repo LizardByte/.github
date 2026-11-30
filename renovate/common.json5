@@ -10,10 +10,10 @@
     "third-party/sphinx-csharp",  // Themerr
   ],
   "configMigration": true,  // allow renovate to open PRs to update config
-  "dependencyDashboard": true,  // Creates an issue with a "dashboard" of dependencies
-  "dependencyDashboardLabels": [
-    "dependencies"
-  ],
+  "dependencyDashboard": {
+    "enabled": true,  // Creates an issue with a "dashboard" of dependencies
+    "labels": ["dependencies"],
+  },
   "labels": [
     "dependencies",
     "{{categories}}"
