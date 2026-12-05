@@ -705,7 +705,7 @@ jobs:
               --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace,readonly" \
               --workdir /workspace "$image" xargs -0 namcap --)
           printf '%s\n' "$report"
-          if grep -qE '^PKGBUILD( \([^)]*\))? E:' <<< "$report"; then
+          if grep -qE '^PKGBUILD( \([^)]*\))? [EW]:' <<< "$report"; then
             exit 1
           fi
 
