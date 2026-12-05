@@ -82,6 +82,19 @@ test('CPM maintenance delegates profile and organization selection to the shared
   assert.equal(source.match(/if:.*needs.setup-matrix.outputs.has-repositories == 'true'/g).length, 2);
 });
 
+test('CPM maintenance fetches the upstream release asset once and shares it across repository jobs', () => {
+  const source = readFileSync('.github/workflows/__update-cpm-cmake.yml', 'utf8').replaceAll('\r\n', '\n');
+  const [, downloadAndUpdate] = source.split('\n  download-cpm-cmake:\n');
+  assert.ok(downloadAndUpdate, 'A dedicated job must fetch the upstream release');
+  const [download, update] = downloadAndUpdate.split('\n  update-cpm-cmake:\n');
+  assert.match(download, /uses: robinraju\/release-downloader@/);
+  assert.match(download, /releaseId: \$\{\{ steps\.release\.outputs\.id \}\}/);
+  assert.match(download, /uses: actions\/upload-artifact@.*\n\s+with:\n\s+name: cpm-release/);
+  assert.match(update, /needs:\n\s+- setup-matrix\n\s+- download-cpm-cmake/);
+  assert.match(update, /uses: actions\/download-artifact@.*\n\s+with:\n\s+name: cpm-release/);
+  assert.doesNotMatch(update, /release-downloader|\bcurl\b/);
+});
+
 test('workflow automation contains no repository-topic API calls or legacy profile guidance', () => {
   for (const file of readdirSync('.github/workflows').filter(file => file.endsWith('.yml'))) {
     const source = readFileSync(`.github/workflows/${file}`, 'utf8');
