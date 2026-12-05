@@ -146,12 +146,14 @@ of the repository. The following table shows the labels and the corresponding te
 | `docker`                           | hadolint                 |
 | `github-action`, `github-workflow` | actionlint               |
 | `jupyter`, `python`                | flake8                   |
+| `PKGBUILD`                         | shellcheck, namcap       |
 | `PowerShell`                       | PSScriptAnalyzer         |
 | `rust`                             | rustfmt                  |
 | `shell`                            | shellcheck               |
 | `yaml`                             | yamllint                 |
 
 Projects may have additional checks, `eslint` for example, depending on the project's requirements.
+The shared workflow runs namcap on x64 Linux runners.
 
 #### Unit Testing
 We strive to have comprehensive unit tests for our projects, but this is still a work in progress for some projects.
