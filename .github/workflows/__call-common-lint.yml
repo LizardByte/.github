@@ -685,9 +685,8 @@ jobs:
           echo '::add-matcher::.github/matchers/shellcheck-gcc.json'
           trap 'echo "::remove-matcher owner=shellcheck-gcc::"' EXIT
           # makepkg consumes the recipe variables, supplies its own variables, and stops on command failures.
-          # Recipes also write literal substitutions into generated metadata such as pkg-config files.
           git ls-files -z -- ':(glob)**/PKGBUILD' |
-            xargs -0 shellcheck --shell=bash --format=gcc --exclude=SC2016,SC2034,SC2154,SC2164 --
+            xargs -0 shellcheck --shell=bash --format=gcc --exclude=SC2034,SC2154,SC2164 --
 
       - name: PKGBUILD - namcap
         if: always() && steps.pkgbuild_files.outputs.found == 'true' && runner.os == 'Linux' && runner.arch == 'X64'
