@@ -37,9 +37,8 @@ Central stale-issue, license-year, CPM, and Pinact workflows read `organizations
 Repository matrices use qualified identities so matching names in different orgs remain distinct. Public
 maintenance matrices exclude private and archived repositories; license updates also exclude forks. CPM
 continues to select the `cpm` custom-property profile. Manual stale/CPM dispatches preview their matrices.
-The build-deps updater uses explicit `owner/repository` choices, which must be updated after a transfer;
-dependency releases still come from `LizardByte/build-deps`. Pinact accepts qualified repo names
-or unambiguous short names and preserves shared `master` references across all registered orgs.
+Pinact accepts qualified repo names or unambiguous short names and preserves shared `master` references across all
+registered orgs.
 
 The GitLab mirror reads all registered orgs, including private, archived, and forked source repositories.
 Repositories excluded from it are listed as qualified `owner/repository` names in
