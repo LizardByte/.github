@@ -72,6 +72,28 @@ function isRecent(timestamp, now, graceMs) {
   return Number.isFinite(time) && now - time < graceMs;
 }
 
+function packageRetentionReason(packageData, repository, releaseTagsByRepository, now, graceMs) {
+  if (!packageData.identifier_perm && !packageData.slug_perm) {
+    return 'missing Cloudsmith identifier';
+  }
+  if (packageData.is_deleteable === false) {
+    return 'not deleteable';
+  }
+  if (hasCloudsmithTag(packageData, 'latest')) {
+    return 'latest package for target';
+  }
+  if (isRecent(packageData.uploaded_at, now, graceMs)) {
+    return 'within publish grace period';
+  }
+
+  const tags = releaseTagsByRepository.get(repository);
+  if (!tags) {
+    throw new Error(`Missing GitHub release inventory for ${repository}`);
+  }
+  return packageMatchesRelease(packageData.version_orig ?? packageData.version, tags)
+    ? 'published GitHub release' : undefined;
+}
+
 /**
  * Build a fail-closed Cloudsmith cleanup plan.
  *
@@ -105,22 +127,8 @@ export function planCloudsmithCleanup({
       reason = 'unknown GitHub repository';
     } else if (!repository) {
       reason = 'ambiguous GitHub repository';
-    } else if (!packageData.identifier_perm && !packageData.slug_perm) {
-      reason = 'missing Cloudsmith identifier';
-    } else if (packageData.is_deleteable === false) {
-      reason = 'not deleteable';
-    } else if (hasCloudsmithTag(packageData, 'latest')) {
-      reason = 'latest package for target';
-    } else if (isRecent(packageData.uploaded_at, now, graceMs)) {
-      reason = 'within publish grace period';
     } else {
-      const tags = releaseTagsByRepository.get(repository);
-      if (!tags) {
-        throw new Error(`Missing GitHub release inventory for ${repository}`);
-      }
-      if (packageMatchesRelease(packageData.version_orig ?? packageData.version, tags)) {
-        reason = 'published GitHub release';
-      }
+      reason = packageRetentionReason(packageData, repository, releaseTagsByRepository, now, graceMs);
     }
 
     const item = {package: packageData, repository, reason};
