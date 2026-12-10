@@ -19,8 +19,7 @@ export async function discoverRepositories(github, organizations, {
 } = {}) {
   const repositories = new Map();
   await forEachSequential(organizations, async organization => {
-    const options = github.rest.repos.listForOrg.endpoint.merge({org: organization, per_page: 100});
-    const repos = await github.paginate(options);
+    const repos = await github.paginate(github.rest.repos.listForOrg, {org: organization, per_page: 100});
     for (const repo of repos) {
       if (!Number.isSafeInteger(repo.id) || repo.id <= 0 ||
         repo.owner?.login?.toLowerCase() !== organization.toLowerCase() ||

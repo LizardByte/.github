@@ -14,8 +14,12 @@ function repo(owner, name, id, extra = {}) {
 function client(repos, values = {}) {
   const calls = [];
   return {calls, github: {
-    rest: {repos: {listForOrg: {endpoint: {merge: options => options}}}},
-    paginate: async options => { calls.push(options); return repos.filter(r => r.owner.login === options.org); },
+    rest: {repos: {listForOrg: 'repos'}},
+    paginate: async (route, options) => {
+      assert.equal(route, 'repos');
+      calls.push(options);
+      return repos.filter(r => r.owner.login === options.org);
+    },
     request: async (route, coordinates) => {
       assert.equal(route, 'GET /repos/{owner}/{repo}/properties/values');
       const value = values[`${coordinates.owner}/${coordinates.repo}`];
