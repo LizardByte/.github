@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {setImmediate} from 'node:timers/promises';
 import test from 'node:test';
 import {createCleanupRuntime} from '../.github/scripts/cleanup-runtime.mjs';
@@ -61,9 +62,9 @@ test('planCloudsmithCleanup retains releases, latest targets, recent and unknown
   ];
   const plan = planCloudsmithCleanup({
     packages,
-    repositories: [{name: 'Sunshine'}],
+    repositoriesByName: new Map([['sunshine', [githubRepository('SunshineStream', 'Sunshine', 1)]]]),
     releaseTagsByRepository: new Map([
-      ['sunshine', new Set(['v2026.516.143833'])],
+      ['SunshineStream/Sunshine', new Set(['v2026.516.143833'])],
     ]),
     now,
   });
@@ -74,7 +75,7 @@ test('planCloudsmithCleanup retains releases, latest targets, recent and unknown
   assert.deepEqual(plan.remove.map(({package: item}) => item.identifier_perm), ['stale']);
 });
 
-test('Cloudsmith cleanup collects all pages and processes releases and deletions sequentially', async (t) => {
+test('Cloudsmith cleanup follows transfers across the registry and keeps ambiguous packages', async (t) => {
   const pages = [];
   const deletions = [];
   t.mock.method(globalThis, 'fetch', async (input, options) => {
@@ -88,38 +89,57 @@ test('Cloudsmith cleanup collects all pages and processes releases and deletions
     const page = Number(new URL(input).searchParams.get('page'));
     pages.push(page);
     const packages = page === 1 ? Array.from({length: 100}, (_, index) => ({
-      name: 'sunshine', version: '1.0.0', identifier_perm: `release-${index}`,
+      name: 'sunshine', version: '2026.1209.32134-r0', identifier_perm: `release-${index}`,
     })) : [
+      {name: 'sunshine', version: 'old-build', identifier_perm: 'stale-sunshine'},
       {name: 'beta', version: 'old-build', identifier_perm: 'stale-1'},
       {name: 'beta', version: 'old-build', identifier_perm: 'stale-2'},
+      {name: 'shared', version: 'old-build', identifier_perm: 'ambiguous'},
+      {name: 'unknown', version: 'old-build', identifier_perm: 'unknown'},
     ];
     return Response.json(packages, {headers: {'x-pagination-pagetotal': '2'}});
   });
   const events = [];
+  const organizations = [];
+  const repositories = [
+    githubRepository('SunshineStream', 'Sunshine', 1),
+    githubRepository('LizardByte', 'Beta', 2),
+    githubRepository('LizardByte', 'Shared', 3),
+    githubRepository('SunshineStream', 'shared', 4),
+  ];
   const github = {
     rest: {repos: {listForOrg: 'repos', listReleases: 'releases'}},
     async paginate(route, options) {
       if (route === 'repos') {
-        return [{name: 'Sunshine'}, {name: 'Beta'}];
+        organizations.push(options.org);
+        assert.equal(options.per_page, 100);
+        return repositories.filter(({owner}) => owner.login === options.org);
       }
-      events.push(`start ${options.repo}`);
+      const fullName = `${options.owner}/${options.repo}`;
+      events.push(`start ${fullName}`);
       await setImmediate();
-      events.push(`end ${options.repo}`);
-      return [{tag_name: 'v1.0.0', draft: false}];
+      events.push(`end ${fullName}`);
+      return fullName === 'SunshineStream/Sunshine' ? [{tag_name: 'v2026.1209.32134', draft: false}] : [];
     },
   };
-  const summary = {
-    addHeading() { return this; },
-    addTable() { return this; },
-    async write() {},
-  };
-  const result = await cleanupCloudsmith({
-    github, core: {info() {}, warning() {}, summary}, token: 'token', dryRun: false,
-  });
+  const warnings = [];
+  const core = summaryCore();
+  core.warning = (message) => warnings.push(message);
+  const result = await cleanupCloudsmith({github, core, token: 'token', dryRun: false});
   assert.deepEqual(pages, [1, 2]);
-  assert.deepEqual(events, ['start Sunshine', 'end Sunshine', 'start Beta', 'end Beta']);
-  assert.deepEqual(deletions, ['start stale-1', 'end stale-1', 'start stale-2', 'end stale-2']);
-  assert.deepEqual(result, {scanned: 102, retained: 100, selected: 2});
+  assert.deepEqual(organizations, JSON.parse(readFileSync('organizations.json', 'utf8')));
+  assert.deepEqual(events, [
+    'start SunshineStream/Sunshine', 'end SunshineStream/Sunshine', 'start LizardByte/Beta', 'end LizardByte/Beta',
+  ]);
+  assert.deepEqual(deletions, [
+    'start stale-sunshine', 'end stale-sunshine', 'start stale-1', 'end stale-1', 'start stale-2', 'end stale-2',
+  ]);
+  assert.deepEqual(result, {scanned: 105, retained: 102, selected: 3});
+  assert.deepEqual(warnings, [
+    'Keeping shared old-build (): ambiguous GitHub repository.',
+    'Keeping unknown old-build (): unknown GitHub repository.',
+  ]);
+  assert.equal(summaryRows(core)['Unknown package names'], '1');
 });
 
 function summaryCore() {
@@ -132,7 +152,7 @@ function summaryCore() {
   return {info() {}, warning() {}, summary};
 }
 
-test('Cloudsmith cleanup stops before deletion if loading release tags fails', async (t) => {
+test('Cloudsmith cleanup stops before deletion if a transferred repository cannot list releases', async (t) => {
   t.mock.method(globalThis, 'fetch', async (input, options) => {
     assert.notEqual(options.method, 'DELETE');
     return Response.json([
@@ -142,28 +162,40 @@ test('Cloudsmith cleanup stops before deletion if loading release tags fails', a
   });
   const releases = [];
   const failure = new Error('GitHub unavailable');
+  const repositories = [githubRepository('LizardByte', 'Alpha', 1), githubRepository('SunshineStream', 'Beta', 2)];
   const github = {
     rest: {repos: {listForOrg: 'repos', listReleases: 'releases'}},
     async paginate(route, options) {
       if (route === 'repos') {
-        return [{name: 'Alpha'}, {name: 'Beta'}];
+        return repositories.filter(({owner}) => owner.login === options.org);
       }
-      releases.push(options.repo);
-      throw failure;
+      releases.push(`${options.owner}/${options.repo}`);
+      if (options.owner === 'SunshineStream') {
+        throw failure;
+      }
+      return [];
     },
   };
   const core = summaryCore();
-  await assert.rejects(cleanupCloudsmith({github, core, token: 'token', dryRun: false}), failure);
-  assert.deepEqual(releases, ['Alpha']);
-  assert.equal(core.summary.writes, 1);
-  assert.equal(Object.fromEntries(core.summary.rows.map(([label, value]) => [label.data, value.data]))
-    ['Packages deleted'], '0');
+  await assert.rejects(cleanupCloudsmith({
+    github, core, token: 'token', dryRun: false, organizations: ['LizardByte', 'SunshineStream'],
+  }), failure);
+  assert.deepEqual(releases, ['LizardByte/Alpha', 'SunshineStream/Beta']);
+  const summary = summaryRows(core);
+  assert.equal(summary['Inventory scan'], 'Partial');
+  assert.equal(summary['Packages deleted'], '0');
 });
+
+function githubRepository(owner, name, id) {
+  return {name, id, owner: {login: owner}, full_name: `${owner}/${name}`};
+}
 
 function cleanupGithub() {
   return {
     rest: {repos: {listForOrg: 'repos', listReleases: 'releases'}},
-    async paginate(route) { return route === 'repos' ? [{name: 'Alpha'}] : []; },
+    async paginate(route, options) {
+      return route === 'repos' && options.org === 'LizardByte' ? [githubRepository('LizardByte', 'Alpha', 1)] : [];
+    },
   };
 }
 

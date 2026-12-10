@@ -1,5 +1,6 @@
 import {forEachSequential} from './async-iteration.mjs';
 import {CleanupStopped, createCleanupRuntime} from './cleanup-runtime.mjs';
+import {discoverRepositories, readOrganizations} from './organization-repositories.mjs';
 
 const CLOUDSMITH_API = 'https://api.cloudsmith.io/v1';
 const DEFAULT_GRACE_MS = 24 * 60 * 60 * 1000;
@@ -74,36 +75,36 @@ function isRecent(timestamp, now, graceMs) {
 /**
  * Build a fail-closed Cloudsmith cleanup plan.
  *
- * Package names map case-insensitively to GitHub repository names. Unknown
- * package names and packages which Cloudsmith cannot currently delete are kept.
+ * Package names map case-insensitively to a single GitHub repository. Packages
+ * with unknown or ambiguous names and packages Cloudsmith cannot delete are kept.
  *
  * @param {object} options Planning options.
  * @param {Array<object>} options.packages Cloudsmith packages.
- * @param {Array<object>} options.repositories GitHub repositories.
- * @param {Map<string, Set<string>>} options.releaseTagsByRepository Tags keyed by lower-case repo name.
+ * @param {Map<string, Array<object>>} options.repositoriesByName Repositories grouped by lower-case name.
+ * @param {Map<string, Set<string>>} options.releaseTagsByRepository Tags keyed by full repository name.
  * @param {number} [options.now] Current time in milliseconds.
  * @param {number} [options.graceMs] New-package grace period.
  * @returns {{keep: Array<object>, remove: Array<object>}} Cleanup plan.
  */
 export function planCloudsmithCleanup({
   packages,
-  repositories,
+  repositoriesByName,
   releaseTagsByRepository,
   now = Date.now(),
   graceMs = DEFAULT_GRACE_MS,
 }) {
-  const repositoryNames = new Map(
-    repositories.map((repository) => [repository.name.toLowerCase(), repository.name]),
-  );
   const plan = {keep: [], remove: []};
 
   for (const packageData of packages) {
     const packageName = String(packageData.name ?? '');
-    const repositoryName = repositoryNames.get(packageName.toLowerCase());
+    const matches = repositoriesByName.get(packageName.toLowerCase()) ?? [];
+    const repository = matches.length === 1 ? matches[0].full_name : undefined;
     let reason;
 
-    if (!repositoryName) {
+    if (matches.length === 0) {
       reason = 'unknown GitHub repository';
+    } else if (!repository) {
+      reason = 'ambiguous GitHub repository';
     } else if (!packageData.identifier_perm && !packageData.slug_perm) {
       reason = 'missing Cloudsmith identifier';
     } else if (packageData.is_deleteable === false) {
@@ -113,13 +114,16 @@ export function planCloudsmithCleanup({
     } else if (isRecent(packageData.uploaded_at, now, graceMs)) {
       reason = 'within publish grace period';
     } else {
-      const tags = releaseTagsByRepository.get(repositoryName.toLowerCase()) ?? new Set();
+      const tags = releaseTagsByRepository.get(repository);
+      if (!tags) {
+        throw new Error(`Missing GitHub release inventory for ${repository}`);
+      }
       if (packageMatchesRelease(packageData.version_orig ?? packageData.version, tags)) {
         reason = 'published GitHub release';
       }
     }
 
-    const item = {package: packageData, repository: repositoryName, reason};
+    const item = {package: packageData, repository, reason};
     if (reason) {
       plan.keep.push(item);
     } else {
@@ -180,23 +184,15 @@ async function deleteCloudsmithPackage({owner, repository, token, identifier}, r
   }
 }
 
-async function loadRepositories(github, organization) {
-  return github.paginate(github.rest.repos.listForOrg, {
-    org: organization,
-    per_page: 100,
-    type: 'all',
-  });
-}
-
-async function loadReleaseTags(github, organization, repositoryNames) {
+async function loadReleaseTags(github, repositories) {
   const tagsByRepository = new Map();
-  await forEachSequential(repositoryNames, async (repository) => {
+  await forEachSequential(repositories, async (repository) => {
     const releases = await github.paginate(github.rest.repos.listReleases, {
-      owner: organization,
-      repo: repository,
+      owner: repository.owner.login,
+      repo: repository.name,
       per_page: 100,
     });
-    tagsByRepository.set(repository.toLowerCase(), publishedReleaseTags(releases));
+    tagsByRepository.set(repository.full_name, publishedReleaseTags(releases));
   });
   return tagsByRepository;
 }
@@ -231,9 +227,10 @@ async function writeCloudsmithSummary({core, owner, repository, dryRun, counts, 
 }
 
 /**
- * Clean a Cloudsmith repository against the organization's published releases.
+ * Clean a Cloudsmith repository against the registered organizations' published releases.
  *
  * @param {object} options Runtime dependencies and settings.
+ * @param {Array<string>} [options.organizations] GitHub organizations to inventory.
  * @returns {Promise<object>} Cleanup counts.
  */
 export async function cleanupCloudsmith({
@@ -241,7 +238,7 @@ export async function cleanupCloudsmith({
   core,
   token,
   dryRun,
-  organization = 'LizardByte',
+  organizations,
   owner = 'lizardbyte',
   repository = 'beta',
   runtime = createCleanupRuntime(),
@@ -253,25 +250,26 @@ export async function cleanupCloudsmith({
   try {
     await runtime.run(async () => {
       const api = runtime.github(github);
+      const githubOrganizations = organizations ?? readOrganizations();
       const [packages, repositories] = await Promise.all([
         listCloudsmithPackages({owner, repository, token}, runtime.fetch),
-        loadRepositories(api, organization),
+        discoverRepositories(api, githubOrganizations, {includeArchived: true, includePrivate: true}),
       ]);
       counts.scanned = packages.length;
-      const knownNames = new Set(repositories.map(({name}) => name.toLowerCase()));
-      progress.unknownNames = new Set(packages.map(({name}) => String(name).toLowerCase())
-        .filter((name) => !knownNames.has(name))).size;
-      const matchedRepositories = new Set(packages.map(({name}) => repositories.find(
-        (repositoryData) => repositoryData.name.toLowerCase() === String(name).toLowerCase(),
-      )?.name).filter(Boolean));
-      const releaseTagsByRepository = await loadReleaseTags(api, organization, [...matchedRepositories]);
+      const repositoriesByName = Map.groupBy(repositories, ({name}) => name.toLowerCase());
+      const packageNames = [...new Set(packages.map(({name}) => String(name ?? '').toLowerCase()))];
+      progress.unknownNames = packageNames.filter((name) => !repositoriesByName.has(name)).length;
+      const matchedRepositories = packageNames.map((name) => repositoriesByName.get(name))
+        .filter((matches) => matches?.length === 1)
+        .map(([repository]) => repository);
+      const releaseTagsByRepository = await loadReleaseTags(api, matchedRepositories);
       runtime.check();
-      const plan = planCloudsmithCleanup({packages, repositories, releaseTagsByRepository});
+      const plan = planCloudsmithCleanup({packages, repositoriesByName, releaseTagsByRepository});
       counts.retained = plan.keep.length;
       counts.selected = plan.remove.length;
       inventoryComplete = true;
-      for (const {package: packageData, reason} of plan.keep) {
-        if (reason === 'unknown GitHub repository') {
+      for (const {package: packageData, repository, reason} of plan.keep) {
+        if (!repository) {
           core.warning(`Keeping ${packageLabel(packageData)}: ${reason}.`);
         }
       }
