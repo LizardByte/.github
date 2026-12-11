@@ -17,7 +17,6 @@
 <div align="center">
 [
   <a href="#-projects">Projects</a> •
-  <a href="#explore-our-projects">Organizations</a> •
   <a href="#-donate">Donate</a> •
   <a href="#-social">Social</a> •
   <a href="#-support">Support</a> •
