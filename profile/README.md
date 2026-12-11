@@ -71,11 +71,39 @@
 
 ## Organizations
 
-- [<img src="https://github.com/KokoStreamTV.png?size=64" alt="" width="32" height="32"> KokoStreamTV](https://github.com/KokoStreamTV)
-- [<img src="https://github.com/LizardByte-infrastructure.png?size=64" alt="" width="32" height="32"> LizardByte-infrastructure](https://github.com/LizardByte-infrastructure)
-- [<img src="https://github.com/SunshineStream.png?size=64" alt="" width="32" height="32"> SunshineStream](https://github.com/SunshineStream)
-- [<img src="https://github.com/Themerr.png?size=64" alt="" width="32" height="32"> Themerr](https://github.com/Themerr)
-- [<img src="https://github.com/XbFoundry.png?size=64" alt="" width="32" height="32"> XbFoundry](https://github.com/XbFoundry)
+<table align="center" role="presentation">
+  <tbody>
+    <tr>
+      <td align="center" colspan="2">
+        <a href="https://github.com/KokoStreamTV"><img
+          src="https://github.com/KokoStreamTV.png?size=96" alt="" width="48" height="48"
+        ><br>Koko</a>
+      </td>
+      <td align="center" colspan="2">
+        <a href="https://github.com/SunshineStream"><img
+          src="https://github.com/SunshineStream.png?size=96" alt="" width="48" height="48"
+        ><br>Sunshine</a>
+      </td>
+      <td align="center" colspan="2">
+        <a href="https://github.com/Themerr"><img
+          src="https://github.com/Themerr.png?size=96" alt="" width="48" height="48"
+        ><br>Themerr</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" colspan="3">
+        <a href="https://github.com/XbFoundry"><img
+          src="https://github.com/XbFoundry.png?size=96" alt="" width="48" height="48"
+        ><br>XbFoundry</a>
+      </td>
+      <td align="center" colspan="3">
+        <a href="https://github.com/LizardByte-infrastructure"><img
+          src="https://github.com/LizardByte-infrastructure.png?size=96" alt="" width="48" height="48"
+        ><br>Infrastructure</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## 🛒 Shop
 
