@@ -11,13 +11,13 @@
 <div align="center">
   <a href="https://app.lizardbyte.dev"><img src="https://img.shields.io/static/v1?style=for-the-badge&label=lizardbyte&message=visit+site&color=success&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAADKAAAAygFrAxSyAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAArJJREFUSImt1U1oXUUYBuDn3uZi8GfR2LgQwRaLaRS6aVGhJaVuAhEUQ1CQWlwqdmcRFBR3LtzqStGim4IFiQaKUBe1/qAgWkVDrTVZaM0tCRgbm7T3zIyLnpv7c869acAXvsWcec/7znzzfTP0Q/KM4IKGFVe9J7m1L39TSPYJoobkqmRV8q+3Nysz0HMmMyGpiLTFI6XcP+2TTAnqat5xp8WNDVjqEie2flzHRU+LjomqEtY8a9Yeo5ag2mdv74oWugxeL/CiV0XVNs7dBhxuTl83SIZlpjQckFRAxd8yrwjk8YOtjneIz9ku2NnGacbW1jqT/aJpyZCIVTOSx1Vkos+kfGXJjIrUYbDFC0IhjQHTLVLwvWuSNckVyYpk2VP5zmoWRZckdc91iM+bNCe6IDkvOSeZNetnU+20qmCkcJjJGPjHbWJeSUGtLTXjovcFFUEmeEO0w6hR9zvRaRB9UWJwUFKz6t627yOSinnPSz4R3SK6Ipi0y4tGzStBxartMtOi3V1GJ0VJNJGP65Lzgv35uIHHjDhZJtwyaGLZTg27JS+L9pT0QGcER9znrX7inQZN/GVYclE0sF5BxThtl4OFqvrWIclLom2CjzQcLRrMGVSzItrSZwcLoo9F5/LbakgwIXqgi3esaLBgh2t+3zBFNxaXi3dRplHSPJuLVmoXi3fRXf4Q/bSBwIcYs2bIkkGZe0RHRPW8AAiSzGvFFMGvHpScEdV6mJyw15N5C7Zwyu2qDssMS2aM+6rcAH7xkORNYb1kUx7Nm/NH0RnB1+qOe0Iok+lt0MRZd2gYdNklN7lZ1aeivV09MeNhjxbK9oYMuvGlQ5IPShrvgHGfd9P7vWjlyHyDsnPZVkbv/aL1wpjfRGe7xJetOv3/GFQkwaTMKUEm+k4wYfL6G9yN/wCZz5LykptUmAAAAABJRU5ErkJggg==" alt="LizardByte"></a>
   <a href="https://app.lizardbyte.dev/dashboard/"><img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fapp.lizardbyte.dev%2Fdashboard%2Fshields%2Fgithub%2Fstars.json&logo=github&style=for-the-badge&cacheSeconds=3600" alt="GitHub stars across LizardByte organizations"></a>
-  <a href="#organizations"><img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fapp.lizardbyte.dev%2Fdashboard%2Fshields%2Fgithub%2Ffollowers.json&logo=github&style=for-the-badge&cacheSeconds=3600" alt="GitHub followers across LizardByte organizations"></a>
+  <a href="#explore-our-projects"><img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fapp.lizardbyte.dev%2Fdashboard%2Fshields%2Fgithub%2Ffollowers.json&logo=github&style=for-the-badge&cacheSeconds=3600" alt="GitHub followers across LizardByte organizations"></a>
 </div>
 
 <div align="center">
 [
   <a href="#-projects">Projects</a> •
-  <a href="#organizations">Organizations</a> •
+  <a href="#explore-our-projects">Organizations</a> •
   <a href="#-donate">Donate</a> •
   <a href="#-social">Social</a> •
   <a href="#-support">Support</a> •
@@ -59,51 +59,68 @@
 
 ### Explore our projects
 
-| Area              | Projects                                                                                                                                                                                                                                                                        |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Game streaming    | [Sunshine](https://github.com/SunshineStream/Sunshine) · [awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) · [GameDB](https://github.com/LizardByte/GameDB) · [PresetDB](https://github.com/LizardByte/PresetDB)                                           |
-| Media servers     | [ThemerrDB](https://github.com/Themerr/ThemerrDB) · [Themerr](https://github.com/Themerr/Themerr)                                                                                                                                                                                   |
-| Libraries         | [libvirtualhid](https://github.com/LizardByte/libvirtualhid) · [libdisplaydevice](https://github.com/LizardByte/libdisplaydevice) · [tray](https://github.com/LizardByte/tray) · [gamepad-helper](https://github.com/LizardByte/gamepad-helper)                                 |
-| Developer tooling | [actions](https://github.com/LizardByte/actions) · [copr-ci](https://github.com/LizardByte/copr-ci) · [dockle](https://github.com/LizardByte/dockle) · [pacman-repo-builder](https://github.com/LizardByte/pacman-repo-builder)                                                 |
-| Packages          | [Package archive](https://github.com/LizardByte/packages) · [Homebrew tap](https://github.com/LizardByte/homebrew-homebrew) · [Pacman repository](https://github.com/LizardByte/pacman-repo) · [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo) |
+#### [<img src="https://github.com/LizardByte.png?size=72" alt="" width="36" height="36" align="middle"> LizardByte](https://github.com/LizardByte)
 
-[Browse all LizardByte repositories](https://github.com/orgs/LizardByte/repositories)
+Shared libraries, development tools, and packages for LizardByte projects.
 
-## Organizations
+- **Game streaming resources** · [GameDB](https://github.com/LizardByte/GameDB) ·
+  [PresetDB](https://github.com/LizardByte/PresetDB)
+- **Libraries** · [libvirtualhid](https://github.com/LizardByte/libvirtualhid) ·
+  [libdisplaydevice](https://github.com/LizardByte/libdisplaydevice) ·
+  [libvirtualdisplay](https://github.com/LizardByte/libvirtualdisplay) ·
+  [tray](https://github.com/LizardByte/tray) · [gamepad-helper](https://github.com/LizardByte/gamepad-helper)
+- **Developer tooling** · [actions](https://github.com/LizardByte/actions) ·
+  [copr-ci](https://github.com/LizardByte/copr-ci) · [dockle](https://github.com/LizardByte/dockle) ·
+  [pacman-repo-builder](https://github.com/LizardByte/pacman-repo-builder)
+- **Packages** · [Package archive](https://github.com/LizardByte/packages) ·
+  [Homebrew tap](https://github.com/LizardByte/homebrew-homebrew) ·
+  [Pacman repository](https://github.com/LizardByte/pacman-repo) ·
+  [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo)
 
-<table align="center" role="presentation">
-  <tbody>
-    <tr>
-      <td align="center" colspan="2">
-        <a href="https://github.com/KokoStreamTV"><img
-          src="https://github.com/KokoStreamTV.png?size=96" alt="" width="48" height="48"
-        ><br>Koko</a>
-      </td>
-      <td align="center" colspan="2">
-        <a href="https://github.com/SunshineStream"><img
-          src="https://github.com/SunshineStream.png?size=96" alt="" width="48" height="48"
-        ><br>Sunshine</a>
-      </td>
-      <td align="center" colspan="2">
-        <a href="https://github.com/Themerr"><img
-          src="https://github.com/Themerr.png?size=96" alt="" width="48" height="48"
-        ><br>Themerr</a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" colspan="3">
-        <a href="https://github.com/XbFoundry"><img
-          src="https://github.com/XbFoundry.png?size=96" alt="" width="48" height="48"
-        ><br>XbFoundry</a>
-      </td>
-      <td align="center" colspan="3">
-        <a href="https://github.com/LizardByte-infrastructure"><img
-          src="https://github.com/LizardByte-infrastructure.png?size=96" alt="" width="48" height="48"
-        ><br>Infrastructure</a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+[![All LizardByte repositories][all-repositories-badge]](https://github.com/orgs/LizardByte/repositories)
+
+#### [<img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle"> SunshineStream](https://github.com/SunshineStream)
+
+Host your own game streams for Moonlight.
+
+[Sunshine](https://github.com/SunshineStream/Sunshine) ·
+[awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine)
+
+[![All SunshineStream repositories][all-repositories-badge]](https://github.com/orgs/SunshineStream/repositories)
+
+#### [<img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle"> Themerr](https://github.com/Themerr)
+
+Add theme songs to Plex and Jellyfin.
+
+[Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB)
+
+[![All Themerr repositories][all-repositories-badge]](https://github.com/orgs/Themerr/repositories)
+
+#### [<img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle"> KokoStreamTV](https://github.com/KokoStreamTV)
+
+Run a self-hosted media server.
+
+[Koko](https://github.com/KokoStreamTV/Koko)
+
+[![All KokoStreamTV repositories][all-repositories-badge]](https://github.com/orgs/KokoStreamTV/repositories)
+
+#### [<img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle"> XbFoundry](https://github.com/XbFoundry)
+
+Build homebrew for the original Xbox.
+
+[xbdk](https://github.com/XbFoundry/xbdk)
+
+[![All XbFoundry repositories][all-repositories-badge]](https://github.com/orgs/XbFoundry/repositories)
+
+#### [<img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle"> LizardByte Infrastructure](https://github.com/LizardByte-infrastructure)
+
+Monitor LizardByte services and maintain upstream mirrors.
+
+[upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/)
+
+[![All LizardByte Infrastructure repositories][all-repositories-badge]](https://github.com/orgs/LizardByte-infrastructure/repositories)
+
+[all-repositories-badge]: https://img.shields.io/badge/All%20repositories-24292f?style=flat-square&logo=github&logoColor=white
 
 ## 🛒 Shop
 
