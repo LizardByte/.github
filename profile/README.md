@@ -5,7 +5,7 @@
     width="256"
   />
   <h1 align="center">LizardByte</h1>
-  <h4 align="center">Discover the world of self-hosted cloud gaming!</h4>
+  <h4 align="center">Self-hosted cloud gaming.</h4>
 </div>
 
 <div align="center">
@@ -28,11 +28,34 @@
 
 ## ✨ Projects
 
-### Featured projects
+### Explore our projects
 
-- **[Sunshine](https://github.com/SunshineStream/Sunshine)** — Self-hosted game stream host for Moonlight.
+#### [<img src="https://github.com/LizardByte.png?size=72" alt="" width="36" height="36" align="middle">&ensp;LizardByte](https://github.com/LizardByte) · Self-hosted cloud gaming.
 
-  <!-- Keep whitespace outside the badge links to avoid an underlined gap. -->
+- **Game streaming resources** · [GameDB](https://github.com/LizardByte/GameDB) ·
+  [PresetDB](https://github.com/LizardByte/PresetDB)
+- **Libraries** · [libvirtualhid](https://github.com/LizardByte/libvirtualhid) ·
+  [libdisplaydevice](https://github.com/LizardByte/libdisplaydevice) ·
+  [libvirtualdisplay](https://github.com/LizardByte/libvirtualdisplay) ·
+  [tray](https://github.com/LizardByte/tray) · [gamepad-helper](https://github.com/LizardByte/gamepad-helper)
+- **Developer tooling** · [actions](https://github.com/LizardByte/actions) ·
+  [copr-ci](https://github.com/LizardByte/copr-ci) · [dockle](https://github.com/LizardByte/dockle) ·
+  [pacman-repo-builder](https://github.com/LizardByte/pacman-repo-builder)
+- **Packages** · [Package archive](https://github.com/LizardByte/packages) ·
+  [Homebrew tap](https://github.com/LizardByte/homebrew-homebrew) ·
+  [Pacman repository](https://github.com/LizardByte/pacman-repo) ·
+  [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo)
+- [More…](https://github.com/orgs/LizardByte/repositories "All LizardByte repositories")
+
+#### [<img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle">&ensp;SunshineStream](https://github.com/SunshineStream) · Self-hosted game streaming and community projects.
+
+[Sunshine](https://github.com/SunshineStream/Sunshine) ·
+[Sunshine-client](https://github.com/SunshineStream/Sunshine-client) ·
+[awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) ·
+[More…](https://github.com/orgs/SunshineStream/repositories "All SunshineStream repositories")
+
+<!-- Keep whitespace outside the badge links to avoid an underlined gap. -->
+<p>
   <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
     media="(prefers-color-scheme: dark)"
     srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank&theme=dark"
@@ -53,64 +76,24 @@
     alt="GitHub Trending Repository of the Day"
     src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
   /></picture></a>
+</p>
 
-- **[libvirtualhid](https://github.com/LizardByte/libvirtualhid)** — Cross-platform C++ virtual HID library.
-- **[Themerr](https://github.com/Themerr/Themerr)** — Theme song manager for Plex and Jellyfin using ThemerrDB.
-
-### Explore our projects
-
-#### [<img src="https://github.com/LizardByte.png?size=72" alt="" width="36" height="36" align="middle"> LizardByte](https://github.com/LizardByte)
-
-Shared libraries, development tools, and packages for LizardByte projects.
-
-- **Game streaming resources** · [GameDB](https://github.com/LizardByte/GameDB) ·
-  [PresetDB](https://github.com/LizardByte/PresetDB)
-- **Libraries** · [libvirtualhid](https://github.com/LizardByte/libvirtualhid) ·
-  [libdisplaydevice](https://github.com/LizardByte/libdisplaydevice) ·
-  [libvirtualdisplay](https://github.com/LizardByte/libvirtualdisplay) ·
-  [tray](https://github.com/LizardByte/tray) · [gamepad-helper](https://github.com/LizardByte/gamepad-helper)
-- **Developer tooling** · [actions](https://github.com/LizardByte/actions) ·
-  [copr-ci](https://github.com/LizardByte/copr-ci) · [dockle](https://github.com/LizardByte/dockle) ·
-  [pacman-repo-builder](https://github.com/LizardByte/pacman-repo-builder)
-- **Packages** · [Package archive](https://github.com/LizardByte/packages) ·
-  [Homebrew tap](https://github.com/LizardByte/homebrew-homebrew) ·
-  [Pacman repository](https://github.com/LizardByte/pacman-repo) ·
-  [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo)
-
-[More…](https://github.com/orgs/LizardByte/repositories "All LizardByte repositories")
-
-#### [<img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle"> SunshineStream](https://github.com/SunshineStream)
-
-Host your own game streams for Moonlight.
-
-[Sunshine](https://github.com/SunshineStream/Sunshine) ·
-[awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) ·
-[More…](https://github.com/orgs/SunshineStream/repositories "All SunshineStream repositories")
-
-#### [<img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle"> Themerr](https://github.com/Themerr)
-
-Add theme songs to Plex and Jellyfin.
+#### [<img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle">&ensp;Themerr](https://github.com/Themerr) · Theme song projects for Plex and Jellyfin.
 
 [Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB) ·
 [More…](https://github.com/orgs/Themerr/repositories "All Themerr repositories")
 
-#### [<img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle"> KokoStreamTV](https://github.com/KokoStreamTV)
-
-Run a self-hosted media server.
+#### [<img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle">&ensp;KokoStreamTV](https://github.com/KokoStreamTV) · Self-hosted media server.
 
 [Koko](https://github.com/KokoStreamTV/Koko) ·
 [More…](https://github.com/orgs/KokoStreamTV/repositories "All KokoStreamTV repositories")
 
-#### [<img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle"> XbFoundry](https://github.com/XbFoundry)
-
-Build homebrew for the original Xbox.
+#### [<img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle">&ensp;XbFoundry](https://github.com/XbFoundry) · Open-source SDKs, packages, and tools for Xbox homebrew.
 
 [xbdk](https://github.com/XbFoundry/xbdk) ·
 [More…](https://github.com/orgs/XbFoundry/repositories "All XbFoundry repositories")
 
-#### [<img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle"> LizardByte Infrastructure](https://github.com/LizardByte-infrastructure)
-
-Monitor LizardByte services and maintain upstream mirrors.
+#### [<img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle">&ensp;LizardByte Infrastructure](https://github.com/LizardByte-infrastructure) · Infrastructure monitoring and mirrors for LizardByte
 
 [upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/) ·
 [More…](https://github.com/orgs/LizardByte-infrastructure/repositories "All LizardByte Infrastructure repositories")
