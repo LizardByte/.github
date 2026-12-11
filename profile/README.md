@@ -77,50 +77,43 @@ Shared libraries, development tools, and packages for LizardByte projects.
   [Pacman repository](https://github.com/LizardByte/pacman-repo) ·
   [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo)
 
-[![All LizardByte repositories][all-repositories-badge]](https://github.com/orgs/LizardByte/repositories)
+[More…](https://github.com/orgs/LizardByte/repositories "All LizardByte repositories")
 
 #### [<img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle"> SunshineStream](https://github.com/SunshineStream)
 
 Host your own game streams for Moonlight.
 
 [Sunshine](https://github.com/SunshineStream/Sunshine) ·
-[awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine)
-
-[![All SunshineStream repositories][all-repositories-badge]](https://github.com/orgs/SunshineStream/repositories)
+[awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) ·
+[More…](https://github.com/orgs/SunshineStream/repositories "All SunshineStream repositories")
 
 #### [<img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle"> Themerr](https://github.com/Themerr)
 
 Add theme songs to Plex and Jellyfin.
 
-[Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB)
-
-[![All Themerr repositories][all-repositories-badge]](https://github.com/orgs/Themerr/repositories)
+[Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB) ·
+[More…](https://github.com/orgs/Themerr/repositories "All Themerr repositories")
 
 #### [<img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle"> KokoStreamTV](https://github.com/KokoStreamTV)
 
 Run a self-hosted media server.
 
-[Koko](https://github.com/KokoStreamTV/Koko)
-
-[![All KokoStreamTV repositories][all-repositories-badge]](https://github.com/orgs/KokoStreamTV/repositories)
+[Koko](https://github.com/KokoStreamTV/Koko) ·
+[More…](https://github.com/orgs/KokoStreamTV/repositories "All KokoStreamTV repositories")
 
 #### [<img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle"> XbFoundry](https://github.com/XbFoundry)
 
 Build homebrew for the original Xbox.
 
-[xbdk](https://github.com/XbFoundry/xbdk)
-
-[![All XbFoundry repositories][all-repositories-badge]](https://github.com/orgs/XbFoundry/repositories)
+[xbdk](https://github.com/XbFoundry/xbdk) ·
+[More…](https://github.com/orgs/XbFoundry/repositories "All XbFoundry repositories")
 
 #### [<img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle"> LizardByte Infrastructure](https://github.com/LizardByte-infrastructure)
 
 Monitor LizardByte services and maintain upstream mirrors.
 
-[upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/)
-
-[![All LizardByte Infrastructure repositories][all-repositories-badge]](https://github.com/orgs/LizardByte-infrastructure/repositories)
-
-[all-repositories-badge]: https://img.shields.io/badge/All%20repositories-24292f?style=flat-square&logo=github&logoColor=white
+[upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/) ·
+[More…](https://github.com/orgs/LizardByte-infrastructure/repositories "All LizardByte Infrastructure repositories")
 
 ## 🛒 Shop
 
