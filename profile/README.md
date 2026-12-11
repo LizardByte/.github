@@ -30,7 +30,7 @@
 
 ### Explore our projects
 
-#### [<img src="https://github.com/LizardByte.png?size=72" alt="" width="36" height="36" align="middle">&ensp;LizardByte](https://github.com/LizardByte) · Self-hosted cloud gaming.
+#### <img src="https://github.com/LizardByte.png?size=72" alt="" width="36" height="36" align="middle"> [LizardByte](https://github.com/LizardByte) · Self-hosted cloud gaming.
 
 - **Game streaming resources** · [GameDB](https://github.com/LizardByte/GameDB) ·
   [PresetDB](https://github.com/LizardByte/PresetDB)
@@ -47,56 +47,56 @@
   [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo)
 - [More…](https://github.com/orgs/LizardByte/repositories "All LizardByte repositories")
 
-#### [<img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle">&ensp;SunshineStream](https://github.com/SunshineStream) · Self-hosted game streaming and community projects.
+#### <img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle"> [SunshineStream](https://github.com/SunshineStream) · Self-hosted game streaming and community projects.
 
-[Sunshine](https://github.com/SunshineStream/Sunshine) ·
-[Sunshine-client](https://github.com/SunshineStream/Sunshine-client) ·
-[awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) ·
-[More…](https://github.com/orgs/SunshineStream/repositories "All SunshineStream repositories")
+- [Sunshine](https://github.com/SunshineStream/Sunshine) ·
+  [Sunshine-client](https://github.com/SunshineStream/Sunshine-client) ·
+  [awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) ·
+  [More…](https://github.com/orgs/SunshineStream/repositories "All SunshineStream repositories")
 
-<!-- Keep whitespace outside the badge links to avoid an underlined gap. -->
-<p>
-  <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank&theme=dark"
-  /><source
-    media="(prefers-color-scheme: light)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
-  /><img
-    alt="Star History Rank"
-    src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
-  /></picture></a>
-  <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending&theme=dark"
-  /><source
-    media="(prefers-color-scheme: light)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
-  /><img
-    alt="GitHub Trending Repository of the Day"
-    src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
-  /></picture></a>
-</p>
+  <!-- Keep whitespace outside the badge links to avoid an underlined gap. -->
+  <p>
+    <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank&theme=dark"
+    /><source
+      media="(prefers-color-scheme: light)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
+    /><img
+      alt="Star History Rank"
+      src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
+    /></picture></a>
+    <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending&theme=dark"
+    /><source
+      media="(prefers-color-scheme: light)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
+    /><img
+      alt="GitHub Trending Repository of the Day"
+      src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
+    /></picture></a>
+  </p>
 
-#### [<img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle">&ensp;Themerr](https://github.com/Themerr) · Theme song projects for Plex and Jellyfin.
+#### <img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle"> [Themerr](https://github.com/Themerr) · Theme song projects for Plex and Jellyfin.
 
-[Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB) ·
-[More…](https://github.com/orgs/Themerr/repositories "All Themerr repositories")
+- [Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB) ·
+  [More…](https://github.com/orgs/Themerr/repositories "All Themerr repositories")
 
-#### [<img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle">&ensp;KokoStreamTV](https://github.com/KokoStreamTV) · Self-hosted media server.
+#### <img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle"> [KokoStreamTV](https://github.com/KokoStreamTV) · Self-hosted media server.
 
-[Koko](https://github.com/KokoStreamTV/Koko) ·
-[More…](https://github.com/orgs/KokoStreamTV/repositories "All KokoStreamTV repositories")
+- [Koko](https://github.com/KokoStreamTV/Koko) ·
+  [More…](https://github.com/orgs/KokoStreamTV/repositories "All KokoStreamTV repositories")
 
-#### [<img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle">&ensp;XbFoundry](https://github.com/XbFoundry) · Open-source SDKs, packages, and tools for Xbox homebrew.
+#### <img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle"> [XbFoundry](https://github.com/XbFoundry) · Open-source SDKs, packages, and tools for Xbox homebrew.
 
-[xbdk](https://github.com/XbFoundry/xbdk) ·
-[More…](https://github.com/orgs/XbFoundry/repositories "All XbFoundry repositories")
+- [xbdk](https://github.com/XbFoundry/xbdk) ·
+  [More…](https://github.com/orgs/XbFoundry/repositories "All XbFoundry repositories")
 
-#### [<img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle">&ensp;LizardByte Infrastructure](https://github.com/LizardByte-infrastructure) · Infrastructure monitoring and mirrors for LizardByte
+#### <img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle"> [LizardByte Infrastructure](https://github.com/LizardByte-infrastructure) · Infrastructure monitoring and mirrors for LizardByte
 
-[upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/) ·
-[More…](https://github.com/orgs/LizardByte-infrastructure/repositories "All LizardByte Infrastructure repositories")
+- [upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/) ·
+  [More…](https://github.com/orgs/LizardByte-infrastructure/repositories "All LizardByte Infrastructure repositories")
 
 ## 🛒 Shop
 
