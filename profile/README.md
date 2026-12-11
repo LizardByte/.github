@@ -5,13 +5,13 @@
     width="256"
   />
   <h1 align="center">LizardByte</h1>
-  <h4 align="center">Discover the world of self-hosted cloud gaming!</h4>
+  <h4 align="center">Self-hosted cloud gaming.</h4>
 </div>
 
 <div align="center">
   <a href="https://app.lizardbyte.dev"><img src="https://img.shields.io/static/v1?style=for-the-badge&label=lizardbyte&message=visit+site&color=success&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAADKAAAAygFrAxSyAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAArJJREFUSImt1U1oXUUYBuDn3uZi8GfR2LgQwRaLaRS6aVGhJaVuAhEUQ1CQWlwqdmcRFBR3LtzqStGim4IFiQaKUBe1/qAgWkVDrTVZaM0tCRgbm7T3zIyLnpv7c869acAXvsWcec/7znzzfTP0Q/KM4IKGFVe9J7m1L39TSPYJoobkqmRV8q+3Nysz0HMmMyGpiLTFI6XcP+2TTAnqat5xp8WNDVjqEie2flzHRU+LjomqEtY8a9Yeo5ag2mdv74oWugxeL/CiV0XVNs7dBhxuTl83SIZlpjQckFRAxd8yrwjk8YOtjneIz9ku2NnGacbW1jqT/aJpyZCIVTOSx1Vkos+kfGXJjIrUYbDFC0IhjQHTLVLwvWuSNckVyYpk2VP5zmoWRZckdc91iM+bNCe6IDkvOSeZNetnU+20qmCkcJjJGPjHbWJeSUGtLTXjovcFFUEmeEO0w6hR9zvRaRB9UWJwUFKz6t627yOSinnPSz4R3SK6Ipi0y4tGzStBxartMtOi3V1GJ0VJNJGP65Lzgv35uIHHjDhZJtwyaGLZTg27JS+L9pT0QGcER9znrX7inQZN/GVYclE0sF5BxThtl4OFqvrWIclLom2CjzQcLRrMGVSzItrSZwcLoo9F5/LbakgwIXqgi3esaLBgh2t+3zBFNxaXi3dRplHSPJuLVmoXi3fRXf4Q/bSBwIcYs2bIkkGZe0RHRPW8AAiSzGvFFMGvHpScEdV6mJyw15N5C7Zwyu2qDssMS2aM+6rcAH7xkORNYb1kUx7Nm/NH0RnB1+qOe0Iok+lt0MRZd2gYdNklN7lZ1aeivV09MeNhjxbK9oYMuvGlQ5IPShrvgHGfd9P7vWjlyHyDsnPZVkbv/aL1wpjfRGe7xJetOv3/GFQkwaTMKUEm+k4wYfL6G9yN/wCZz5LykptUmAAAAABJRU5ErkJggg==" alt="LizardByte"></a>
   <a href="https://app.lizardbyte.dev/dashboard/"><img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fapp.lizardbyte.dev%2Fdashboard%2Fshields%2Fgithub%2Fstars.json&logo=github&style=for-the-badge&cacheSeconds=3600" alt="GitHub stars across LizardByte organizations"></a>
-  <a href="https://github.com/LizardByte"><img src="https://img.shields.io/github/followers/lizardbyte?logo=github&style=for-the-badge" alt="GitHub followers"></a>
+  <a href="#explore-our-projects"><img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fapp.lizardbyte.dev%2Fdashboard%2Fshields%2Fgithub%2Ffollowers.json&logo=github&style=for-the-badge&cacheSeconds=3600" alt="GitHub followers across LizardByte organizations"></a>
 </div>
 
 <div align="center">
@@ -27,46 +27,75 @@
 
 ## ✨ Projects
 
-### Featured projects
-
-- **[Sunshine](https://github.com/LizardByte/Sunshine)** — Self-hosted game stream host for Moonlight.
-
-  <!-- Keep whitespace outside the badge links to avoid an underlined gap. -->
-  <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank&theme=dark"
-  /><source
-    media="(prefers-color-scheme: light)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
-  /><img
-    alt="Star History Rank"
-    src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
-  /></picture></a>
-  <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending&theme=dark"
-  /><source
-    media="(prefers-color-scheme: light)"
-    srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
-  /><img
-    alt="GitHub Trending Repository of the Day"
-    src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
-  /></picture></a>
-
-- **[libvirtualhid](https://github.com/LizardByte/libvirtualhid)** — Cross-platform C++ virtual HID library.
-- **[Themerr](https://github.com/LizardByte/Themerr)** — Theme song manager for Plex and Jellyfin using ThemerrDB.
-
 ### Explore our projects
 
-| Area              | Projects                                                                                                                                                                                                                                                                        |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Game streaming    | [Sunshine](https://github.com/LizardByte/Sunshine) · [awesome-sunshine](https://github.com/LizardByte/awesome-sunshine) · [GameDB](https://github.com/LizardByte/GameDB) · [PresetDB](https://github.com/LizardByte/PresetDB)                                                   |
-| Media servers     | [ThemerrDB](https://github.com/LizardByte/ThemerrDB) · [Themerr](https://github.com/LizardByte/Themerr)                                                                                                                                                                         |
-| Libraries         | [libvirtualhid](https://github.com/LizardByte/libvirtualhid) · [libdisplaydevice](https://github.com/LizardByte/libdisplaydevice) · [tray](https://github.com/LizardByte/tray) · [gamepad-helper](https://github.com/LizardByte/gamepad-helper)                                 |
-| Developer tooling | [actions](https://github.com/LizardByte/actions) · [copr-ci](https://github.com/LizardByte/copr-ci) · [dockle](https://github.com/LizardByte/dockle) · [pacman-repo-builder](https://github.com/LizardByte/pacman-repo-builder)                                                 |
-| Packages          | [Package archive](https://github.com/LizardByte/packages) · [Homebrew tap](https://github.com/LizardByte/homebrew-homebrew) · [Pacman repository](https://github.com/LizardByte/pacman-repo) · [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo) |
+#### <img src="https://github.com/LizardByte.png?size=72" alt="" width="36" height="36" align="middle"> [LizardByte](https://github.com/LizardByte) · Self-hosted cloud gaming.
 
-[Browse all LizardByte repositories](https://github.com/orgs/LizardByte/repositories)
+- **Game streaming resources** · [GameDB](https://github.com/LizardByte/GameDB) ·
+  [PresetDB](https://github.com/LizardByte/PresetDB)
+- **Libraries** · [libvirtualhid](https://github.com/LizardByte/libvirtualhid) ·
+  [libdisplaydevice](https://github.com/LizardByte/libdisplaydevice) ·
+  [libvirtualdisplay](https://github.com/LizardByte/libvirtualdisplay) ·
+  [tray](https://github.com/LizardByte/tray) · [gamepad-helper](https://github.com/LizardByte/gamepad-helper)
+- **Developer tooling** · [actions](https://github.com/LizardByte/actions) ·
+  [copr-ci](https://github.com/LizardByte/copr-ci) · [dockle](https://github.com/LizardByte/dockle) ·
+  [pacman-repo-builder](https://github.com/LizardByte/pacman-repo-builder)
+- **Packages** · [Package archive](https://github.com/LizardByte/packages) ·
+  [Homebrew tap](https://github.com/LizardByte/homebrew-homebrew) ·
+  [Pacman repository](https://github.com/LizardByte/pacman-repo) ·
+  [Jellyfin plugin repository](https://github.com/LizardByte/jellyfin-plugin-repo)
+- [More…](https://github.com/orgs/LizardByte/repositories "All LizardByte repositories")
+
+#### <img src="https://github.com/SunshineStream.png?size=72" alt="" width="36" height="36" align="middle"> [SunshineStream](https://github.com/SunshineStream) · Self-hosted game streaming and community projects.
+
+- [Sunshine](https://github.com/SunshineStream/Sunshine) ·
+  [Sunshine-client](https://github.com/SunshineStream/Sunshine-client) ·
+  [awesome-sunshine](https://github.com/SunshineStream/awesome-sunshine) ·
+  [More…](https://github.com/orgs/SunshineStream/repositories "All SunshineStream repositories")
+
+  <!-- Keep whitespace outside the badge links to avoid an underlined gap. -->
+  <p>
+    <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank&theme=dark"
+    /><source
+      media="(prefers-color-scheme: light)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
+    /><img
+      alt="Star History Rank"
+      src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=rank"
+    /></picture></a>
+    <a href="https://www.star-history.com/sunshinestream/sunshine"><picture><source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending&theme=dark"
+    /><source
+      media="(prefers-color-scheme: light)"
+      srcset="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
+    /><img
+      alt="GitHub Trending Repository of the Day"
+      src="https://api.star-history.com/badge?repo=sunshinestream/sunshine&type=trending"
+    /></picture></a>
+  </p>
+
+#### <img src="https://github.com/Themerr.png?size=72" alt="" width="36" height="36" align="middle"> [Themerr](https://github.com/Themerr) · Theme song projects for Plex and Jellyfin.
+
+- [Themerr](https://github.com/Themerr/Themerr) · [ThemerrDB](https://github.com/Themerr/ThemerrDB) ·
+  [More…](https://github.com/orgs/Themerr/repositories "All Themerr repositories")
+
+#### <img src="https://github.com/KokoStreamTV.png?size=72" alt="" width="36" height="36" align="middle"> [KokoStreamTV](https://github.com/KokoStreamTV) · Self-hosted media server.
+
+- [Koko](https://github.com/KokoStreamTV/Koko) ·
+  [More…](https://github.com/orgs/KokoStreamTV/repositories "All KokoStreamTV repositories")
+
+#### <img src="https://github.com/XbFoundry.png?size=72" alt="" width="36" height="36" align="middle"> [XbFoundry](https://github.com/XbFoundry) · Open-source SDKs, packages, and tools for Xbox homebrew.
+
+- [xbdk](https://github.com/XbFoundry/xbdk) ·
+  [More…](https://github.com/orgs/XbFoundry/repositories "All XbFoundry repositories")
+
+#### <img src="https://github.com/LizardByte-infrastructure.png?size=72" alt="" width="36" height="36" align="middle"> [LizardByte Infrastructure](https://github.com/LizardByte-infrastructure) · Infrastructure monitoring and mirrors for LizardByte
+
+- [upptime](https://github.com/LizardByte-infrastructure/upptime) · [Service status](https://status.lizardbyte.dev/) ·
+  [More…](https://github.com/orgs/LizardByte-infrastructure/repositories "All LizardByte Infrastructure repositories")
 
 ## 🛒 Shop
 
@@ -105,7 +134,7 @@ Thank you to all our supporters!
 ## 📐 Developers
 
 [![Dev Status](https://img.shields.io/github/issues/LizardByte-infrastructure/upptime-dev?style=for-the-badge&label=status-dev&logo=upptime)](https://status-dev.lizardbyte.dev/)
-[![Mirror Status](https://img.shields.io/github/actions/workflow/status/lizardbyte/.github/__update-mirrors.yml.svg?branch=master&label=mirror%20status&logo=github&style=for-the-badge)](https://github.com/LizardBytee/.github/actions/workflows/__update-mirrors.yml?query=branch%3Amaster)
+[![Mirror Status](https://img.shields.io/github/actions/workflow/status/lizardbyte/.github/__update-mirrors.yml.svg?branch=master&label=mirror%20status&logo=github&style=for-the-badge)](https://github.com/LizardByte/.github/actions/workflows/__update-mirrors.yml?query=branch%3Amaster)
 
 - [Contributing Docs](https://docs.lizardbyte.dev)
 - [Dashboard](https://app.lizardbyte.dev/dashboard)
