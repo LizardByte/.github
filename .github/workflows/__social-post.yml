@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: discord
-        uses: sarisia/actions-status-discord@b80126106271d3a17647371ded5879bdd5b73a7f  # v1.16.2
+        uses: sarisia/actions-status-discord@485f8b89deae0f74947707ce06b866d96b11cbe9  # v1.17.0
         with:
           avatar_url: ${{ vars.ORG_LOGO_URL }}256
           color: 0x${{ vars.COLOR_HEX_GREEN }}
