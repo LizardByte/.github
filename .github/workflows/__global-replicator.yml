@@ -47,7 +47,7 @@ jobs:
 
       - name: Synchronize organizations and shared files
         id: sync
-        uses: LizardByte/actions/actions/org_sync@81873587bacc6842098865a35bbb32f2f21cee3b  # v2026.1123.33249
+        uses: LizardByte/actions/actions/org_sync@7132daf65066fbdeac666008a3b3ae87c8311d86  # v2026.1213.30823
         env:
           APPLE_CODESIGN_IDENTITY: ${{ secrets.APPLE_CODESIGN_IDENTITY }}
           APPLE_DEVELOPER_ID_APPLICATION_CERTIFICATE_BASE64: >-
