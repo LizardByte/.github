@@ -39,4 +39,4 @@ jobs:
           forkPrApproval: all_external_contributors
           orgDiscussionsRepo: LizardByte/community
           organizationsFile: organizations.json
-          token: ${{ secrets.ORG_SYNC_ADMIN_TOKEN || secrets.GH_BOT_TOKEN }}
+          token: ${{ secrets.GH_BOT_TOKEN }}

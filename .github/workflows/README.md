@@ -43,9 +43,8 @@ registered orgs.
 Audit Repos passes `organizations.json` to the reusable `audit_repos` action to select all registered organizations. Its
 `forkPrApproval` check covers active public repositories, including forks. Scheduled runs correct drift from
 **Require approval for all external contributors** and verify the saved setting. Manual runs report drift by
-default and correct it when `enforce` is selected. The action uses `ORG_SYNC_ADMIN_TOKEN` when configured and
-falls back to `GH_BOT_TOKEN`.
-The token must have repository administration access across the registry, with write access to apply changes.
+default and correct it when `enforce` is selected. `GH_BOT_TOKEN` needs repository Administration access
+across the registry, with read access to audit and write access to apply changes.
 
 The GitLab mirror reads all registered orgs, including private, archived, and forked source repositories.
 Repositories excluded from it are listed as qualified `owner/repository` names in
