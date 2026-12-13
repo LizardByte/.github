@@ -21,9 +21,6 @@ concurrency:
 jobs:
   audit:
     name: Audit Repos
-    if: >-
-      github.repository == 'LizardByte/.github' &&
-      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     permissions:
       contents: read
     runs-on: ubuntu-latest
