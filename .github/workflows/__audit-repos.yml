@@ -1,5 +1,5 @@
 ---
-# Audit repositories in this org.
+# Audit repositories across the registered organizations.
 
 name: Audit Repos
 permissions: {}
@@ -8,17 +8,38 @@ on:
   schedule:
     - cron: '00 09 * * *'
   workflow_dispatch:
+    inputs:
+      enforce:
+        description: Apply the fork pull request approval policy where it differs.
+        type: boolean
+        default: false
+
+concurrency:
+  group: audit-repos
+  cancel-in-progress: false
 
 jobs:
   audit:
     name: Audit Repos
-    permissions: {}
+    if: >-
+      github.repository == 'LizardByte/.github' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout controller
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Audit
-        uses: LizardByte/actions/actions/audit_repos@81873587bacc6842098865a35bbb32f2f21cee3b  # v2026.1123.33249
+        uses: LizardByte/actions/actions/audit_repos@7132daf65066fbdeac666008a3b3ae87c8311d86  # v2026.1213.30823
         with:
           allowEmptyDescription: true
           checkDiscussions: org
-          orgDiscussionsRepo: community
-          token: ${{ secrets.GH_BOT_TOKEN }}
+          enforceForkPrApproval: ${{ github.event_name == 'schedule' || inputs.enforce }}
+          forkPrApproval: all_external_contributors
+          orgDiscussionsRepo: LizardByte/community
+          organizationsFile: organizations.json
+          token: ${{ secrets.ORG_SYNC_ADMIN_TOKEN || secrets.GH_BOT_TOKEN }}

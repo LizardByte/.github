@@ -40,6 +40,13 @@ continues to select the `cpm` custom-property profile. Manual stale/CPM dispatch
 Pinact accepts qualified repo names or unambiguous short names and preserves shared `master` references across all
 registered orgs.
 
+Audit Repos passes `organizations.json` to the reusable `audit_repos` action to select all registered organizations. Its
+`forkPrApproval` check covers active public repositories, including forks. Scheduled runs correct drift from
+**Require approval for all external contributors** and verify the saved setting. Manual runs report drift by
+default and correct it when `enforce` is selected. The action uses `ORG_SYNC_ADMIN_TOKEN` when configured and
+falls back to `GH_BOT_TOKEN`.
+The token must have repository administration access across the registry, with write access to apply changes.
+
 The GitLab mirror reads all registered orgs, including private, archived, and forked source repositories.
 Repositories excluded from it are listed as qualified `owner/repository` names in
 `.github/repositories-to-ignore.json`.
