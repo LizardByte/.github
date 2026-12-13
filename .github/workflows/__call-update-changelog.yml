@@ -30,7 +30,7 @@ jobs:
       CHANGELOG_FILE: CHANGELOG.md
     steps:
       - name: Update Changelog
-        uses: LizardByte/actions/actions/release_changelog@81873587bacc6842098865a35bbb32f2f21cee3b  # v2026.1123.33249
+        uses: LizardByte/actions/actions/release_changelog@7132daf65066fbdeac666008a3b3ae87c8311d86  # v2026.1213.30823
         with:
           changelogBranch: ${{ env.CHANGELOG_BRANCH }}
           changelogFile: ${{ env.CHANGELOG_FILE }}
