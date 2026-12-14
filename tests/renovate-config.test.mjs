@@ -1288,6 +1288,34 @@ test('resolves existing consumer entry points through all split presets', async 
   }
 });
 
+test('keeps Koko branches updates compatible with Turso', async () => {
+  const dependency = {
+    repository: 'KokoStreamTV/Koko',
+    manager: 'cargo',
+    packageFile: 'crates/server/Cargo.toml',
+    packageName: 'branches',
+    packageRules: renovateConfig.packageRules,
+  };
+  const {allowedVersions} = await applyPackageRules(dependency);
+  assert.equal(allowedVersions, '^0.4.3');
+
+  const cargo = getVersioning('cargo');
+  assert.equal(cargo.matches('0.4.2', allowedVersions), false);
+  assert.equal(cargo.matches('0.4.3', allowedVersions), true);
+  assert.equal(cargo.matches('0.4.7', allowedVersions), true);
+  assert.equal(cargo.matches('0.5.1', allowedVersions), false);
+
+  for (const otherDependency of [
+    {repository: 'LizardByte/Sunshine'},
+    {manager: 'npm'},
+    {packageFile: 'xtask/Cargo.toml'},
+    {packageName: 'diesel'},
+  ]) {
+    const other = await applyPackageRules({...dependency, ...otherDependency});
+    assert.equal(other.allowedVersions, undefined);
+  }
+});
+
 test('preserves grouping and schedule overrides after resolving the split presets', async () => {
   for (const [dependency, expected] of [
     [

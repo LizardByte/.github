@@ -1,7 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Cargo dependency groups",
+  "description": "Cargo dependency groups and version constraints",
   "packageRules": [
+    // Koko enables std on Turso's branches dependency for nightly test builds.
+    {
+      "allowedVersions": "^0.4.3",
+      "matchFileNames": [
+        "crates/server/Cargo.toml",
+      ],
+      "matchManagers": [
+        "cargo",
+      ],
+      "matchPackageNames": [
+        "branches",
+      ],
+      "matchRepositories": [
+        "KokoStreamTV/Koko",
+      ],
+    },
     // These crates share GTK 3 bindings, which must use compatible versions.
     {
       "groupName": "tauri-apps",
