@@ -12,6 +12,7 @@
     "github>LizardByte/.github//renovate/common.json5",
     "github>LizardByte/.github//renovate/android.json5",
     "github>LizardByte/.github//renovate/ansible.json5",
+    "github>LizardByte/.github//renovate/cargo.json5",
     "github>LizardByte/.github//renovate/conda.json5",
     "github>LizardByte/.github//renovate/docker.json5",
     "github>LizardByte/.github//renovate/github-actions.json5",
