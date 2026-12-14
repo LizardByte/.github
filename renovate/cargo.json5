@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Cargo dependency groups",
+  "packageRules": [
+    // These crates share GTK 3 bindings, which must use compatible versions.
+    {
+      "groupName": "tauri-apps",
+      "matchManagers": [
+        "cargo",
+      ],
+      "matchPackageNames": [
+        "tao",
+        "tray-icon",
+      ],
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false,
+    },
+  ],
+}

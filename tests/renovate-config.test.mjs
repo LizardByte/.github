@@ -1299,6 +1299,18 @@ test('preserves grouping and schedule overrides after resolving the split preset
       {groupName: 'Existing group', separateMultipleMajor: false},
     ],
     [
+      {packageName: 'tao', manager: 'cargo'},
+      {groupName: 'tauri-apps', separateMajorMinor: false, separateMultipleMajor: false},
+    ],
+    [
+      {packageName: 'tray-icon', manager: 'cargo'},
+      {groupName: 'tauri-apps', separateMajorMinor: false, separateMultipleMajor: false},
+    ],
+    [
+      {packageName: 'tray-icon', manager: 'npm'},
+      {groupName: undefined, separateMultipleMajor: true},
+    ],
+    [
       {packageName: 'actions/checkout', manager: 'github-actions'},
       {groupName: 'Official GitHub Actions', separateMultipleMajor: false},
     ],
