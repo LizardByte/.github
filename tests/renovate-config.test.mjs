@@ -1300,11 +1300,11 @@ test('preserves grouping and schedule overrides after resolving the split preset
     ],
     [
       {packageName: 'tao', manager: 'cargo'},
-      {groupName: 'tao and tray-icon', separateMajorMinor: false, separateMultipleMajor: false},
+      {groupName: 'Tauri tray crates', separateMajorMinor: false, separateMultipleMajor: false},
     ],
     [
       {packageName: 'tray-icon', manager: 'cargo'},
-      {groupName: 'tao and tray-icon', separateMajorMinor: false, separateMultipleMajor: false},
+      {groupName: 'Tauri tray crates', separateMajorMinor: false, separateMultipleMajor: false},
     ],
     [
       {packageName: 'tray-icon', manager: 'npm'},
