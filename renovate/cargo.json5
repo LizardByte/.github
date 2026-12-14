@@ -4,7 +4,7 @@
   "packageRules": [
     // These crates share GTK 3 bindings, which must use compatible versions.
     {
-      "groupName": "Tauri tray crates",
+      "groupName": "tauri-apps",
       "matchManagers": [
         "cargo",
       ],

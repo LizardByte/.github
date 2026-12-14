@@ -1300,11 +1300,11 @@ test('preserves grouping and schedule overrides after resolving the split preset
     ],
     [
       {packageName: 'tao', manager: 'cargo'},
-      {groupName: 'Tauri tray crates', separateMajorMinor: false, separateMultipleMajor: false},
+      {groupName: 'tauri-apps', separateMajorMinor: false, separateMultipleMajor: false},
     ],
     [
       {packageName: 'tray-icon', manager: 'cargo'},
-      {groupName: 'Tauri tray crates', separateMajorMinor: false, separateMultipleMajor: false},
+      {groupName: 'tauri-apps', separateMajorMinor: false, separateMultipleMajor: false},
     ],
     [
       {packageName: 'tray-icon', manager: 'npm'},
