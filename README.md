@@ -52,5 +52,5 @@ These applications are developed by volunteers in their free time. If you like o
 ## License
 
 LizardByte LLC makes its original material available under the
-[LizardByte Source-Available License 1.0](LICENSE). Separate third-party
-notices govern the files they identify.
+LizardByte Source-Available License 1.0. See `LICENSE` for the terms.
+Separate third-party notices govern the files they identify.
