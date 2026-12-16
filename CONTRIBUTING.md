@@ -151,6 +151,7 @@ of the repository. The following table shows the labels and the corresponding te
 | `rust`                             | rustfmt                  |
 | `shell`                            | shellcheck               |
 | `yaml`                             | yamllint                 |
+| YAML front matter                  | PyYAML, yamllint         |
 
 Projects may have additional checks, `eslint` for example, depending on the project's requirements.
 The shared workflow runs namcap on x64 Linux runners.
