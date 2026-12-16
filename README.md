@@ -54,5 +54,7 @@ These applications are developed by volunteers in their free time. If you like o
 LizardByte LLC makes its original material available under the
 [LizardByte Source-Available License 1.0](LICENSE). Material covered by prior
 AGPL grants or contributor terms is available under the
-[GNU Affero General Public License version 3](LICENSES/AGPL-3.0.txt). Separate
+[GNU Affero General Public License version 3][previous-license]. Separate
 third-party notices govern the files they identify.
+
+[previous-license]: https://github.com/LizardByte/.github/blob/ae527766e7fe89c0b924346b6342e723966d96df/LICENSE
