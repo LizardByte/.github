@@ -20,16 +20,39 @@ dependencies = [
 [dependency-groups]
 common-lint = [
     {include-group = "lint-c"},
+    {include-group = "lint-yaml"},
     "flake8==7.5.0",
     "flake8-github-annotations==1.1.2",
     "nb-clean==6.0.0",
     "nbqa[toolchain]==1.10.0",
-    "pyyaml==6.0.4",
-    "yamllint==1.38.0",
 ]
 lint-c = [
     "clang-format==23.1.5",
     "cmakelang==0.6.13",
+]
+lint-yaml = [
+    "pyyaml==6.0.4",
+    "yamllint==1.38.0",
+]
+test-python = [
+    {include-group = "lint-yaml"},
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-rxXs",
+    "--tb=native",
+    "--verbose",
+    "--color=yes",
+    "--cov=.github/scripts",
+    "--cov-report=term-missing",
+    "--cov-report=xml:coverage/python-coverage.xml",
+    "--cov-fail-under=100",
+    "--junitxml=junit-python.xml",
+    "-o", "junit_family=legacy",
 ]
 
 [tool.uv]

@@ -45,6 +45,8 @@ htmlcov/
 .cache
 nosetests.xml
 coverage.xml
+coverage/python-coverage.xml
+junit-python.xml
 *.cover
 *.py,cover
 .hypothesis/
