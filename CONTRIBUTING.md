@@ -155,6 +155,16 @@ of the repository. The following table shows the labels and the corresponding te
 Projects may have additional checks, `eslint` for example, depending on the project's requirements.
 The shared workflow runs namcap on x64 Linux runners.
 
+#### YAML front matter
+Common Lint checks leading YAML blocks in tracked pages, posts, layouts and assets, including nested site directories.
+No Jekyll installation or project-specific workflow is required. Use a mapping with unique keys between the opening
+`---` and a closing `---` or `...` on its own line. Empty blocks are valid. The check skips the body and reports
+errors on the original source line in GitHub. Standalone YAML formatting rules do not apply to page metadata.
+
+To run the check locally, run `uv sync --frozen --only-group common-lint` in a checkout of
+[LizardByte/.github](https://github.com/LizardByte/.github). From the root of the project to check, run
+`uv run --project /path/to/.github --no-sync python -I /path/to/.github/.github/scripts/lint_front_matter.py`.
+
 #### Unit Testing
 We strive to have comprehensive unit tests for our projects, but this is still a work in progress for some projects.
 We welcome contributions that improve test coverage and add new tests.

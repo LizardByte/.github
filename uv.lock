@@ -636,6 +636,7 @@ common-lint = [
     { name = "flake8-github-annotations" },
     { name = "nb-clean" },
     { name = "nbqa", extra = ["toolchain"] },
+    { name = "pyyaml" },
     { name = "yamllint" },
 ]
 lint-c = [
@@ -654,6 +655,7 @@ common-lint = [
     { name = "flake8-github-annotations", specifier = "==1.1.2" },
     { name = "nb-clean", specifier = "==6.0.0" },
     { name = "nbqa", extras = ["toolchain"], specifier = "==1.10.0" },
+    { name = "pyyaml", specifier = "==6.0.4" },
     { name = "yamllint", specifier = "==1.38.0" },
 ]
 lint-c = [

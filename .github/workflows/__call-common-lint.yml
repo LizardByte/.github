@@ -57,6 +57,15 @@ jobs:
           common_lint_path="${gh_base_url}/${ref}"
           gh_path="${gh_base_url}/${ref}/.github/matchers"
 
+          # Test the proposed script here. Callers use the shared copy, outside their checkout.
+          script="${RUNNER_TEMP}/lint_front_matter.py"
+          if [ "${{ github.repository }}" = "LizardByte/.github" ]; then
+            cp scripts/lint_front_matter.py "${script}"
+          else
+            curl --proto "=https" -fsSL --retry 3 \
+              "${common_lint_path}/.github/scripts/lint_front_matter.py" -o "${script}"
+          fi
+
           mkdir -p ../.common-lint
           for file in pyproject.toml uv.lock; do
             echo "Downloading ${file} from ${common_lint_path}/${file}"
@@ -708,6 +717,16 @@ jobs:
           if grep -qE '^PKGBUILD( \([^)]*\))? [EW]:' <<< "$report"; then
             exit 1
           fi
+
+      - name: Test front matter linting
+        if: always() && github.repository == 'LizardByte/.github'
+        shell: bash
+        run: python -I -m unittest discover -s tests -p 'test_front_matter.py'
+
+      - name: YAML - front matter
+        if: always()
+        shell: bash
+        run: python -I "${RUNNER_TEMP}/lint_front_matter.py"
 
       - name: YAML - find files
         id: yaml_files
