@@ -8,15 +8,13 @@ import yaml
 from yamllint import linter
 from yamllint.config import YamlLintConfig
 
-# Limit style checks to duplicate keys. Metadata often contains long URLs and prose.
-CONFIG = YamlLintConfig("rules: {key-duplicates: enable}")
 EXTENSIONS = {
     ".md", ".markdown", ".mdx", ".mkd", ".mkdn", ".html", ".htm", ".liquid",
     ".xml", ".svg", ".scss", ".sass", ".css", ".js", ".json", ".txt",
 }
 
 
-def check_header(header):
+def check_header(header, config, filename):
     """Yield one-based positions and messages, retaining the opening delimiter for line numbers."""
     # Compose nodes only. Empty and comment-only blocks are valid Jekyll headers.
     try:
@@ -37,20 +35,20 @@ def check_header(header):
     if not empty and not isinstance(node, yaml.MappingNode):
         yield node.start_mark.line + 1, node.start_mark.column + 1, "Front matter must be a YAML mapping"
         return
-    for problem in linter.run(header, CONFIG):
-        yield problem.line, problem.column, problem.message
+    for problem in linter.run(header, config, filepath=filename):
+        yield problem.line, problem.column, problem.message, problem.level
 
 
-def check_file(path):
+def check_file(path, config):
     """Stop at the first unindented closing delimiter and ignore standalone Markdown rules."""
     with path.open("rb") as source:
-        if source.readline(256).rstrip() != b"---":
+        header = bytearray(source.readline(256))
+        if header.rstrip() != b"---":
             return
-        header = bytearray(b"---\n")
         first = b""
         for line in source:
             if line.rstrip() in (b"---", b"..."):
-                yield from check_header(bytes(header))
+                yield from check_header(bytes(header), config, path.as_posix())
                 return
             if not first and line.strip() and not line.lstrip().startswith(b"#"):
                 first = line.strip()
@@ -66,25 +64,29 @@ def escape(value):
     return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
-def report(filename, line, column, message):
+def report(filename, line, column, message, level="error"):
     """Annotate the original file in Actions and print a clickable location locally."""
     if os.environ.get("GITHUB_ACTIONS") == "true":
         name = escape(filename).replace(":", "%3A").replace(",", "%2C")
-        print(f"::error file={name},line={line},col={column},title=YAML front matter::{escape(message)}")
+        print(f"::{level} file={name},line={line},col={column},title=YAML front matter::{escape(message)}")
     else:
         print(f"{filename}:{line}:{column}: {message}")
 
 
 def main():
     """Check tracked sources and report all failures before returning a nonzero exit status."""
+    config = YamlLintConfig(file=".yamllint.yml")
     failed = False
     for raw in subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0"):
         name = os.fsdecode(raw)
         path = Path(name)
-        if path.suffix.lower() not in EXTENSIONS or path.is_symlink() or not path.is_file():
+        if path.suffix.lower() not in EXTENSIONS or config.is_file_ignored(name):
             continue
-        for line, column, message in check_file(path):
-            report(name, line, column, message)
+        if path.is_symlink() or not path.is_file():
+            continue
+        for problem in check_file(path, config):
+            report(name, *problem)
+            # Match yamllint --strict, which also fails on warnings.
             failed = True
     return int(failed)
 

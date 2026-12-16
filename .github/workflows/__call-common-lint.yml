@@ -718,16 +718,16 @@ jobs:
             exit 1
           fi
 
-      - name: YAML - front matter
-        if: always()
-        shell: bash
-        run: python -I "${RUNNER_TEMP}/lint_front_matter.py"
-
-      - name: YAML - find files
+      - name: YAML - prepare configuration and find files
         id: yaml_files
         if: always()
         shell: bash
         run: |
+          if [ ! -f .yamllint.yml ]; then
+            curl --proto "=https" -fsSL --retry 3 \
+              https://raw.githubusercontent.com/LizardByte/.github/master/.yamllint.yml -o .yamllint.yml
+          fi
+
           # space separated list of files
           FILES=.clang-format
 
@@ -743,15 +743,16 @@ jobs:
 
           echo "found_files=${found_files}" >> "${GITHUB_OUTPUT}"
 
+      - name: YAML - front matter
+        if: always()
+        shell: bash
+        run: python -I "${RUNNER_TEMP}/lint_front_matter.py"
+
       - name: YAML - yamllint
         id: yamllint
         if: always()
         shell: bash
         run: |
-          if [ ! -f .yamllint.yml ]; then
-            curl -sS https://raw.githubusercontent.com/LizardByte/.github/master/.yamllint.yml -o .yamllint.yml
-          fi
-
           echo "::add-matcher::.github/matchers/yamllint.json"
           set +e
           error=0

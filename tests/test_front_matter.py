@@ -6,7 +6,8 @@ import subprocess
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / ".github/scripts/lint_front_matter.py"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / ".github/scripts/lint_front_matter.py"
 
 
 @pytest.fixture
@@ -23,6 +24,7 @@ def checkout(tmp_path, monkeypatch):
         if tracked:
             subprocess.run(["git", "-c", "core.autocrlf=false", "add", "--", name], check=True)
 
+    write(".yamllint.yml", (ROOT / ".yamllint.yml").read_bytes())
     return write
 
 
@@ -35,15 +37,50 @@ def lint(capsys, expected_status):
 
 
 def test_ignores_bodies_and_non_metadata(checkout, capsys):
-    checkout("blog/index.html", b"---\r\ntitle: |\r\n  ---\r\n  Example\r\n---\r\ninvalid: [\r\n---")
+    checkout("blog/index.html", b"---\ntitle: |\n  ---\n  Example\n---\ninvalid: [\n---")
     checkout("assets/style.scss", b"---\n---\nbody {}")
     checkout("feed.xml", b"---\n# comment\n...\ninvalid: [")
     checkout("docs/commands.md", b"---\n\n<details>\nA horizontal rule")
     checkout("docs/link.md", b"---\nSee https://example.org")
     checkout("README.md", b"Intro\n---\ninvalid: [\n---")
     checkout("_site/untracked.md", b"---\ninvalid: [\n---", tracked=False)
+    checkout("removed.md", b"---\ninvalid: [\n---")
+    Path("removed.md").unlink()
     checkout("workflow.yml", b"---\ninvalid: [\n---")
     assert lint(capsys, 0) == ""
+
+
+def test_enforces_shared_yaml_style(checkout, capsys):
+    checkout("post.md", b"---\ntags:\n- release\nfeatured: yes\ntitle:  Example\n---")
+    checkout("layout.html", b"---\ntitle: " + b"x" * 114 + b"\n---")
+    checkout("windows.md", b"---\r\ntitle: Example\r\n---")
+    output = lint(capsys, 1)
+    assert "post.md:3:1: wrong indentation" in output
+    assert "post.md:4:11: truthy value" in output
+    assert "post.md:5:8: too many spaces after colon" in output
+    assert "layout.html:2:121: line too long" in output
+    assert "windows.md:1:4: wrong new line character" in output
+
+
+def test_honors_project_rules_and_ignores_in_strict_mode(checkout, capsys, monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    checkout(".yamllint.yml", b"""---
+ignore: |
+  generated/
+rules:
+  line-length:
+    max: 12
+    level: warning
+    ignore: |
+      docs/*.md
+""")
+    checkout("generated/invalid.md", b"---\ntags: [\n---")
+    checkout("docs/example.md", b"---\ntitle: A long title\n---")
+    checkout("page.md", b"---\ntitle: A long title\ntags:\n- release\n---")
+    assert lint(capsys, 1).splitlines() == [
+        "::warning file=page.md,line=2,col=13,title=YAML front matter::"
+        "line too long (19 > 12 characters) (line-length)",
+    ]
 
 
 def test_reports_all_invalid_files_and_original_positions(checkout, capsys):
@@ -66,6 +103,7 @@ def test_reports_all_invalid_files_and_original_positions(checkout, capsys):
 
 def test_annotates_nested_duplicate_and_escapes_command_data(checkout, capsys, monkeypatch):
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    checkout(".yamllint.yml", b"---\nextends: default\nrules:\n  new-lines: {type: dos}\n")
     checkout("docs/a, 50%.md", b'---\r\nnested:\r\n  "a%\\nb": 1\r\n  "a%\\nb": 2\r\n---')
     assert lint(capsys, 1).splitlines() == [
         '::error file=docs/a%2C 50%25.md,line=4,col=3,title=YAML front matter::'
