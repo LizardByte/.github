@@ -46,6 +46,9 @@ Audit Repos passes `organizations.json` to the reusable `audit_repos` action to 
 default and correct it when `enforce` is selected. `GH_BOT_TOKEN` needs repository Administration access
 across the registry, with read access to audit and write access to apply changes.
 
+Repositories tagged `gitlab-mirror` or `bitbucket-mirror` must have Issues and Pull Requests disabled.
+The audit skips community health checks for repositories with those topics.
+
 The GitLab mirror reads all registered orgs, including private, archived, and forked source repositories.
 Repositories excluded from it are listed as qualified `owner/repository` names in
 `.github/repositories-to-ignore.json`.
