@@ -404,7 +404,7 @@ jobs:
             *) echo "Unsupported runner architecture: ${RUNNER_ARCH}" >&2; exit 1 ;;
           esac
           url="https://github.com/wagoodman/dive/releases/download/v${version}/dive_${version}_linux_${arch}.tar.gz"
-          curl -fsSL --retry 3 -o dive.tar.gz "${url}"
+          curl --proto "=https" -fsSL --retry 3 -o dive.tar.gz "${url}"
           echo "${sha256}  dive.tar.gz" | sha256sum --check
           tar -xzf dive.tar.gz dive
 
