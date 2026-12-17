@@ -11,6 +11,8 @@
 # Repositories without a Bake definition emit a warning and skip Docker builds.
 # `CI_PR` is set for Bake files that use a reduced pull-request platform list.
 # Targets with `no-cache = true` do not import or export the GitHub Actions cache.
+# Dive reports layer efficiency for each platform in the job summary. Scan errors
+# fail the job, but there is no shared efficiency threshold across projects.
 # See https://docs.docker.com/build/bake/ for the standard file format.
 
 name: Docker (called)
@@ -239,11 +241,16 @@ jobs:
       - name: Prepare Bake overrides
         id: prepare
         env:
+          BASE_TAG: ${{ needs.check_dockerfiles.outputs.base_tag }}
           BRANCH: ${{ github.ref }}
           COMMIT: ${{ inputs.release_commit }}
+          EXPORT_ARTIFACTS: ${{ matrix.artifacts }}
           GH_EVENT_REPOSITORY_CLONE_URL: ${{ github.event.repository.clone_url }}
+          PLATFORM: ${{ matrix.platform }}
+          PLATFORM_PAIR: ${{ matrix.platform_pair }}
           PUBLISH_RELEASE: ${{ needs.check_dockerfiles.outputs.publish_release }}
           RELEASE_VERSION: ${{ inputs.release_version }}
+          TARGET: ${{ matrix.target }}
           USE_CACHE: ${{ matrix.cache }}
         shell: bash
         run: |
@@ -253,36 +260,32 @@ jobs:
             branch="${GITHUB_REF_NAME}"
           fi
 
-          target="${{ matrix.target }}"
-          cache_scope="docker-${target}-${{ matrix.platform_pair }}"
-          base_tag="${{ needs.check_dockerfiles.outputs.base_tag }}"
+          cache_scope="docker-${TARGET}-${PLATFORM_PAIR}"
 
           {
             echo "set<<EOF"
-            echo "${target}.platform=${{ matrix.platform }}"
-            echo "${target}.args.BRANCH=${branch}"
-            echo "${target}.args.BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-            echo "${target}.args.BUILD_VERSION=${RELEASE_VERSION}"
-            echo "${target}.args.COMMIT=${commit}"
-            echo "${target}.args.CLONE_URL=${GH_EVENT_REPOSITORY_CLONE_URL}"
-            echo "${target}.args.RELEASE=${PUBLISH_RELEASE}"
+            echo "${TARGET}.platform=${PLATFORM}"
+            echo "${TARGET}.args.BRANCH=${branch}"
+            echo "${TARGET}.args.BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo "${TARGET}.args.BUILD_VERSION=${RELEASE_VERSION}"
+            echo "${TARGET}.args.COMMIT=${commit}"
+            echo "${TARGET}.args.CLONE_URL=${GH_EVENT_REPOSITORY_CLONE_URL}"
+            echo "${TARGET}.args.RELEASE=${PUBLISH_RELEASE}"
 
             if [[ "${USE_CACHE}" == "true" ]]; then
-              echo "${target}.cache-from=type=gha,scope=${cache_scope}"
-              echo "${target}.cache-to=type=gha,mode=max,scope=${cache_scope}"
+              echo "${TARGET}.cache-from=type=gha,scope=${cache_scope}"
+              echo "${TARGET}.cache-to=type=gha,mode=max,scope=${cache_scope}"
             fi
 
             if [[ "${PUBLISH_RELEASE}" == "true" ]]; then
-              image_output="${target}.output=type=image,\"name=${base_tag},ghcr.io/${base_tag}\""
+              image_output="${TARGET}.output=type=image,\"name=${BASE_TAG},ghcr.io/${BASE_TAG}\""
               image_output+=",push-by-digest=true,name-canonical=true,push=true"
               echo "${image_output}"
-              if [[ "${{ matrix.artifacts }}" == "true" ]]; then
-                echo "${target}.output+=type=local,dest=image"
-              fi
-            elif [[ "${{ matrix.artifacts }}" == "true" ]]; then
-              echo "${target}.output=type=local,dest=image"
             else
-              echo "${target}.output=type=cacheonly"
+              echo "${TARGET}.output=type=docker,dest=${RUNNER_TEMP}/image.tar"
+            fi
+            if [[ "${EXPORT_ARTIFACTS}" == "true" ]]; then
+              echo "${TARGET}.output+=type=local,dest=image"
             fi
             echo "EOF"
           } >> "${GITHUB_OUTPUT}"
@@ -352,20 +355,69 @@ jobs:
           if-no-files-found: error
 
       - name: Export digest
+        id: digest
         if: needs.check_dockerfiles.outputs.publish_release == 'true'
         env:
           BUILD_METADATA: ${{ steps.build.outputs.metadata }}
+          TARGET: ${{ matrix.target }}
         shell: bash
         run: |
-          digest=$(jq -r --arg target "${{ matrix.target }}" \
+          digest=$(jq -r --arg target "${TARGET}" \
             '.[$target]["containerimage.digest"] // empty' <<< "${BUILD_METADATA}")
           if [[ ! "${digest}" =~ ^sha256:[0-9a-f]{64}$ ]]; then
-            echo "Unable to find a valid image digest for ${{ matrix.target }}" >&2
+            echo "Unable to find a valid image digest for ${TARGET}" >&2
             exit 1
           fi
 
+          echo "digest=${digest}" >> "${GITHUB_OUTPUT}"
           mkdir -p digests
           touch "digests/${digest#sha256:}"
+
+      - name: Analyze image layers with Dive
+        working-directory: ${{ runner.temp }}
+        env:
+          BASE_TAG: ${{ needs.check_dockerfiles.outputs.base_tag }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+          PLATFORM: ${{ matrix.platform }}
+          VARIANT: ${{ matrix.name || 'default' }}
+        shell: bash
+        run: |
+          trap 'rm -f image.tar dive.json dive.tar.gz dive' EXIT
+          # Keep the registry exporter and its provenance intact on releases.
+          if [[ -n "${DIGEST}" ]]; then
+            ref="ghcr.io/${BASE_TAG}@${DIGEST}"
+            docker pull --platform "${PLATFORM}" "${ref}"
+            image_id=$(docker image inspect --format '{{.Id}}' "${ref}")
+            docker image save --output image.tar "${image_id}"
+          fi
+
+          version="0.13.1"
+          case "${RUNNER_ARCH}" in
+            X64)
+              arch=amd64
+              sha256=0970549eb4a306f8825a84145a2534153badb4d7dcf3febd1967c706367c3d0e
+              ;;
+            ARM64)
+              arch=arm64
+              sha256=2fcd2cf20f634ccdb41efac44048b204bfc867c115641f37a7420693ed480a18
+              ;;
+            *) echo "Unsupported runner architecture: ${RUNNER_ARCH}" >&2; exit 1 ;;
+          esac
+          url="https://github.com/wagoodman/dive/releases/download/v${version}/dive_${version}_linux_${arch}.tar.gz"
+          curl --proto "=https" -fsSL --retry 3 -o dive.tar.gz "${url}"
+          echo "${sha256}  dive.tar.gz" | sha256sum --check
+          tar -xzf dive.tar.gz dive
+
+          ./dive --source docker-archive --json dive.json image.tar
+          # Only include aggregate metrics. Layer commands and file names can contain sensitive data.
+          jq -er '
+            def mib: (. / 1048576 * 100 | round / 100);
+            "### Dive image analysis for \(env.VARIANT) (\(env.PLATFORM))",
+            "- Layers: \(.layer | length)",
+            "- Image size: \(.image.sizeBytes | mib) MiB",
+            "- Efficiency: \(.image.efficiencyScore * 10000 | round / 100)%",
+            "- Wasted space: \(.image.inefficientBytes | mib) MiB"
+          ' dive.json >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Upload digest
         if: needs.check_dockerfiles.outputs.publish_release == 'true'
