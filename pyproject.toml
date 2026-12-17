@@ -27,7 +27,7 @@ common-lint = [
     "nbqa[toolchain]==1.10.0",
 ]
 lint-c = [
-    "clang-format==23.1.5",
+    "clang-format==23.1.8",
     "cmakelang==0.6.13",
 ]
 lint-yaml = [
