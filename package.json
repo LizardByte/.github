@@ -9,6 +9,6 @@
   },
   "devDependencies": {
     "@bugron/validate-dependabot-yaml": "0.3.4",
-    "renovate": "45.6.3"
+    "renovate": "45.44.5"
   }
 }
