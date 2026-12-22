@@ -116,20 +116,24 @@ def test_install_image_scanners(tmp_path, runner, dive_arch, dockle_arch, corrup
 
 
 @pytest.mark.parametrize("publish", [False, True])
-def test_scan_image_with_dive_and_dockle(tmp_path, publish):
-    """Scan the same archive twice, report findings without details, and remove temporary files."""
+@pytest.mark.parametrize("fatal", [0, 1])
+def test_scan_image_with_dive_and_dockle(tmp_path, publish, fatal):
+    """Report both scans before failing on fatal Dockle findings and removing temporary files."""
     step = next(step for step in STEPS if step.get("name") == "Scan image with Dive and Dockle")
     dive = {"layer": [{}], "image": {"sizeBytes": 1048576, "efficiencyScore": 0.5, "inefficientBytes": 524288}}
     dockle = {
-        "summary": {"fatal": 1, "warn": 1, "info": 1, "pass": 1},
+        "summary": {"fatal": fatal, "warn": 1, "info": 1, "pass": 1},
         "details": [
-            {"level": "FATAL", "code": "CIS-DI-0010", "title": "Do not store secret files",
-             "alerts": ["sensitive-file-name"]},
             {"level": "WARN", "code": "CIS-DI-0006", "title": "Add a health check"},
             {"level": "INFO", "code": "CIS-DI-0008", "title": "Review setuid files"},
             {"level": "PASS", "code": "DKL-DI-0001", "title": "Avoid sudo"},
         ],
     }
+    if fatal:
+        dockle["details"].append({
+            "level": "FATAL", "code": "CIS-DI-0010", "title": "Do not store secret files",
+            "alerts": ["sensitive-file-name"],
+        })
     commands = [
         ("dive", "--source docker-archive --json dive.json image.tar", dive),
         ("dockle", "--input image.tar --format json --output dockle.json --exit-code 0", dockle),
@@ -166,14 +170,16 @@ def test_scan_image_with_dive_and_dockle(tmp_path, publish):
         "PLATFORM": "linux/arm64/v8",
         "VARIANT": "default",
     }
-    subprocess.run(["bash", "-eo", "pipefail", "-c", docker + step["run"]], cwd=tmp_path, env=env, check=True)
+    result = subprocess.run(["bash", "-eo", "pipefail", "-c", docker + step["run"]],
+                            cwd=tmp_path, env=env, check=False)
 
+    assert result.returncode == fatal
     summary = (tmp_path / "summary").read_text(encoding="utf-8")
     assert "### Dive image analysis for default (linux/arm64/v8)" in summary
     assert "- Efficiency: 50%" in summary
     assert "### Dockle image lint for default (linux/arm64/v8)" in summary
-    assert "- Fatal: 1 | Warnings: 1 | Informational: 1" in summary
-    assert "**FATAL** `CIS-DI-0010` Do not store secret files" in summary
+    assert f"- Fatal: {fatal} | Warnings: 1 | Informational: 1" in summary
+    assert ("**FATAL** `CIS-DI-0010` Do not store secret files" in summary) == bool(fatal)
     assert "**WARN** `CIS-DI-0006` Add a health check" in summary
     assert "**INFO** `CIS-DI-0008` Review setuid files" in summary
     assert "DKL-DI-0001" not in summary

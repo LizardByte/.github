@@ -12,7 +12,7 @@
 # `CI_PR` is set for Bake files that use a reduced pull-request platform list.
 # Targets with `no-cache = true` do not import or export the GitHub Actions cache.
 # Dive reports layer efficiency and Dockle reports image lint findings for each
-# platform. Scanner errors fail the job. Metrics and findings are informational.
+# platform. Scanner errors and fatal Dockle findings fail the job.
 # See https://docs.docker.com/build/bake/ for the standard file format.
 
 name: Docker (called)
@@ -429,6 +429,7 @@ jobs:
             "- Wasted space: \(.image.inefficientBytes | mib) MiB"
           ' dive.json >> "${GITHUB_STEP_SUMMARY}"
 
+          # Publish the report before enforcing the fatal threshold.
           ./dockle --input image.tar --format json --output dockle.json --exit-code 0
           # Include checkpoint titles without the alert details, which can contain image file names or values.
           jq -er '
@@ -438,6 +439,12 @@ jobs:
             (.details[]? | select(.level == "FATAL" or .level == "WARN" or .level == "INFO")
               | "- **\(.level)** `\(.code)` \(.title)")
           ' dockle.json >> "${GITHUB_STEP_SUMMARY}"
+
+          fatal_findings=$(jq -er '.summary.fatal | numbers' dockle.json)
+          if (( fatal_findings > 0 )); then
+            echo "::error::Dockle reported ${fatal_findings} fatal findings. See the job summary for the checkpoints."
+            exit 1
+          fi
 
       - name: Upload digest
         if: needs.check_dockerfiles.outputs.publish_release == 'true'
