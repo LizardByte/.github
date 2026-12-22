@@ -1,4 +1,4 @@
-"""Exercise the shared Docker job's Bake outputs for one platform at a time."""
+"""Exercise the shared Docker job's Bake outputs and image scans."""
 
 import hashlib
 import json
@@ -67,41 +67,115 @@ def test_release_scan_digest(tmp_path, digest):
         assert (tmp_path / "digests" / digest.removeprefix("sha256:")).is_file()
 
 
-@pytest.mark.parametrize("runner, arch", [("X64", "amd64"), ("ARM64", "arm64")])
-@pytest.mark.parametrize("corrupt", [False, True])
-def test_install_dive(tmp_path, runner, arch, corrupt):
-    """Install the matching archive from the latest release only after checking its digest."""
-    step = next(step for step in STEPS if step.get("name") == "Install Dive")
+@pytest.mark.parametrize("runner, dive_arch, dockle_arch", [("X64", "amd64", "64bit"), ("ARM64", "arm64", "ARM64")])
+@pytest.mark.parametrize("corrupt", [None, "dive", "dockle"])
+def test_install_image_scanners(tmp_path, runner, dive_arch, dockle_arch, corrupt):
+    """Check each scanner's archive against its own release checksum before extraction."""
+    step = next(step for step in STEPS if step.get("name") == "Install image scanners")
     release = tmp_path / "release"
-    release.mkdir()
-    binary = release / "dive"
-    binary.write_bytes(b"test binary")
-    archive = release / f"dive_1.2.3_linux_{arch}.tar.gz"
-    with tarfile.open(archive, "w:gz") as package:
-        package.add(binary, arcname="dive")
-    checksum = "0" * 64 if corrupt else hashlib.sha256(archive.read_bytes()).hexdigest()
-    (release / "dive_1.2.3_checksums.txt").write_text(
-        f"{'a' * 64}  another_platform.tar.gz\n{checksum}  {archive.name}\n", encoding="utf-8"
-    )
-    # Substitute only the network call. An explicit tag or an unexpected asset pattern must fail.
+    scanners = [
+        ("wagoodman", "dive", f"linux_{dive_arch}"),
+        ("goodwithtech", "dockle", f"Linux-{dockle_arch}"),
+    ]
+    for owner, name, platform in scanners:
+        assets = release / owner / name
+        assets.mkdir(parents=True)
+        binary = assets / name
+        binary.write_bytes(name.encode())
+        archive = assets / f"{name}_1.2.3_{platform}.tar.gz"
+        with tarfile.open(archive, "w:gz") as package:
+            package.add(binary, arcname=name)
+        checksum = "0" * 64 if corrupt == name else hashlib.sha256(archive.read_bytes()).hexdigest()
+        (assets / f"{name}_1.2.3_checksums.txt").write_text(
+            f"{'a' * 64}  another_platform.tar.gz\n{checksum}  {archive.name}\n", encoding="utf-8"
+        )
+
+    # Substitute only the network call. An explicit tag or unexpected asset pattern must fail.
     download = """
-    set -e -o pipefail
     gh() {
-      [[ "$1 $2 $3 $4" == "release download --repo wagoodman/dive" ]] || return 1
+      [[ "$1 $2 $3" == "release download --repo" ]] || return 1
+      local assets="$RELEASE/$4"
       shift 4
       while (( $# )); do
         [[ "$1" == "--pattern" ]] || return 1
-        cp "$RELEASE"/$2 .
+        cp "$assets"/$2 . || return 1
         shift 2
       done
     }
     """
     env = {**os.environ, "RELEASE": str(release), "RUNNER_ARCH": runner, "RUNNER_TEMP": str(tmp_path)}
-    result = subprocess.run(["bash", "-c", download + step["run"]], cwd=tmp_path, env=env, check=False)
-    installed = tmp_path / "dive"
+    result = subprocess.run(["bash", "-eo", "pipefail", "-c", download + step["run"]],
+                            cwd=tmp_path, env=env, check=False)
     if corrupt:
         assert result.returncode != 0
-        assert not installed.exists()
+        assert not (tmp_path / corrupt).exists()
     else:
         assert result.returncode == 0
-        assert installed.read_bytes() == binary.read_bytes()
+        for _, name, _ in scanners:
+            assert (tmp_path / name).read_bytes() == name.encode()
+
+
+@pytest.mark.parametrize("publish", [False, True])
+def test_scan_image_with_dive_and_dockle(tmp_path, publish):
+    """Scan the same archive twice, report findings without details, and remove temporary files."""
+    step = next(step for step in STEPS if step.get("name") == "Scan image with Dive and Dockle")
+    dive = {"layer": [{}], "image": {"sizeBytes": 1048576, "efficiencyScore": 0.5, "inefficientBytes": 524288}}
+    dockle = {
+        "summary": {"fatal": 1, "warn": 1, "info": 1, "pass": 1},
+        "details": [
+            {"level": "FATAL", "code": "CIS-DI-0010", "title": "Do not store secret files",
+             "alerts": ["sensitive-file-name"]},
+            {"level": "WARN", "code": "CIS-DI-0006", "title": "Add a health check"},
+            {"level": "INFO", "code": "CIS-DI-0008", "title": "Review setuid files"},
+            {"level": "PASS", "code": "DKL-DI-0001", "title": "Avoid sudo"},
+        ],
+    }
+    commands = [
+        ("dive", "--source docker-archive --json dive.json image.tar", dive),
+        ("dockle", "--input image.tar --format json --output dockle.json --exit-code 0", dockle),
+    ]
+    for scanner, args, report in commands:
+        binary = tmp_path / scanner
+        binary.write_text(
+            "#!/usr/bin/env bash\n"
+            f"[[ \"$*\" == '{args}' ]] || exit 2\n"
+            "[[ $(cat image.tar) == 'shared archive' ]] || exit 2\n"
+            f"cat > {scanner}.json <<'EOF'\n{json.dumps(report)}\nEOF\n",
+            encoding="utf-8", newline="\n",
+        )
+        binary.chmod(0o755)
+
+    if not publish:
+        (tmp_path / "image.tar").write_bytes(b"shared archive")
+    docker = """
+    docker() {
+      [[ -n "$DIGEST" ]] || return 1
+      case "$*" in
+        "pull --platform $PLATFORM ghcr.io/$BASE_TAG@$DIGEST") ;;
+        "image inspect --format {{.Id}} ghcr.io/$BASE_TAG@$DIGEST") echo 'sha256:image-id' ;;
+        'image save --output image.tar sha256:image-id') printf 'shared archive' > image.tar ;;
+        *) return 1 ;;
+      esac
+    }
+    """
+    env = {
+        **os.environ,
+        "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+        "BASE_TAG": "lizardbyte/demo",
+        "DIGEST": "sha256:" + "a" * 64 if publish else "",
+        "PLATFORM": "linux/arm64/v8",
+        "VARIANT": "default",
+    }
+    subprocess.run(["bash", "-eo", "pipefail", "-c", docker + step["run"]], cwd=tmp_path, env=env, check=True)
+
+    summary = (tmp_path / "summary").read_text(encoding="utf-8")
+    assert "### Dive image analysis for default (linux/arm64/v8)" in summary
+    assert "- Efficiency: 50%" in summary
+    assert "### Dockle image lint for default (linux/arm64/v8)" in summary
+    assert "- Fatal: 1 | Warnings: 1 | Informational: 1" in summary
+    assert "**FATAL** `CIS-DI-0010` Do not store secret files" in summary
+    assert "**WARN** `CIS-DI-0006` Add a health check" in summary
+    assert "**INFO** `CIS-DI-0008` Review setuid files" in summary
+    assert "DKL-DI-0001" not in summary
+    assert "sensitive-file-name" not in summary
+    assert {path.name for path in tmp_path.iterdir()} == {"summary"}

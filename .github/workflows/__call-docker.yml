@@ -11,8 +11,8 @@
 # Repositories without a Bake definition emit a warning and skip Docker builds.
 # `CI_PR` is set for Bake files that use a reduced pull-request platform list.
 # Targets with `no-cache = true` do not import or export the GitHub Actions cache.
-# Dive reports layer efficiency for each platform in the job summary. Scan errors
-# fail the job, but there is no shared efficiency threshold across projects.
+# Dive reports layer efficiency and Dockle reports image lint findings for each
+# platform. Scanner errors fail the job. Metrics and findings are informational.
 # See https://docs.docker.com/build/bake/ for the standard file format.
 
 name: Docker (called)
@@ -373,27 +373,34 @@ jobs:
           mkdir -p digests
           touch "digests/${digest#sha256:}"
 
-      - name: Install Dive
+      - name: Install image scanners
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           case "${RUNNER_ARCH}" in
-            X64) arch=amd64 ;;
-            ARM64) arch=arm64 ;;
+            X64) dive_arch=amd64; dockle_arch=64bit ;;
+            ARM64) dive_arch=arm64; dockle_arch=ARM64 ;;
             *) echo "Unsupported runner architecture: ${RUNNER_ARCH}" >&2; exit 1 ;;
           esac
 
-          # Fetch both assets from one release. Only the selected archive should be present for verification.
-          download_dir=$(mktemp -d "${RUNNER_TEMP}/dive.XXXXXXXX")
-          cd "${download_dir}"
-          gh release download --repo wagoodman/dive \
-            --pattern "dive_*_linux_${arch}.tar.gz" \
-            --pattern 'dive_*_checksums.txt'
-          sha256sum --check --strict --ignore-missing dive_*_checksums.txt
-          tar -xzf dive_*_linux_"${arch}".tar.gz -C "${RUNNER_TEMP}" dive
+          install_scanner() (
+            local repo="$1" binary="$2" archive_pattern="$3" download_dir
+            download_dir=$(mktemp -d "${RUNNER_TEMP}/${binary}.XXXXXXXX")
+            trap 'rm -rf -- "${download_dir}"' EXIT
+            cd "${download_dir}"
+            # Verify only the selected archive with the checksum manifest from the same release.
+            gh release download --repo "${repo}" \
+              --pattern "${archive_pattern}" \
+              --pattern "${binary}_*_checksums.txt"
+            sha256sum --check --strict --ignore-missing "${binary}"_*_checksums.txt
+            tar -xzf "${binary}"_*.tar.gz -C "${RUNNER_TEMP}" "${binary}"
+          )
 
-      - name: Analyze image layers with Dive
+          install_scanner wagoodman/dive dive "dive_*_linux_${dive_arch}.tar.gz"
+          install_scanner goodwithtech/dockle dockle "dockle_*_Linux-${dockle_arch}.tar.gz"
+
+      - name: Scan image with Dive and Dockle
         working-directory: ${{ runner.temp }}
         env:
           BASE_TAG: ${{ needs.check_dockerfiles.outputs.base_tag }}
@@ -402,7 +409,7 @@ jobs:
           VARIANT: ${{ matrix.name || 'default' }}
         shell: bash
         run: |
-          trap 'rm -f image.tar dive.json dive' EXIT
+          trap 'rm -f image.tar dive.json dive dockle.json dockle' EXIT
           # Keep the registry exporter and its provenance intact on releases.
           if [[ -n "${DIGEST}" ]]; then
             ref="ghcr.io/${BASE_TAG}@${DIGEST}"
@@ -421,6 +428,16 @@ jobs:
             "- Efficiency: \(.image.efficiencyScore * 10000 | round / 100)%",
             "- Wasted space: \(.image.inefficientBytes | mib) MiB"
           ' dive.json >> "${GITHUB_STEP_SUMMARY}"
+
+          ./dockle --input image.tar --format json --output dockle.json --exit-code 0
+          # Include checkpoint titles without the alert details, which can contain image file names or values.
+          jq -er '
+            "",
+            "### Dockle image lint for \(env.VARIANT) (\(env.PLATFORM))",
+            "- Fatal: \(.summary.fatal) | Warnings: \(.summary.warn) | Informational: \(.summary.info)",
+            (.details[]? | select(.level == "FATAL" or .level == "WARN" or .level == "INFO")
+              | "- **\(.level)** `\(.code)` \(.title)")
+          ' dockle.json >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Upload digest
         if: needs.check_dockerfiles.outputs.publish_release == 'true'
