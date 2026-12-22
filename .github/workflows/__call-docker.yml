@@ -12,7 +12,8 @@
 # `CI_PR` is set for Bake files that use a reduced pull-request platform list.
 # Targets with `no-cache = true` do not import or export the GitHub Actions cache.
 # Dive reports layer efficiency and Dockle reports image lint findings for each
-# platform. Scanner errors and fatal Dockle findings fail the job.
+# platform. Dockle reads .dockleignore from the repository root. Scanner errors
+# and remaining fatal Dockle findings fail the job.
 # See https://docs.docker.com/build/bake/ for the standard file format.
 
 name: Docker (called)
@@ -429,9 +430,13 @@ jobs:
             "- Wasted space: \(.image.inefficientBytes | mib) MiB"
           ' dive.json >> "${GITHUB_STEP_SUMMARY}"
 
-          # Publish the report before enforcing the fatal threshold.
-          ./dockle --input image.tar --format json --output dockle.json --exit-code 0
-          # Include checkpoint titles without the alert details, which can contain image file names or values.
+          # Dockle looks for .dockleignore in its working directory. Keep the archive and reports in runner.temp.
+          (
+            cd "${GITHUB_WORKSPACE}"
+            "${RUNNER_TEMP}/dockle" --input "${RUNNER_TEMP}/image.tar" --format json \
+              --output "${RUNNER_TEMP}/dockle.json" --exit-code 0
+          )
+          # Publish titles before enforcing the fatal threshold. Alert details can contain file names or values.
           jq -er '
             "",
             "### Dockle image lint for \(env.VARIANT) (\(env.PLATFORM))",

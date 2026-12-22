@@ -117,9 +117,14 @@ def test_install_image_scanners(tmp_path, runner, dive_arch, dockle_arch, corrup
 
 @pytest.mark.parametrize("publish", [False, True])
 @pytest.mark.parametrize("fatal", [0, 1])
-def test_scan_image_with_dive_and_dockle(tmp_path, publish, fatal):
-    """Report both scans before failing on fatal Dockle findings and removing temporary files."""
+@pytest.mark.parametrize("ignore_file", [False, True])
+def test_scan_image_with_dive_and_dockle(tmp_path, publish, fatal, ignore_file):
+    """Dockle reads the caller policy and remaining fatal findings still fail after both reports."""
     step = next(step for step in STEPS if step.get("name") == "Scan image with Dive and Dockle")
+    workspace = tmp_path / "consumer checkout"
+    workspace.mkdir()
+    if ignore_file:
+        (workspace / ".dockleignore").write_text("DKL-DI-0005\n", encoding="utf-8", newline="\n")
     dive = {"layer": [{}], "image": {"sizeBytes": 1048576, "efficiencyScore": 0.5, "inefficientBytes": 524288}}
     dockle = {
         "summary": {"fatal": fatal, "warn": 1, "info": 1, "pass": 1},
@@ -135,16 +140,21 @@ def test_scan_image_with_dive_and_dockle(tmp_path, publish, fatal):
             "alerts": ["sensitive-file-name"],
         })
     commands = [
-        ("dive", "--source docker-archive --json dive.json image.tar", dive),
-        ("dockle", "--input image.tar --format json --output dockle.json --exit-code 0", dockle),
+        ("dive", "--source docker-archive --json dive.json image.tar", dive, tmp_path),
+        ("dockle", f'--input {tmp_path}/image.tar --format json --output {tmp_path}/dockle.json --exit-code 0',
+         dockle, workspace),
     ]
-    for scanner, args, report in commands:
+    for scanner, args, report, directory in commands:
         binary = tmp_path / scanner
+        policy_check = ""
+        if scanner == "dockle" and ignore_file:
+            policy_check = "[[ $(cat .dockleignore) == 'DKL-DI-0005' ]] || exit 2\n"
         binary.write_text(
-            "#!/usr/bin/env bash\n"
+            f"#!/usr/bin/env bash\n{policy_check}"
+            f"[[ \"$PWD\" == '{directory}' ]] || exit 2\n"
             f"[[ \"$*\" == '{args}' ]] || exit 2\n"
-            "[[ $(cat image.tar) == 'shared archive' ]] || exit 2\n"
-            f"cat > {scanner}.json <<'EOF'\n{json.dumps(report)}\nEOF\n",
+            "[[ $(cat \"$RUNNER_TEMP/image.tar\") == 'shared archive' ]] || exit 2\n"
+            f"cat > \"$RUNNER_TEMP/{scanner}.json\" <<'EOF'\n{json.dumps(report)}\nEOF\n",
             encoding="utf-8", newline="\n",
         )
         binary.chmod(0o755)
@@ -164,6 +174,8 @@ def test_scan_image_with_dive_and_dockle(tmp_path, publish, fatal):
     """
     env = {
         **os.environ,
+        "GITHUB_WORKSPACE": str(workspace),
+        "RUNNER_TEMP": str(tmp_path),
         "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
         "BASE_TAG": "lizardbyte/demo",
         "DIGEST": "sha256:" + "a" * 64 if publish else "",
@@ -184,4 +196,5 @@ def test_scan_image_with_dive_and_dockle(tmp_path, publish, fatal):
     assert "**INFO** `CIS-DI-0008` Review setuid files" in summary
     assert "DKL-DI-0001" not in summary
     assert "sensitive-file-name" not in summary
-    assert {path.name for path in tmp_path.iterdir()} == {"summary"}
+    assert set(tmp_path.iterdir()) == {tmp_path / "summary", workspace}
+    assert {path.name for path in workspace.iterdir()} == ({".dockleignore"} if ignore_file else set())
