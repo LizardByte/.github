@@ -31,12 +31,14 @@ jobs:
           persist-credentials: false
 
       - name: Audit
-        uses: LizardByte/actions/actions/audit_repos@7132daf65066fbdeac666008a3b3ae87c8311d86  # v2026.1213.30823
+        uses: LizardByte/actions/actions/audit_repos@b31fc6b89b874bf38bac07a41dc86c8af33c1e38
         with:
           allowEmptyDescription: true
           checkDiscussions: org
+          checkMirrorCommunityFiles: false
           enforceForkPrApproval: ${{ github.event_name == 'schedule' || inputs.enforce }}
           forkPrApproval: all_external_contributors
+          mirrorTopics: gitlab-mirror, bitbucket-mirror
           orgDiscussionsRepo: LizardByte/community
           organizationsFile: organizations.json
           token: ${{ secrets.GH_BOT_TOKEN }}
