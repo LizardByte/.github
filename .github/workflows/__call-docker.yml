@@ -373,6 +373,26 @@ jobs:
           mkdir -p digests
           touch "digests/${digest#sha256:}"
 
+      - name: Install Dive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          case "${RUNNER_ARCH}" in
+            X64) arch=amd64 ;;
+            ARM64) arch=arm64 ;;
+            *) echo "Unsupported runner architecture: ${RUNNER_ARCH}" >&2; exit 1 ;;
+          esac
+
+          # Fetch both assets from one release. Only the selected archive should be present for verification.
+          download_dir=$(mktemp -d "${RUNNER_TEMP}/dive.XXXXXXXX")
+          cd "${download_dir}"
+          gh release download --repo wagoodman/dive \
+            --pattern "dive_*_linux_${arch}.tar.gz" \
+            --pattern 'dive_*_checksums.txt'
+          sha256sum --check --strict --ignore-missing dive_*_checksums.txt
+          tar -xzf dive_*_linux_"${arch}".tar.gz -C "${RUNNER_TEMP}" dive
+
       - name: Analyze image layers with Dive
         working-directory: ${{ runner.temp }}
         env:
@@ -382,7 +402,7 @@ jobs:
           VARIANT: ${{ matrix.name || 'default' }}
         shell: bash
         run: |
-          trap 'rm -f image.tar dive.json dive.tar.gz dive' EXIT
+          trap 'rm -f image.tar dive.json dive' EXIT
           # Keep the registry exporter and its provenance intact on releases.
           if [[ -n "${DIGEST}" ]]; then
             ref="ghcr.io/${BASE_TAG}@${DIGEST}"
@@ -390,23 +410,6 @@ jobs:
             image_id=$(docker image inspect --format '{{.Id}}' "${ref}")
             docker image save --output image.tar "${image_id}"
           fi
-
-          version="0.13.1"
-          case "${RUNNER_ARCH}" in
-            X64)
-              arch=amd64
-              sha256=0970549eb4a306f8825a84145a2534153badb4d7dcf3febd1967c706367c3d0e
-              ;;
-            ARM64)
-              arch=arm64
-              sha256=2fcd2cf20f634ccdb41efac44048b204bfc867c115641f37a7420693ed480a18
-              ;;
-            *) echo "Unsupported runner architecture: ${RUNNER_ARCH}" >&2; exit 1 ;;
-          esac
-          url="https://github.com/wagoodman/dive/releases/download/v${version}/dive_${version}_linux_${arch}.tar.gz"
-          curl --proto "=https" -fsSL --retry 3 -o dive.tar.gz "${url}"
-          echo "${sha256}  dive.tar.gz" | sha256sum --check
-          tar -xzf dive.tar.gz dive
 
           ./dive --source docker-archive --json dive.json image.tar
           # Only include aggregate metrics. Layer commands and file names can contain sensitive data.

@@ -1,9 +1,11 @@
 """Exercise the shared Docker job's Bake outputs for one platform at a time."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
+import tarfile
 
 import pytest
 import yaml
@@ -63,3 +65,43 @@ def test_release_scan_digest(tmp_path, digest):
         assert result.returncode == 0
         assert output.read_text(encoding="utf-8").strip() == f"digest={digest}"
         assert (tmp_path / "digests" / digest.removeprefix("sha256:")).is_file()
+
+
+@pytest.mark.parametrize("runner, arch", [("X64", "amd64"), ("ARM64", "arm64")])
+@pytest.mark.parametrize("corrupt", [False, True])
+def test_install_dive(tmp_path, runner, arch, corrupt):
+    """Install the matching archive from the latest release only after checking its digest."""
+    step = next(step for step in STEPS if step.get("name") == "Install Dive")
+    release = tmp_path / "release"
+    release.mkdir()
+    binary = release / "dive"
+    binary.write_bytes(b"test binary")
+    archive = release / f"dive_1.2.3_linux_{arch}.tar.gz"
+    with tarfile.open(archive, "w:gz") as package:
+        package.add(binary, arcname="dive")
+    checksum = "0" * 64 if corrupt else hashlib.sha256(archive.read_bytes()).hexdigest()
+    (release / "dive_1.2.3_checksums.txt").write_text(
+        f"{'a' * 64}  another_platform.tar.gz\n{checksum}  {archive.name}\n", encoding="utf-8"
+    )
+    # Substitute only the network call. An explicit tag or an unexpected asset pattern must fail.
+    download = """
+    set -e -o pipefail
+    gh() {
+      [[ "$1 $2 $3 $4" == "release download --repo wagoodman/dive" ]] || return 1
+      shift 4
+      while (( $# )); do
+        [[ "$1" == "--pattern" ]] || return 1
+        cp "$RELEASE"/$2 .
+        shift 2
+      done
+    }
+    """
+    env = {**os.environ, "RELEASE": str(release), "RUNNER_ARCH": runner, "RUNNER_TEMP": str(tmp_path)}
+    result = subprocess.run(["bash", "-c", download + step["run"]], cwd=tmp_path, env=env, check=False)
+    installed = tmp_path / "dive"
+    if corrupt:
+        assert result.returncode != 0
+        assert not installed.exists()
+    else:
+        assert result.returncode == 0
+        assert installed.read_bytes() == binary.read_bytes()
