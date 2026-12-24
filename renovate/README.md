@@ -170,3 +170,11 @@ nonstandard tags.
 Use the same `depName` and compatible versioning across sources that track the same dependency.
 Renovate can then group matching updates from different architecture assets and the CPM lock
 into one pull request.
+
+
+## Jekyll CDN integrity
+
+For a cdnjs script or stylesheet in Jekyll front matter, put `integrity` on the line immediately
+after `src` or `href`. The [Jekyll preset](jekyll.json5) uses the asset path to look up the new
+hash when the version changes. It also recognizes `sri` in existing data files. If another field
+separates the URL and hash, Renovate can update the URL alone.
