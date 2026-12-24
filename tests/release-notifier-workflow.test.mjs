@@ -22,7 +22,8 @@ test('create blog post does not interpolate release data into its shell script',
 
 test('release posts use Jackal repository, badge and thumbnail fields', () => {
   assert.match(runScript, /echo "github_repository: \$\{REPOSITORY\}"/);
-  assert.match(runScript, /echo "github_badges: \[follow, forks, stars\]"/);
+  assert.match(runScript, /echo "github_badges:"\s+echo "  - follow"\s+echo "  - forks"\s+echo "  - stars"/);
+  assert.match(runScript, /echo "tags:"\s+echo "  - release"\s+echo "  - \$\{repo_lower\}"/);
   assert.match(runScript, /echo "thumbnail: \$\{thumbnail_url\}"/);
   assert.doesNotMatch(runScript, /echo "(?:gh-repo|gh-badge|thumbnail-img):/);
 });
