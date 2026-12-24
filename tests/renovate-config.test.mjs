@@ -11,6 +11,7 @@ import {get as getVersioning} from 'renovate/dist/modules/versioning/index.js';
 import {defaultConfig as ansibleDefaults, extractPackageFile as extractAnsiblePackageFile} from 'renovate/dist/modules/manager/ansible/index.js';
 import {defaultConfig as ansibleGalaxyDefaults, extractPackageFile as extractAnsibleGalaxyPackageFile} from 'renovate/dist/modules/manager/ansible-galaxy/index.js';
 import {extractPackageFile as extractCdnUrlPackageFile} from 'renovate/dist/modules/manager/cdnurl/index.js';
+import {CdnjsDatasource} from 'renovate/dist/modules/datasource/cdnjs/index.js';
 import {massageCustomDatasourceConfig} from 'renovate/dist/modules/datasource/custom/utils.js';
 import {GithubReleaseAttachmentsDatasource} from 'renovate/dist/modules/datasource/github-release-attachments/index.js';
 import {GithubReleasesDatasource} from 'renovate/dist/modules/datasource/github-releases/index.js';
@@ -1054,6 +1055,54 @@ test('keeps commented Sphinx examples outside the selected Python path', () => {
     matchesManagerFilePattern('examples/sphinx/source/conf.py', sourceNpmCdnManager.managerFilePatterns),
     false,
   );
+});
+
+test('updates the cdnjs version and integrity together in Jekyll front matter', async t => {
+  const config = mergeChildConfig(getConfig(), renovateConfig);
+  const oldDigest = 'sha512-' + Buffer.alloc(64, 1).toString('base64');
+  const newDigest = 'sha512-' + Buffer.alloc(64, 2).toString('base64');
+  t.mock.method(CdnjsDatasource.prototype, 'getReleases', async () => ({
+    releases: [{version: '4.3.1'}, {version: '4.4.0'}],
+  }));
+  t.mock.method(CdnjsDatasource.prototype, 'getDigest', async ({packageName}, version) => {
+    assert.equal(packageName, 'plotly.js/plotly.min.js');
+    return version === '4.4.0' ? newDigest : oldDigest;
+  });
+
+  const localDir = fs.mkdtempSync(path.join(os.tmpdir(), 'renovate-jekyll-'));
+  const originalGlobalConfig = GlobalConfig.get();
+  GlobalConfig.set({...originalGlobalConfig, localDir});
+  t.after(() => {
+    GlobalConfig.set(originalGlobalConfig);
+    fs.rmSync(localDir, {recursive: true});
+  });
+
+  for (const [packageFile, quote, newline] of [
+    ['gh-pages-template/index.html', '"', '\n'],
+    ['roadmap.html', "'", '\r\n'],
+    ['_config.yml', '', '\n'],
+  ]) {
+    const content = [
+      '---',
+      'scripts:',
+      '  - src: "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/4.3.1/plotly.min.js"',
+      `    integrity: ${quote}${oldDigest}${quote}`,
+      '  - src: "https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"',
+      '---',
+    ].join(newline);
+    const manager = config.customManagers.find(item => matchesManagerFilePattern(packageFile, item.managerFilePatterns));
+    const scan = extractRegexPackageFile(content, packageFile, manager);
+    const [dependency, neighbor] = scan.deps;
+    assert.equal(dependency.currentDigest, oldDigest, packageFile);
+    assert.equal(neighbor.currentDigest, undefined);
+    const options = {...config, ...scan, ...dependency, manager: 'regex', packageFile, depIndex: 0};
+    const result = await lookupUpdates(options);
+    const {val, err} = result.unwrap();
+    assert.ifError(err);
+    assert.equal(val.updates.length, 1);
+    const updated = await doAutoReplace({...options, ...val.updates[0]}, content, false);
+    assert.equal(updated, content.replace('4.3.1', '4.4.0').replace(oldDigest, newDigest));
+  }
 });
 
 test('lists URLs and annotated pins in Jekyll data files under one dashboard entry', () => {
