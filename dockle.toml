@@ -28,7 +28,6 @@ extra_stylesheets = [
 ]
 extra_javascript = [
   "https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840/dist/crowdin.js",
-  "https://cdn.jsdelivr.net/npm/@lizardbyte/shared-web@2026.1107.31840/dist/ranking-sorter.js",
   "js/crowdin.js",
   "js/projects.js",
 ]
