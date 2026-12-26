@@ -193,6 +193,16 @@ function extractWorkflowVersions(content, fileName = '.github/workflows/ci-build
     .flatMap(manager => extractRegexPackageFile(content, fileName, manager)?.deps ?? []);
 }
 
+function assertWorkflowVersions(dependencies) {
+  const versions = dependencies.map(summarizeDependency).sort((a, b) => a.depName.localeCompare(b.depName));
+  assert.deepEqual(versions, [
+    expectedDependency('15.1', 'custom.freebsd-vm', 'freebsd', 'freebsd', 'loose'),
+    expectedDependency('24', 'github-releases', 'node', 'actions/node-versions', 'node'),
+    expectedDependency('3.14', 'github-releases', 'python', 'actions/python-versions', 'npm'),
+    expectedDependency('4.1', 'ruby-version', 'ruby', 'ruby', 'semver-partial'),
+  ]);
+}
+
 test('updates annotated workflow versions without changing their precision', () => {
   const content = [
     'env:',
@@ -205,13 +215,8 @@ test('updates annotated workflow versions without changing their precision', () 
     '  # renovate: freebsd-version',
     "  FREEBSD_VERSION: '15.1'",
   ].join('\r\n');
-  const dependencies = extractWorkflowVersions(content).sort((a, b) => a.depName.localeCompare(b.depName));
-  assert.deepEqual(dependencies.map(summarizeDependency), [
-    expectedDependency('15.1', 'custom.freebsd-vm', 'freebsd', 'freebsd', 'loose'),
-    expectedDependency('24', 'github-releases', 'node', 'actions/node-versions', 'node'),
-    expectedDependency('3.14', 'github-releases', 'python', 'actions/python-versions', 'npm'),
-    expectedDependency('4.1', 'ruby-version', 'ruby', 'ruby', 'semver-partial'),
-  ]);
+  const dependencies = extractWorkflowVersions(content);
+  assertWorkflowVersions(dependencies);
   assert.deepEqual(extractWorkflowVersions(content, 'action.yml'), []);
   const releases = {freebsd: '15.2', node: '26.1.0-123', python: '3.15.0-456', ruby: '4.2.1'};
   let updated = content;
@@ -233,6 +238,61 @@ test('updates annotated workflow versions without changing their precision', () 
   assert.equal(extractWorkflowVersions(updated, '.github/workflows/build.yaml').length, 4);
 });
 
+test('updates annotated matrix include fields and preserves other rows and references', () => {
+  const content = [
+    'strategy:',
+    '  matrix:',
+    '    include:',
+    '      - bsd_release: "14.5"',
+    '        python_version: "3.12"',
+    '      # renovate: freebsd-version',
+    "      - bsd_release: '15.1'",
+    '        arch: x86_64',
+    '        # renovate: python-version',
+    "        python_version: '3.14'",
+    '        # renovate: node-version',
+    '        node-version: "24"',
+    '        # renovate: ruby-version',
+    '        RUBY_VERSION: "4.1"',
+    'steps:',
+    '  - uses: vmactions/freebsd-vm@v1',
+    '    with:',
+    '      release: ${{ matrix.bsd_release }}',
+  ].join('\n');
+  const dependencies = extractWorkflowVersions(content);
+  assertWorkflowVersions(dependencies);
+  const freebsd = dependencies.find(dependency => dependency.depName === 'freebsd');
+  assert.equal(applyExtractedUpdate(content, freebsd, '15.2'), content.replace('15.1', '15.2'));
+});
+
+test('updates only the annotated item in a matrix version list', () => {
+  for (const [name, pinned, current, next] of [
+    ['python', '3.11', '3.14', '3.15'],
+    ['node', '22', '24', '26'],
+    ['ruby', '3.4', '4.1', '4.2'],
+    ['freebsd', '14.5', '15.1', '15.2'],
+  ]) {
+    const content = [
+      'strategy:',
+      '  matrix:',
+      `    ${name}-version:`,
+      `      - '${pinned}'`,
+      `      # renovate: ${name}-version`,
+      `      - "${current}"  # Latest supported version`,
+      '    os:',
+      '      - ubuntu-latest',
+    ].join('\r\n');
+    const dependencies = extractWorkflowVersions(content);
+    assert.equal(dependencies.length, 1, name);
+    const [dependency] = dependencies;
+    assert.equal(dependency.depName, name);
+    assert.equal(dependency.currentValue, current);
+    const updated = applyExtractedUpdate(content, dependency, next);
+    assert.equal(updated, content.replace(current, next));
+    assert.equal(extractWorkflowVersions(updated)[0].currentValue, next);
+  }
+});
+
 test('ignores unannotated, mismatched and dynamic workflow versions', () => {
   const content = [
     'env:',
@@ -244,6 +304,14 @@ test('ignores unannotated, mismatched and dynamic workflow versions', () => {
     '  FREEBSD_VERSION: "15.2-zfs"',
     'jobs:',
     '  build:',
+    '    strategy:',
+    '      matrix:',
+    '        include:',
+    '          # renovate: freebsd-version',
+    '          - arch: "15.1"',
+    '            bsd_release: "15.1"',
+    '            # renovate: node-version',
+    '            python_version: "3.14"',
     '    env:',
     '      # renovate: python-version',
     '      PYTHON_VERSION: ${{ inputs.python_version }}',

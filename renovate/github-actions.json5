@@ -39,7 +39,7 @@
     },
   },
   "customManagers": [
-    // Prefer setup action inputs. Annotate versions shared with other steps.
+    // Annotate a quoted env value, matrix include field or individual matrix list item.
     {
       "customType": "regex",
       "description": "Update annotated Python and Node.js versions from the setup actions' release feeds",
@@ -47,8 +47,8 @@
         "/^\\.github/workflows/[^/]+\\.ya?ml$/",
       ],
       "matchStrings": [
-        "(?:^|\\n)[ \\t]*# renovate: (?<depName>python)-version[ \\t]*\\r?\\n[ \\t]+PYTHON_VERSION:[ \\t]+['\"](?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)['\"]",
-        "(?:^|\\n)[ \\t]*# renovate: (?<depName>node)-version[ \\t]*\\r?\\n[ \\t]+NODE_VERSION:[ \\t]+['\"](?<currentValue>\\d+(?:\\.\\d+){0,2})['\"]",
+        "(?:^|\\n)[ \\t]*# renovate: (?<depName>python)-version[ \\t]*\\r?\\n[ \\t]+(?:(?:-[ \\t]+)?(?:PYTHON_VERSION|python(?:[-_]version)?):|-)[ \\t]+['\"](?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)['\"]",
+        "(?:^|\\n)[ \\t]*# renovate: (?<depName>node)-version[ \\t]*\\r?\\n[ \\t]+(?:(?:-[ \\t]+)?(?:NODE_VERSION|node(?:[-_]version)?):|-)[ \\t]+['\"](?<currentValue>\\d+(?:\\.\\d+){0,2})['\"]",
       ],
       "datasourceTemplate": "github-releases",
       "packageNameTemplate": "actions/{{{depName}}}-versions",
@@ -62,7 +62,7 @@
         "/^\\.github/workflows/[^/]+\\.ya?ml$/",
       ],
       "matchStrings": [
-        "(?:^|\\n)[ \\t]*# renovate: ruby-version[ \\t]*\\r?\\n[ \\t]+RUBY_VERSION:[ \\t]+['\"](?<currentValue>\\d+(?:\\.\\d+){0,2})['\"]",
+        "(?:^|\\n)[ \\t]*# renovate: ruby-version[ \\t]*\\r?\\n[ \\t]+(?:(?:-[ \\t]+)?(?:RUBY_VERSION|ruby(?:[-_]version)?):|-)[ \\t]+['\"](?<currentValue>\\d+(?:\\.\\d+){0,2})['\"]",
       ],
       "datasourceTemplate": "ruby-version",
       "depNameTemplate": "ruby",
@@ -76,7 +76,7 @@
         "/^\\.github/workflows/[^/]+\\.ya?ml$/",
       ],
       "matchStrings": [
-        "(?:^|\\n)[ \\t]*# renovate: freebsd-version[ \\t]*\\r?\\n[ \\t]+FREEBSD_VERSION:[ \\t]+['\"](?<currentValue>\\d+\\.\\d+)['\"]",
+        "(?:^|\\n)[ \\t]*# renovate: freebsd-version[ \\t]*\\r?\\n[ \\t]+(?:(?:-[ \\t]+)?(?:FREEBSD_VERSION|freebsd(?:[-_]version)?|bsd_release):|-)[ \\t]+['\"](?<currentValue>\\d+\\.\\d+)['\"]",
       ],
       "datasourceTemplate": "custom.freebsd-vm",
       "depNameTemplate": "freebsd",

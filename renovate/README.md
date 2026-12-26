@@ -3,9 +3,9 @@
 ## GitHub Actions versions
 
 Set versions directly in the inputs to `actions/setup-python`, `actions/setup-node` and `ruby/setup-ruby`
-when possible. For a version shared across workflow steps, put the matching annotation immediately above
-the quoted variable in a workflow under `.github/workflows/`. The [GitHub Actions preset](github-actions.json5)
-leaves unannotated variables alone.
+when possible. For shared variables and matrix values in `.github/workflows/`, put the matching annotation
+immediately above the quoted value. The [GitHub Actions preset](github-actions.json5) leaves unannotated
+values and expressions alone.
 
 ```yaml
 env:
@@ -17,6 +17,32 @@ env:
   RUBY_VERSION: '4.1'
   # renovate: freebsd-version
   FREEBSD_VERSION: '15.1'
+```
+
+For a matrix axis, annotate each list item you want Renovate to update. Here Python 3.11 stays pinned.
+
+```yaml
+strategy:
+  matrix:
+    python-version:
+      - '3.11'
+      # renovate: python-version
+      - '3.14'
+```
+
+For `matrix.include`, annotate the field, including when it starts a row. All four annotations support
+the uppercase keys above and lowercase forms such as `python`, `python_version` and `python-version`.
+FreeBSD also accepts `bsd_release`.
+
+```yaml
+strategy:
+  matrix:
+    include:
+      # renovate: freebsd-version
+      - bsd_release: '15.1'
+        arch: x86_64
+        # renovate: python-version
+        python_version: '3.14'
 ```
 
 The FreeBSD rule follows the
