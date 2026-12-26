@@ -29,6 +29,22 @@
     },
   ],
   "customManagers": [
+    // Prefer setup-python's input. Opt in when another runtime also needs the same pin.
+    {
+      "customType": "regex",
+      "description": "Update annotated Python versions shared by workflow steps",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/",
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*# renovate: python-version[ \\t]*\\r?\\n[ \\t]+PYTHON_VERSION:[ \\t]+['\"](?<currentValue>\\d+\\.\\d+)['\"]",
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "python",
+      "packageNameTemplate": "actions/python-versions",
+      "versioningTemplate": "npm",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+\\.\\d+)(-\\d+)?$",
+    },
     // Annotated GitHub release, tag, or branch values paired with immutable commits.
     {
       "customType": "regex",

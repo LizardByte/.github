@@ -185,6 +185,37 @@ test('groups highlight.js npm and GitHub dependencies', async () => {
   }
 });
 
+test('tracks only annotated Python versions shared by workflow steps', () => {
+  const manager = renovateConfig.customManagers.find(
+    candidate => candidate.packageNameTemplate === 'actions/python-versions',
+  );
+  assert.ok(manager);
+  const fileName = '.github/workflows/ci-build.yml';
+  assert.ok(matchesManagerFilePattern(fileName, manager.managerFilePatterns));
+  assert.ok(!matchesManagerFilePattern('action.yml', manager.managerFilePatterns));
+
+  const content = [
+    'env:',
+    '  PYTHON_VERSION: "3.11"',
+    'jobs:',
+    '  build:',
+    '    env:',
+    '      # renovate: python-version',
+    "      PYTHON_VERSION: '3.14'",
+    '    steps:',
+    '      - uses: actions/setup-python@v7',
+    '        with:',
+    '          python-version: "3.12"',
+  ].join('\n');
+  const dependencies = extractRegexPackageFile(content, fileName, manager).deps;
+  assert.deepEqual(dependencies.map(summarizeDependency), [
+    expectedDependency('3.14', 'github-releases', 'python', 'actions/python-versions', 'npm'),
+  ]);
+  const release = new RegExp(dependencies[0].extractVersion);
+  assert.equal(release.exec('3.15.0-123456')?.groups.version, '3.15.0');
+  assert.equal(release.test('3.15.0-rc.1'), false);
+});
+
 test('extracts the actionlint release and jsDelivr commit', () => {
   const fileName = '.github/workflows/__call-common-lint.yml';
   const content = fs.readFileSync(fileName, 'utf8');
