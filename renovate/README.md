@@ -24,25 +24,24 @@ For a matrix axis, annotate each list item you want Renovate to update. Here Pyt
 ```yaml
 strategy:
   matrix:
-    python-version:
+    PYTHON_VERSION:
       - '3.11'
       # renovate: python-version
       - '3.14'
 ```
 
-For `matrix.include`, annotate the field, including when it starts a row. All four annotations support
-the uppercase keys above and lowercase forms such as `python`, `python_version` and `python-version`.
-FreeBSD also accepts `bsd_release`.
+For `matrix.include`, use the same uppercase keys as in `env`. Place the annotation above the field,
+including when it starts a row.
 
 ```yaml
 strategy:
   matrix:
     include:
       # renovate: freebsd-version
-      - bsd_release: '15.1'
+      - FREEBSD_VERSION: '15.1'
         arch: x86_64
         # renovate: python-version
-        python_version: '3.14'
+        PYTHON_VERSION: '3.14'
 ```
 
 The FreeBSD rule follows the
