@@ -17,6 +17,8 @@ env:
   RUBY_VERSION: '4.1'
   # renovate: freebsd-version
   FREEBSD_VERSION: '15.1'
+  # renovate: freedesktop-sdk-version
+  FREEDESKTOP_SDK_VERSION: '25.08'
 ```
 
 For a matrix axis, annotate each list item you want Renovate to update. Here Python 3.11 stays pinned.
@@ -47,6 +49,27 @@ strategy:
 The FreeBSD rule follows the
 [tested releases of vmactions/freebsd-vm v1](https://github.com/vmactions/freebsd-vm/blob/v1/conf/test.releases).
 It tracks numeric releases only. Check that the pinned action supports the proposed release and target architecture.
+
+## Flatpak SDK versions
+
+When the workflow sets `FREEDESKTOP_SDK_VERSION`, use the annotation above and render the manifest's
+runtime and extension versions from that value. Renovate reads the [stable Freedesktop SDK tags](https://gitlab.com/freedesktop-sdk/freedesktop-sdk/-/tags)
+and keeps the two-digit month.
+
+When the workflow reads the SDK version from a Flatpak manifest, annotate the extension in
+`packaging/linux/flatpak/*.yml` or `*.yaml`. Put the annotation and `version` first under the extension.
+The [Flatpak preset](flatpak.json5) follows that extension's `branch/YY.MM` refs on Flathub.
+
+```yaml
+add-build-extensions:
+  org.freedesktop.Sdk.Extension.node20:
+    # renovate: freedesktop-sdk-version
+    version: "25.08"
+    directory: lib/sdk/node20
+```
+
+Check that the proposed branch matches the base runtime and that all required extensions are available
+for each target architecture.
 
 ## Android SDK packages
 
