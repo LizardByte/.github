@@ -12,6 +12,7 @@ import {defaultConfig as ansibleDefaults, extractPackageFile as extractAnsiblePa
 import {defaultConfig as ansibleGalaxyDefaults, extractPackageFile as extractAnsibleGalaxyPackageFile} from 'renovate/dist/modules/manager/ansible-galaxy/index.js';
 import {extractPackageFile as extractCdnUrlPackageFile} from 'renovate/dist/modules/manager/cdnurl/index.js';
 import {CdnjsDatasource} from 'renovate/dist/modules/datasource/cdnjs/index.js';
+import {CustomDatasource} from 'renovate/dist/modules/datasource/custom/index.js';
 import {massageCustomDatasourceConfig} from 'renovate/dist/modules/datasource/custom/utils.js';
 import {GithubReleaseAttachmentsDatasource} from 'renovate/dist/modules/datasource/github-release-attachments/index.js';
 import {GithubReleasesDatasource} from 'renovate/dist/modules/datasource/github-releases/index.js';
@@ -185,35 +186,90 @@ test('groups highlight.js npm and GitHub dependencies', async () => {
   }
 });
 
-test('tracks only annotated Python versions shared by workflow steps', () => {
-  const manager = renovateConfig.customManagers.find(
-    candidate => candidate.packageNameTemplate === 'actions/python-versions',
-  );
-  assert.ok(manager);
-  const fileName = '.github/workflows/ci-build.yml';
-  assert.ok(matchesManagerFilePattern(fileName, manager.managerFilePatterns));
-  assert.ok(!matchesManagerFilePattern('action.yml', manager.managerFilePatterns));
+function extractWorkflowVersions(content, fileName = '.github/workflows/ci-build.yml') {
+  return renovateConfig.customManagers
+    .filter(manager => manager.customType === 'regex'
+      && matchesManagerFilePattern(fileName, manager.managerFilePatterns))
+    .flatMap(manager => extractRegexPackageFile(content, fileName, manager)?.deps ?? []);
+}
 
+test('updates annotated workflow versions without changing their precision', () => {
+  const content = [
+    'env:',
+    '  # renovate: python-version',
+    "  PYTHON_VERSION: '3.14'",
+    '  # renovate: node-version',
+    '  NODE_VERSION: "24"  # Keep this comment.',
+    '  # renovate: ruby-version',
+    "  RUBY_VERSION: '4.1'",
+    '  # renovate: freebsd-version',
+    "  FREEBSD_VERSION: '15.1'",
+  ].join('\r\n');
+  const dependencies = extractWorkflowVersions(content).sort((a, b) => a.depName.localeCompare(b.depName));
+  assert.deepEqual(dependencies.map(summarizeDependency), [
+    expectedDependency('15.1', 'custom.freebsd-vm', 'freebsd', 'freebsd', 'loose'),
+    expectedDependency('24', 'github-releases', 'node', 'actions/node-versions', 'node'),
+    expectedDependency('3.14', 'github-releases', 'python', 'actions/python-versions', 'npm'),
+    expectedDependency('4.1', 'ruby-version', 'ruby', 'ruby', 'semver-partial'),
+  ]);
+  assert.deepEqual(extractWorkflowVersions(content, 'action.yml'), []);
+  const releases = {freebsd: '15.2', node: '26.1.0-123', python: '3.15.0-456', ruby: '4.2.1'};
+  let updated = content;
+  for (const dependency of dependencies) {
+    const {currentValue, depName, extractVersion, versioning} = dependency;
+    let newVersion = releases[depName];
+    if (dependency.datasource === 'github-releases') {
+      const release = new RegExp(extractVersion);
+      assert.equal(release.test('3.15.0-rc.1'), false);
+      newVersion = release.exec(newVersion).groups.version;
+    }
+    const newValue = getVersioning(versioning).getNewValue({currentValue, newVersion, rangeStrategy: 'replace'});
+    updated = applyExtractedUpdate(updated, dependency, newValue);
+  }
+  assert.equal(
+    updated,
+    content.replace('15.1', '15.2').replace('24', '26').replace('3.14', '3.15').replace('4.1', '4.2'),
+  );
+  assert.equal(extractWorkflowVersions(updated, '.github/workflows/build.yaml').length, 4);
+});
+
+test('ignores unannotated, mismatched and dynamic workflow versions', () => {
   const content = [
     'env:',
     '  PYTHON_VERSION: "3.11"',
+    '  NODE_VERSION: "24"',
+    '  # renovate: node-version',
+    '  RUBY_VERSION: "4.1"',
+    '  # renovate: freebsd-version',
+    '  FREEBSD_VERSION: "15.2-zfs"',
     'jobs:',
     '  build:',
     '    env:',
     '      # renovate: python-version',
-    "      PYTHON_VERSION: '3.14'",
+    '      PYTHON_VERSION: ${{ inputs.python_version }}',
     '    steps:',
     '      - uses: actions/setup-python@v7',
     '        with:',
     '          python-version: "3.12"',
   ].join('\n');
-  const dependencies = extractRegexPackageFile(content, fileName, manager).deps;
-  assert.deepEqual(dependencies.map(summarizeDependency), [
-    expectedDependency('3.14', 'github-releases', 'python', 'actions/python-versions', 'npm'),
-  ]);
-  const release = new RegExp(dependencies[0].extractVersion);
-  assert.equal(release.exec('3.15.0-123456')?.groups.version, '3.15.0');
-  assert.equal(release.test('3.15.0-rc.1'), false);
+  assert.deepEqual(extractWorkflowVersions(content), []);
+});
+
+test('uses numeric releases published by the FreeBSD VM action', async t => {
+  const datasource = new CustomDatasource();
+  const request = t.mock.method(datasource.http, 'getPlain', async () => ({
+    body: '"14.5", "15.1", "15.1-zfs", "15.2", "16.0-RC1"\n',
+  }));
+  const result = await datasource.getReleases({
+    ...renovateConfig,
+    datasource: 'custom.freebsd-vm',
+    packageName: 'freebsd',
+  });
+  assert.equal(
+    request.mock.calls[0].arguments[0],
+    'https://raw.githubusercontent.com/vmactions/freebsd-vm/v1/conf/test.releases',
+  );
+  assert.deepEqual(result.releases.map(release => release.version), ['14.5', '15.1', '15.2']);
 });
 
 test('extracts the actionlint release and jsDelivr commit', () => {

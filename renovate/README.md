@@ -1,5 +1,28 @@
 # Renovate
 
+## GitHub Actions versions
+
+Set versions directly in the inputs to `actions/setup-python`, `actions/setup-node` and `ruby/setup-ruby`
+when possible. For a version shared across workflow steps, put the matching annotation immediately above
+the quoted variable in a workflow under `.github/workflows/`. The [GitHub Actions preset](github-actions.json5)
+leaves unannotated variables alone.
+
+```yaml
+env:
+  # renovate: python-version
+  PYTHON_VERSION: '3.14'
+  # renovate: node-version
+  NODE_VERSION: '24'
+  # renovate: ruby-version
+  RUBY_VERSION: '4.1'
+  # renovate: freebsd-version
+  FREEBSD_VERSION: '15.1'
+```
+
+The FreeBSD rule follows the
+[tested releases of vmactions/freebsd-vm v1](https://github.com/vmactions/freebsd-vm/blob/v1/conf/test.releases).
+It tracks numeric releases only. Check that the pinned action supports the proposed release and target architecture.
+
 ## Android SDK packages
 
 Annotate Build Tools, NDK, and CMake versions in `gradle.properties`. The shared preset reads
