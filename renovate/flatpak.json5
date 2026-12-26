@@ -1,7 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Flatpak sources annotated with x-renovate",
+  "description": "Annotated Flatpak SDK extension branches and module sources",
   "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the Freedesktop SDK branches supported by the named Flathub extension",
+      "managerFilePatterns": [
+        "/^packaging/linux/flatpak/[^/]+\\.ya?ml$/",
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]+(?<depName>org\\.freedesktop\\.Sdk\\.Extension\\.[\\w.-]+):[ \\t]*\\r?\\n[ \\t]+# renovate: freedesktop-sdk-version[ \\t]*\\r?\\n[ \\t]+version:[ \\t]+['\"](?<currentValue>\\d{2}\\.\\d{2})['\"]",
+      ],
+      "datasourceTemplate": "git-refs",
+      "packageNameTemplate": "https://github.com/flathub/{{{depName}}}.git",
+      "extractVersionTemplate": "^branch/(?<version>\\d{2}\\.\\d{2})$",
+      "versioningTemplate": "loose",
+    },
     {
       "customType": "regex",
       "managerFilePatterns": ["packaging/linux/flatpak/modules/**/*.json"],
