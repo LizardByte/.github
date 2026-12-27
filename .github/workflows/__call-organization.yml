@@ -20,12 +20,40 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         with:
           script: |
-            const response = await fetch(
-              'https://raw.githubusercontent.com/LizardByte/.github/master/organizations.json',
-              {signal: AbortSignal.timeout(15000)},
-            );
-            if (!response.ok) throw new Error(`Organization registry request failed: HTTP ${response.status}`);
-            const organizations = await response.json();
+            const url = 'https://raw.githubusercontent.com/LizardByte/.github/master/organizations.json';
+            const attempts = 4;
+
+            function retryDelay(attempt, retryAfter) {
+              const backoff = 1000 * 2 ** (attempt - 1);
+              if (!retryAfter) return backoff;
+              const wait = /^\d+$/.test(retryAfter)
+                ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
+              return Math.max(backoff, wait || 0);
+            }
+
+            async function downloadRegistry() {
+              for (let attempt = 1; ; attempt++) {
+                let response;
+                try {
+                  response = await fetch(url, {signal: AbortSignal.timeout(15000)});
+                  if (response.ok) return await response.text();
+                  await response.body?.cancel();
+                  throw new Error(`Organization registry request failed: HTTP ${response.status}`);
+                } catch (error) {
+                  // A transfer can fail before headers arrive or while reading a successful response.
+                  const status = response?.status;
+                  const transient = !response || response.ok || [408, 429].includes(status) || status >= 500;
+                  if (!transient || attempt >= attempts) throw error;
+
+                  const delay = retryDelay(attempt, response?.headers.get('retry-after'));
+                  if (delay > 60000) throw error;  // Never retry earlier than the server requested.
+                  core.warning(`${error.message}. Retrying in ${delay} ms (attempt ${attempt + 1}/${attempts}).`);
+                  await new Promise(resolve => setTimeout(resolve, delay));
+                }
+              }
+            }
+
+            const organizations = JSON.parse(await downloadRegistry());
             if (!Array.isArray(organizations) || !organizations.length || organizations.some(name =>
               typeof name !== 'string' || !/^[a-z\d][a-z\d-]*$/i.test(name))) {
               throw new Error('Invalid organization registry');
