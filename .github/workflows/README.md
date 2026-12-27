@@ -21,10 +21,12 @@ checks are independent of the file replicator's `sync_mode` setting.
 
 The `__call-organization.yml` reusable workflow exports an `allowed` output based on the caller's
 owner and the trusted `LizardByte/.github/master/organizations.json` registry. It needs no custom secrets
-or repository permissions and fails if the registry cannot be read or validated. New organizations only
-need to be added to that registry. Consumer workflows use this check for publishing, coverage uploads,
-and organization automation; ordinary test builds remain available to unregistered forks. The controller's
-own maintenance jobs retain their repository restrictions.
+or repository permissions. Network errors, timeouts, and HTTP 408, 429, and 5xx responses get up to four
+attempts with a 15-second timeout each. Retries wait 1, 2, then 4 seconds, or longer if requested by
+`Retry-After`. A requested wait over 60 seconds, an unreadable registry, or invalid data fails the check.
+New organizations only need to be added to that registry. Consumer workflows use this check for publishing,
+coverage uploads, and organization automation. Ordinary test builds remain available to unregistered forks.
+The controller's own maintenance jobs retain their repository restrictions.
 
 Shared publishing destinations remain in LizardByte, including the website, Homebrew tap, pacman repository,
 Docker/GHCR namespace, npm scope, and WinGet identifiers. Docker callers can override `image_namespace` if
