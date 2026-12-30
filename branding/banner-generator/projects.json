@@ -1,0 +1,374 @@
+{
+  "lizardbyte": {
+    "logo": "../logos/logo.svg",
+    "art": "lizardbyte",
+    "accent": "#60ef31",
+    "tint": "#0b2c18",
+    "projects": {
+      "actions": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "app-directory": {
+        "art": "apps",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "beautiful-jekyll-next": {
+        "art": "website",
+        "accent": "#40baff",
+        "tint": "#09233b"
+      },
+      "build-deps": {
+        "art": "blocks",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "community": {
+        "art": "chat",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "contribkit": {
+        "art": "contributors",
+        "accent": "#ff7960",
+        "tint": "#37171a"
+      },
+      "contributors": {
+        "art": "team",
+        "accent": "#ff7960",
+        "tint": "#37171a"
+      },
+      "copr-ci": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "create-release-action": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "dashboard": {
+        "art": "dashboard",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "dockle": {
+        "art": "dockle",
+        "accent": "#40baff",
+        "tint": "#09233b",
+        "logo": "logos/dockle.svg"
+      },
+      "doxyconfig": {
+        "art": "documentation",
+        "accent": "#40baff",
+        "tint": "#09233b"
+      },
+      "facebook-post-action": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "gamedb": {
+        "art": "game-database",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "gamepad-helper": {
+        "art": "joystick",
+        "accent": "#ff7960",
+        "tint": "#37171a"
+      },
+      "homebrew-homebrew": {
+        "art": "brew",
+        "accent": "#ffa609",
+        "tint": "#402215"
+      },
+      "homebrew-release-action": {
+        "art": "brew",
+        "accent": "#ffa609",
+        "tint": "#402215"
+      },
+      "i18n": {
+        "art": "network",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "jackal": {
+        "art": "jackal",
+        "accent": "#f6a25d",
+        "tint": "#321e18",
+        "logo": "logos/jackal.svg"
+      },
+      "jellyfin-plugin-repo": {
+        "art": "puzzle",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "libdisplaydevice": {
+        "art": "display",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "libvirtualdisplay": {
+        "art": "virtual-display",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "libvirtualhid": {
+        "art": "controller-dpad",
+        "accent": "#54f01b",
+        "tint": "#002c08",
+        "logo": "logos/libvirtualhid.svg",
+        "logo_width": 106,
+        "base": "#070b0e",
+        "glow": "#39fc00",
+        "variants": {
+          "dpad": "controller-dpad",
+          "pixel-fade": "controller-pixel-fade",
+          "button-trails": "controller-button-trails",
+          "arrow-keys": "arrow-keys",
+          "click-ripple": "click-ripple"
+        }
+      },
+      "lizardbyte-common": {
+        "art": "infinity",
+        "accent": "#61ef31",
+        "tint": "#0a2c18"
+      },
+      "lizardbyte.github.io": {
+        "art": "website",
+        "accent": "#40baff",
+        "tint": "#09233b"
+      },
+      "nvapi-open-source-sdk": {
+        "art": "display",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "packages": {
+        "art": "packages",
+        "accent": "#f6a25d",
+        "tint": "#321e18"
+      },
+      "pacman-repo": {
+        "art": "arch",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "pacman-repo-builder": {
+        "art": "layers",
+        "accent": "#729eff",
+        "tint": "#101c3e"
+      },
+      "plexhints": {
+        "art": "brackets",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "plexyglass": {
+        "art": "film",
+        "accent": "#729eff",
+        "tint": "#101c3e"
+      },
+      "plugger": {
+        "art": "puzzle",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "pluggerdb": {
+        "art": "layers",
+        "accent": "#729eff",
+        "tint": "#101c3e"
+      },
+      "presetdb": {
+        "art": "presets",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "pystream": {
+        "art": "film",
+        "accent": "#729eff",
+        "tint": "#101c3e"
+      },
+      "python-plexapi-backport": {
+        "art": "brackets",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "qodana-reports": {
+        "art": "dashboard",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "retroarcher": {
+        "art": "joystick",
+        "accent": "#ff7960",
+        "tint": "#37171a"
+      },
+      "retroarcher-plex": {
+        "art": "joystick",
+        "accent": "#ff7960",
+        "tint": "#37171a"
+      },
+      "retroarcher.dats": {
+        "art": "game-database",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "retroarcher.x": {
+        "art": "joystick",
+        "accent": "#ff7960",
+        "tint": "#37171a"
+      },
+      "roadmap": {
+        "art": "roadmap",
+        "accent": "#ffa609",
+        "tint": "#402215"
+      },
+      "setup-python-action": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "setup-release-action": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "shared-web": {
+        "art": "brackets",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "support-bot": {
+        "art": "bot",
+        "accent": "#a28cff",
+        "tint": "#1c1439"
+      },
+      "support-bot-commands": {
+        "art": "terminal",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "template-base": {
+        "art": "layers",
+        "accent": "#729eff",
+        "tint": "#101c3e"
+      },
+      "tray": {
+        "art": "tray",
+        "accent": "#729eff",
+        "tint": "#101c3e",
+        "logo": "logos/tray.svg"
+      },
+      "uno": {
+        "art": "brackets",
+        "accent": "#1fe3f6",
+        "tint": "#052930"
+      },
+      "update-changelog-action": {
+        "art": "pipeline",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "virtual-gamepad-emulation-client": {
+        "art": "controller-button-trails",
+        "accent": "#61ef31",
+        "tint": "#0a2c18"
+      }
+    }
+  },
+  "kokostreamtv": {
+    "logo": "logos/koko.svg",
+    "art": "koko",
+    "accent": "#8dd35f",
+    "tint": "#102c19",
+    "projects": {
+      "koko": {},
+      "kokostreamtv.github.io": {}
+    }
+  },
+  "lizardbyte-infrastructure": {
+    "logo": "../logos/logo.svg",
+    "art": "mirrors",
+    "accent": "#1fe3f6",
+    "tint": "#052930",
+    "projects": {
+      "upptime": {
+        "art": "uptime",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      },
+      "upptime-dev": {
+        "art": "uptime",
+        "accent": "#15efac",
+        "tint": "#032b24"
+      }
+    }
+  },
+  "sunshinestream": {
+    "logo": "logos/sunshine.svg",
+    "art": "orbit",
+    "accent": "#ffa609",
+    "glow": "#ff8000",
+    "tint": "#402215",
+    "projects": {
+      "awesome-sunshine": {
+        "art": "star",
+        "accent": "#ffa609",
+        "tint": "#402215"
+      },
+      "gsms": {},
+      "one": {
+        "art": "display",
+        "accent": "#1fe3f6",
+        "tint": "#052930",
+        "logo": "../logos/logo.svg",
+        "glow": "#1fe3f6"
+      },
+      "sunshine": {},
+      "sunshine-client": {
+        "art": "sunshine-client",
+        "accent": "#ffa609",
+        "tint": "#402215"
+      },
+      "sunshinestream.github.io": {}
+    }
+  },
+  "themerr": {
+    "logo": "logos/themerr.png",
+    "art": "waveform",
+    "accent": "#ff2323",
+    "glow": "#ff091e",
+    "diffusion": 1.55,
+    "tint": "#300d15",
+    "projects": {
+      "themerr": {},
+      "themerr-jellyfin": {},
+      "themerr-kodi": {},
+      "themerr.github.io": {},
+      "themerrdb": {
+        "art": "themerrdb",
+        "accent": "#ff2323",
+        "tint": "#300d15"
+      }
+    }
+  },
+  "xbfoundry": {
+    "logo": "logos/xbfoundry.svg",
+    "art": "foundry",
+    "accent": "#8dd35f",
+    "tint": "#102c19",
+    "projects": {
+      "extract-xiso": {
+        "art": "disc",
+        "accent": "#8dd35f",
+        "tint": "#102c19"
+      },
+      "xbdk": {}
+    }
+  }
+}

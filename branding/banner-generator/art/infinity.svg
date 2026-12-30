@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#0ad151"/>
+      <stop offset=".32" stop-color="#61ef31"/>
+      <stop offset=".56" stop-color="#d3ff88"/>
+      <stop offset=".82" stop-color="#61ef31"/>
+      <stop offset="1" stop-color="#0ad151"/>
+    </linearGradient>
+    <path id="loop" d="M326 320 C251 238 228 188 158 188 C7 188 7 452 158 452
+      C287 452 365 188 494 188 C645 188 645 452 494 452 C424 452 401 402 326 320Z"/>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-18 327 320)">
+      <use xlink:href="#loop" transform="translate(-44 -85) scale(1.14 1.27)" opacity=".2" stroke-width="1.5"/>
+      <use xlink:href="#loop" transform="translate(-22 -45) scale(1.07 1.14)" stroke-width="2.2"/>
+      <use xlink:href="#loop" stroke-width="4.4"/>
+      <use xlink:href="#loop" transform="translate(22 48) scale(.93 .85)" stroke-width="1.4"/>
+      <use xlink:href="#loop" transform="translate(44 80) scale(.86 .75)" opacity=".4" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>

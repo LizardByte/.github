@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 493 493">
+  <defs>
+    <linearGradient id="rim" x1=".2" y1="1" x2=".75" y2="0">
+      <stop stop-color="#ffba00"/>
+      <stop offset=".2" stop-color="#ffea3e"/>
+      <stop offset=".55" stop-color="#ffbe08"/>
+      <stop offset="1" stop-color="#ffdd26"/>
+    </linearGradient>
+    <path id="outer" d="M537 -32 C380 -29 208 104 126 197 C62 269 23 343 23 402
+      C23 510 142 543 294 489 C375 460 457 414 529 353"/>
+    <path id="inner" d="M535 13 C458 8 360 45 270 104 C151 182 59 303 59 386
+      C59 449 100 488 174 488 C273 488 413 425 524 319"/>
+  </defs>
+  <g fill="none">
+    <use xlink:href="#outer" stroke="#ff8100" stroke-width="30" opacity=".018"/>
+    <use xlink:href="#outer" stroke="#ff9c06" stroke-width="4" opacity=".14"/>
+    <use xlink:href="#outer" stroke="#ffaf0a" stroke-width="1.55"/>
+    <use xlink:href="#inner" stroke="#ff9000" stroke-width="6" opacity=".17"/>
+    <use xlink:href="#inner" stroke="url(#rim)" stroke-width="2.65"/>
+  </g>
+</svg>

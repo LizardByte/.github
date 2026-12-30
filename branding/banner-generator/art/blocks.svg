@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#7258ff"/>
+      <stop offset=".32" stop-color="#a28cff"/>
+      <stop offset=".56" stop-color="#eadcff"/>
+      <stop offset=".82" stop-color="#a28cff"/>
+      <stop offset="1" stop-color="#7258ff"/>
+    </linearGradient>
+    <g id="box">
+      <path d="M0 -89 L103 -31 V88 L0 145 L-103 88 V-31Z M-103 -31 L0 26 L103 -31 M0 26 V145"/>
+      <path d="M-81 -31 L0 -77 L81 -31 L0 14Z M13 124 L90 81 V-10" stroke-width="1.6" opacity=".8"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-12 333 320)">
+      <use xlink:href="#box" transform="translate(168 339)"/>
+      <use xlink:href="#box" transform="translate(446 351)"/>
+      <use xlink:href="#box" transform="translate(317 156)"/>
+      <path d="M318 316 V396 M254 431 L318 396 L368 422" stroke-dasharray="7 10" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#0095d6"/>
+      <stop offset=".32" stop-color="#1fe3f6"/>
+      <stop offset=".56" stop-color="#b9fff7"/>
+      <stop offset=".82" stop-color="#1fe3f6"/>
+      <stop offset="1" stop-color="#0095d6"/>
+    </linearGradient>
+    <g id="dial"><circle r="52"/><circle r="41" stroke-width="2"/><circle r="32" opacity=".42" stroke-width="1.6"/></g>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-19 320 320)">
+      <path d="M83 174 H351 M455 174 H572 M83 320 H160 M264 320 H572 M83 466 H301 M405 466 H572"/>
+      <path d="M83 185 H351 M455 185 H572 M83 331 H160 M264 331 H572 M83 477 H301 M405 477 H572" stroke-width="1.6" opacity=".6"/>
+      <use xlink:href="#dial" x="403" y="179"/>
+      <use xlink:href="#dial" x="212" y="325"/>
+      <use xlink:href="#dial" x="353" y="471"/>
+    </g>
+  </g>
+</svg>
