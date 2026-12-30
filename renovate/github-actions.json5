@@ -11,7 +11,10 @@
       ],
       "matchPackageNames": [
         "actions/**",
-        "github/**"
+        "github/**",
+        // Keep setup inputs on the same branch as the matching annotated workflow versions.
+        "!actions/node-versions",
+        "!actions/python-versions",
       ],
       "separateMultipleMajor": false,
     },

@@ -11,6 +11,7 @@ import {get as getVersioning} from 'renovate/dist/modules/versioning/index.js';
 import {defaultConfig as ansibleDefaults, extractPackageFile as extractAnsiblePackageFile} from 'renovate/dist/modules/manager/ansible/index.js';
 import {defaultConfig as ansibleGalaxyDefaults, extractPackageFile as extractAnsibleGalaxyPackageFile} from 'renovate/dist/modules/manager/ansible-galaxy/index.js';
 import {extractPackageFile as extractCdnUrlPackageFile} from 'renovate/dist/modules/manager/cdnurl/index.js';
+import {extractPackageFile as extractGitHubActionsPackageFile} from 'renovate/dist/modules/manager/github-actions/index.js';
 import {CdnjsDatasource} from 'renovate/dist/modules/datasource/cdnjs/index.js';
 import {CustomDatasource} from 'renovate/dist/modules/datasource/custom/index.js';
 import {massageCustomDatasourceConfig} from 'renovate/dist/modules/datasource/custom/utils.js';
@@ -204,6 +205,44 @@ function assertWorkflowVersions(dependencies) {
     expectedDependency('4.1', 'ruby-version', 'ruby', 'ruby', 'semver-partial'),
   ]);
 }
+
+test('keeps setup action inputs and annotated workflow versions on one branch per runtime', async t => {
+  const originalGlobalConfig = GlobalConfig.get();
+  GlobalConfig.set({...originalGlobalConfig, localDir: process.cwd()});
+  t.after(() => GlobalConfig.set(originalGlobalConfig));
+  const config = {...mergeChildConfig(getConfig(), renovateConfig), errors: [], warnings: []};
+  const setupFile = '.github/workflows/ci-linux.yml';
+  const matrixFile = '.github/workflows/ci-freebsd.yml';
+  for (const [name, currentValue, update] of [
+    ['python', '3.14', {updateType: 'minor', newValue: '3.15', newMajor: 3}],
+    ['node', '24', {updateType: 'major', newValue: '26', newMajor: 26}],
+  ]) {
+    const {deps} = await extractGitHubActionsPackageFile([
+      'jobs:',
+      '  build:',
+      '    steps:',
+      `      - uses: actions/setup-${name}@v6`,
+      '        with:',
+      `          ${name}-version: '${currentValue}'`,
+    ].join('\n'), setupFile);
+    const input = deps.find(dep => dep.depType === 'uses-with');
+    assert.equal(input.depName, name);
+    const [matrix] = extractWorkflowVersions([
+      'strategy:',
+      '  matrix:',
+      '    include:',
+      '      - arch: x86_64',
+      `        # renovate: ${name}-version`,
+      `        ${name.toUpperCase()}_VERSION: '${currentValue}'`,
+    ].join('\n'), matrixFile);
+    const {branches} = await branchifyUpgrades(config, {
+      'github-actions': [{packageFile: setupFile, deps: [{...input, updates: [{...update}]}]}],
+      regex: [{packageFile: matrixFile, deps: [{...matrix, updates: [{...update}]}]}],
+    });
+    assert.equal(branches.length, 1, name);
+    assert.deepEqual(branches[0].upgrades.map(dep => dep.packageFile).sort(), [matrixFile, setupFile]);
+  }
+});
 
 test('updates annotated workflow versions without changing their precision', () => {
   const content = [
