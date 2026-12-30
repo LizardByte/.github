@@ -25,6 +25,59 @@ uv run --locked --only-group banners branding/banner-generator/render.py libvirt
     --mode project --output branding/banners/libvirtualhid.png
 ```
 
+## Social profile covers
+
+The [LizardByte cover set](../banners/social/lizardbyte/) includes eight upload files.
+Use `social.py` to render the same layouts for any project or organization in the catalog.
+The default LizardByte organization covers use the horizontal [logo and wordmark](../logos/logo-wordmark-horizontal.svg).
+For a custom label, pass `--name` to typeset it beside the project mark.
+
+| Platform | Export | Dimensions |
+| --- | --- | --- |
+| [YouTube](https://support.google.com/youtube/answer/10456525) | `youtube.png` | 2560 × 1440 |
+| [X](https://help.x.com/en/managing-your-account/how-to-customize-your-profile) | `x.png` | 1500 × 500 |
+| [Facebook Page](https://en-gb.facebook.com/business/learn/lessons/facebook-creator-page) | `facebook-page.jpg` | 851 × 315 |
+| Facebook Group | `facebook-group.png` | 1920 × 1005, matching the previous cover |
+| [Patreon](https://support.patreon.com/hc/en-us/articles/203913369-How-to-change-your-cover-image) | `patreon.png` | 2500 × 625 |
+| [Reddit desktop](https://support.reddithelp.com/hc/en-us/articles/15484339588884-Banner) | `reddit.png` | 1080 × 128 |
+| [Reddit mobile](https://support.reddithelp.com/hc/en-us/articles/15484339588884-Banner) | `reddit-mobile.png` | 1080 × 128, with a centered layout |
+| [Discord](https://support.discord.com/hc/en-us/articles/360028716472-Server-Banners) | `discord.png` | 1920 × 1080, artwork only |
+
+YouTube keeps the wordmark and illustration inside the centered mobile crop. X leaves room for the
+profile photo. Discord uses the artwork with a dark, quiet top edge for the server name.
+Select individual covers with repeatable `--platform` flags. Use `--art-only` to export the
+background and illustration for custom typography.
+
+```sh
+uv run --locked --only-group banners branding/banner-generator/social.py LizardByte/.github \
+    --output-dir branding/banners/social/lizardbyte
+uv run --locked --only-group banners branding/banner-generator/social.py SunshineStream/Sunshine \
+    --platform youtube --platform discord --output-dir build/sunshine-social
+```
+
+### Patreon membership tiers
+
+The [tier covers](../banners/social/lizardbyte/patreon-tiers/) use the LizardByte wordmark and
+show a chip with 4, 8, 16, 32, or 64 cells for Nibble, Byte, Word, Doubleword, or Quadword.
+The PNGs use [Patreon's recommended tier dimensions](https://support.patreon.com/hc/en-us/articles/360038982432-How-do-I-size-images-for-Patreon-posts)
+of 460 × 200 pixels. Patreon displays the prices in the membership details.
+
+```sh
+uv run --locked --only-group banners branding/banner-generator/patreon_tiers.py \
+    --output-dir branding/banners/social/lizardbyte/patreon-tiers
+```
+
+### Wide organization header
+
+The wide LizardByte header also uses the horizontal wordmark and the glowing footprint.
+It's exported at [1800 × 312](../banners/banner.png) and [840 × 146](../banners/banner-840x146.png)
+under the existing filenames so links to either size continue to work.
+
+```sh
+uv run --locked --only-group banners branding/banner-generator/profile_banner.py \
+    --output-dir branding/banners
+```
+
 ## Release banners
 
 The default mode is `release`. Use `--headline`, `--version` and `--cta` to change the wording.

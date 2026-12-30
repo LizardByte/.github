@@ -96,21 +96,25 @@ def background(style):
     return ImageOps.colorize(mask, style.get("base", "#0b0c10"), style["tint"])
 
 
+def glow_artwork(layer, style, wide_blur=16, tight_blur=5):
+    """Add soft light and a tight halo using the illustration's alpha channel."""
+    alpha = layer.getchannel("A")
+    halo = ImageChops.add(
+        alpha.filter(ImageFilter.GaussianBlur(wide_blur)),
+        alpha.filter(ImageFilter.GaussianBlur(tight_blur)),
+        scale=style.get("diffusion", 1.25),
+    )
+    glow = Image.new("RGBA", layer.size, style.get("glow", style["accent"]))
+    glow.putalpha(halo)
+    return Image.alpha_composite(glow, layer)
+
+
 def artwork(style):
     source = load_image(ROOT / "art" / (style["art"] + ".svg"), 1280)
     lines = source.resize((640, 640), Image.Resampling.LANCZOS)
     layer = Image.new("RGBA", SIZE)
     layer.alpha_composite(lines, (640, 0))
-    alpha = layer.getchannel("A")
-    # Soft light and a tighter halo share the exact silhouette, even on dashed paths.
-    halo = ImageChops.add(
-        alpha.filter(ImageFilter.GaussianBlur(16)),
-        alpha.filter(ImageFilter.GaussianBlur(5)),
-        scale=style.get("diffusion", 1.25),
-    )
-    glow = Image.new("RGBA", SIZE, style.get("glow", style["accent"]))
-    glow.putalpha(halo)
-    return Image.alpha_composite(glow, layer)
+    return glow_artwork(layer, style)
 
 
 def logo(style, layout=Layout()):
