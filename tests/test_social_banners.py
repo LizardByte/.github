@@ -19,6 +19,7 @@ def test_default_social_export(tmp_path, monkeypatch):
         "facebook-group.png": (1920, 1005),
         "facebook-page.jpg": (851, 315),
         "patreon.png": (2500, 625),
+        "reddit-mobile.png": (1080, 128),
         "reddit.png": (1080, 128),
         "x.png": (1500, 500),
         "youtube.png": (2560, 1440),
@@ -41,6 +42,8 @@ def test_default_social_export(tmp_path, monkeypatch):
     expected_reddit.alpha_composite(social.signature(name, style, cover, wordmark=True))
     with Image.open(tmp_path / "reddit.png") as image:
         assert ImageChops.difference(image, expected_reddit.convert("RGB")).getbbox() is None
+        with Image.open(tmp_path / "reddit-mobile.png") as mobile:
+            assert ImageChops.difference(image, mobile).getbbox() is not None
 
 
 def test_youtube_mobile_crop_contains_mark_and_name():
@@ -93,3 +96,15 @@ def test_cover_rejects_multiline_name(tmp_path, capsys):
         social.main(["LizardByte/.github", "--output-dir", str(tmp_path), "--name", "Two\nlines"])
     assert error.value.code == 2
     assert "single line" in capsys.readouterr().err
+
+
+def test_profile_banner_preserves_both_asset_paths(tmp_path, monkeypatch):
+    script = str(render.ROOT / "profile_banner.py")
+    monkeypatch.setattr("sys.argv", [script, "--output-dir", str(tmp_path)])
+    runpy.run_path(script, run_name="__main__")
+
+    assert {path.name for path in tmp_path.iterdir()} == {"banner.png", "banner-840x146.png"}
+    with Image.open(tmp_path / "banner.png") as wide, Image.open(tmp_path / "banner-840x146.png") as compact:
+        assert wide.size == (1800, 312)
+        assert compact.size == (840, 146)
+        assert ImageChops.difference(wide.resize(compact.size, Image.Resampling.LANCZOS), compact).getbbox() is None

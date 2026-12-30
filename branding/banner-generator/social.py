@@ -28,6 +28,7 @@ COVERS = {
     "facebook-group": Cover((1920, 1005), (252, 307, 1080, 681), (1465, 512, 875)),
     "patreon": Cover((2500, 625), (606, 99, 1500, 514), (1860, 312, 615)),
     "reddit": Cover((1080, 128), (225, 12, 655, 116), (765, 64, 132)),
+    "reddit-mobile": Cover((1080, 128), (288, 15, 638, 113), (730, 64, 119)),
     # Discord puts the server name over the art and recommends leaving its top edge quiet.
     "discord": Cover((1920, 1080), None, (1117, 621, 890)),
 }
