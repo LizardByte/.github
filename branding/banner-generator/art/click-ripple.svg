@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="rim" x1=".12" x2=".88" y1=".94" y2=".06">
+      <stop stop-color="#00c859"/>
+      <stop offset=".28" stop-color="#32fc4c"/>
+      <stop offset=".55" stop-color="#a3ff37"/>
+      <stop offset=".76" stop-color="#e5ff9d"/>
+      <stop offset="1" stop-color="#55ff42"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".4" x2=".68" y1="1" y2=".02">
+      <stop stop-color="#02cd64" stop-opacity=".1"/>
+      <stop offset=".45" stop-color="#20fb51" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#c2ff79" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="1" y1="1" x2="0" y2="0">
+      <stop stop-color="#2afc90" stop-opacity="0"/>
+      <stop offset=".86" stop-color="#83ff38" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#eeffac"/>
+    </linearGradient>
+    <path id="pointer" d="M256 254 L558 371 Q568 376 556 381 L423 412 L526 511 Q535 519 527 527 L489 565 Q481 573 472 564 L369 462 L336 590 Q330 605 324 589 Z"/>
+    <mask id="click">
+      <rect width="640" height="640" fill="white"/>
+      <use xlink:href="#pointer" fill="black" stroke="black" stroke-width="23" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g mask="url(#click)">
+      <ellipse cx="256" cy="254" rx="53" ry="53" stroke="url(#rim)" stroke-width="4" opacity="0.97" transform="rotate(0 256 254)"/>
+      <ellipse cx="256" cy="254" rx="66" ry="66" stroke="url(#rim)" stroke-width="1.7" opacity="0.92" transform="rotate(0 256 254)"/>
+      <ellipse cx="256" cy="254" rx="104" ry="104" stroke="url(#rim)" stroke-width="1.25" opacity="0.25" transform="rotate(0 256 254)"/>
+      <ellipse cx="256" cy="254" rx="129" ry="129" stroke="url(#rim)" stroke-width="3" opacity="0.76" transform="rotate(165 256 254)" stroke-dasharray="304 30 220 75"/>
+      <ellipse cx="256" cy="254" rx="141" ry="141" stroke="url(#rim)" stroke-width="1.1" opacity="0.6" transform="rotate(0 256 254)"/>
+      <ellipse cx="256" cy="254" rx="185" ry="185" stroke="url(#rim)" stroke-width="3" opacity="0.84" transform="rotate(65 256 254)" stroke-dasharray="652 66 102 133"/>
+      <ellipse cx="256" cy="254" rx="201" ry="201" stroke="url(#rim)" stroke-width="1.4" opacity="0.55" transform="rotate(38 256 254)" stroke-dasharray="204 96 40 20 76 72"/>
+      <ellipse cx="256" cy="254" rx="239" ry="239" stroke="url(#rim)" stroke-width="1.6" opacity="0.4" transform="rotate(0 256 254)" stroke-dasharray="3 12"/>
+      <path d="M176.79,232.78 149.75,225.53" stroke="#cfff73" stroke-width="4.2" opacity="0.98" />
+      <path d="M198.02,196.02 149.23,147.23" stroke="#59ff42" stroke-width="4.2" opacity="0.98" />
+      <path d="M234.78,174.79 227.53,147.75" stroke="#cfff73" stroke-width="4.2" opacity="0.98" />
+      <path d="M277.22,174.79 295.08,108.15" stroke="#59ff42" stroke-width="4.2" opacity="0.98" />
+      <path d="M313.98,196.02 333.78,176.22" stroke="#cfff73" stroke-width="4.2" opacity="0.98" />
+      <path d="M335.21,232.78 401.85,214.92" stroke="#59ff42" stroke-width="4.2" opacity="0.98" />
+      <circle cx="79.08" cy="199.91" r="4.6" fill="#ecffbd" fill-opacity="1" stroke="none"/>
+      <circle cx="216.14" cy="131.31" r="4.6" fill="#ecffbd" fill-opacity="1" stroke="none"/>
+      <circle cx="386.81" cy="123.19" r="4.6" fill="#ecffbd" fill-opacity="1" stroke="none"/>
+      <circle cx="140.06" cy="310.55" r="4.6" fill="#ecffbd" fill-opacity="1" stroke="none"/>
+      <circle cx="166.31" cy="415.8" r="4.6" fill="#ecffbd" fill-opacity="1" stroke="none"/>
+      <path d="M387 393 L612 617 M444 385 L674 615 M376 459 L564 647" stroke="url(#ray)" stroke-width="1.45" opacity="0.88" />
+    </g>
+    <use xlink:href="#pointer" stroke="url(#rim)" stroke-width="5"/>
+    <path d="M275 276 L515 370 L402 400 M274 276 L331 547 L361 436 L480 551" stroke="#76ff5b" stroke-width="1.7" opacity="0.74" />
+    <path d="M490 566 L488 583 L373 470 M488 583 L525 546 Q535 535 530 517 M334 595 Q339 620 348 599 L379 480 M555 382 Q569 388 556 394 L441 422" stroke="#37ed6a" stroke-width="2.3" opacity="0.74" />
+  </g>
+</svg>

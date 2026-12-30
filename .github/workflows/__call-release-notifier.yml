@@ -73,37 +73,82 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: ${{ env.BLOG_REPO }}
+          path: blog
+
+      - name: Checkout shared banner renderer
+        if: >-
+          steps.check-profile.outputs.enabled == 'true' &&
+          steps.check-release.outputs.isLatestRelease == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: LizardByte/.github
+          # Use the called workflow's revision. actionlint 1.7.12 lacks the job.workflow_sha field.
+          ref: ${{ fromJSON(toJSON(job)).workflow_sha }}
+          path: shared
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /branding/banner-generator/
+            /branding/logos/logo.svg
+            /pyproject.toml
+            /uv.lock
+
+      - name: Set up Python
+        id: setup-python
+        if: >-
+          steps.check-profile.outputs.enabled == 'true' &&
+          steps.check-release.outputs.isLatestRelease == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.14'
+
+      - name: Set up uv
+        if: >-
+          steps.check-profile.outputs.enabled == 'true' &&
+          steps.check-release.outputs.isLatestRelease == 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: false
 
       - name: Create blog post
         if: >-
           steps.check-profile.outputs.enabled == 'true' &&
           steps.check-release.outputs.isLatestRelease == 'true'
+        working-directory: blog
         # Keep event data out of the generated shell script so Markdown is never evaluated as shell syntax.
         env:
           RELEASE_BODY: ${{ github.event.release.body }}
           REPOSITORY: ${{ github.repository }}
           REPOSITORY_NAME: ${{ github.event.repository.name }}
           TAG_NAME: ${{ github.event.release.tag_name }}
+          PUBLISHED_AT: ${{ github.event.release.published_at }}
+          UV_PYTHON: ${{ steps.setup-python.outputs.python-path }}
         run: |
-          # setup variables
+          set -euo pipefail
           tag_name="${TAG_NAME}"
           semver="${tag_name#v}"
           repo_lower="$(printf '%s' "${REPOSITORY_NAME}" | tr '[:upper:]' '[:lower:]')"
+          if [[ ! "$semver" =~ ^[[:alnum:]_.+-]+$ ]]; then
+            echo "Release tag cannot be used in a blog asset path" >&2
+            exit 1
+          fi
 
-          # extract year, month, and day
-          year="${semver%%.*}"
-          month_day="${semver#*.}"
-          month_day="${month_day%%.*}"
+          # Keep the existing CalVer post dates. Other versions use the release date.
+          if [[ "$semver" =~ ^([0-9]{4})\.([0-9]{3,4})\. ]]; then
+            printf -v month_day '%04d' "$((10#${BASH_REMATCH[2]}))"
+            release_date="${BASH_REMATCH[1]}-${month_day:0:2}-${month_day:2:2}"
+          else
+            release_date="${PUBLISHED_AT%%T*}"
+          fi
 
-          # ensure month_day is 4 digits
-          month_day=$(printf "%04d" "$month_day")
-
-          # create the filename
-          file_name="_posts/releases/${repo_lower}/${year}-${month_day:0:2}-${month_day:2:2}-v${semver}.md"
+          file_name="_posts/releases/${repo_lower}/${release_date}-v${semver}.md"
           mkdir -p "$(dirname "${file_name}")"
 
-          thumbnail_base_url="https://app.lizardbyte.dev/dashboard/github/openGraphImages"
-          thumbnail_url="${thumbnail_base_url}/${REPOSITORY_NAME}_624x312.png"
+          thumbnail_url="/assets/img/banners/releases/${repo_lower}/v${semver}.png"
+          printf '%s\n' "${RELEASE_BODY}" | uv run --project ../shared --locked --only-group banners \
+            --no-build --no-python-downloads \
+            ../shared/branding/banner-generator/render.py "${REPOSITORY}" \
+            --version "${tag_name}" --release-notes - --output ".${thumbnail_url}"
 
           # create jekyll blog post
           {
@@ -120,6 +165,7 @@ jobs:
             echo "  - release"
             echo "  - ${repo_lower}"
             echo "thumbnail: ${thumbnail_url}"
+            echo "share_image: ${thumbnail_url}"
             echo "comments: true"
             echo "authors:"
             echo "  - github: LizardByte-bot"
@@ -136,6 +182,7 @@ jobs:
           steps.check-release.outputs.isLatestRelease == 'true'
         uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77  # v8.1.5
         with:
+          path: blog
           author: "${{ inputs.gh_name }} <${{ secrets.GH_EMAIL }}>"
           committer: "${{ inputs.gh_name }} <${{ secrets.GH_EMAIL }}>"
           token: ${{ secrets.GH_TOKEN }}
@@ -150,6 +197,7 @@ jobs:
             blog
 
       - name: Automerge PR
+        working-directory: blog
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         if: >-

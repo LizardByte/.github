@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#1474ff"/>
+      <stop offset=".32" stop-color="#40baff"/>
+      <stop offset=".56" stop-color="#a9f8ff"/>
+      <stop offset=".82" stop-color="#40baff"/>
+      <stop offset="1" stop-color="#1474ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-8 330 317)">
+      <path d="M327 197 Q237 104 85 124 V443 Q231 426 327 515 Q421 426 569 443 V124 Q417 104 327 197 V515Z"/>
+      <path d="M61 150 V470 Q203 450 309 530 H345 Q452 450 593 470 V150" stroke-width="2"/>
+      <path d="M132 214 Q220 208 281 258 M132 276 Q220 270 281 320 M132 338 Q220 332 251 366"/>
+      <path d="M422 224 L374 307 L422 353 M479 216 L527 262 L479 345" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

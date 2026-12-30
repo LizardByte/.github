@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#1474ff"/>
+      <stop offset=".32" stop-color="#40baff"/>
+      <stop offset=".56" stop-color="#a9f8ff"/>
+      <stop offset=".82" stop-color="#40baff"/>
+      <stop offset="1" stop-color="#1474ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="skewY(-10) translate(0 57)">
+      <rect x="57" y="128" width="536" height="385" rx="26"/>
+      <rect x="70" y="141" width="510" height="359" rx="18" stroke-width="1.5"/>
+      <path d="M70 210 H580 M281 174 H535" stroke-width="3"/>
+      <circle cx="112" cy="174" r="9"/><circle cx="151" cy="174" r="9"/><circle cx="190" cy="174" r="9"/>
+      <rect x="114" y="254" width="170" height="203" rx="17"/>
+      <path d="M338 276 H522 M338 316 H456 M338 356 H507 M338 396 H364"/>
+      <path d="M372 374 L530 456 L467 469 L513 549 L474 567 L431 490 L393 543Z" fill="#071527"/>
+    </g>
+  </g>
+</svg>

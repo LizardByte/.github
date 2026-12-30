@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#45d848"/>
+      <stop offset=".32" stop-color="#8dd35f"/>
+      <stop offset=".56" stop-color="#e3ff99"/>
+      <stop offset=".82" stop-color="#8dd35f"/>
+      <stop offset="1" stop-color="#45d848"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-23 333 335)">
+      <ellipse cx="354" cy="318" rx="315" ry="192"/>
+      <ellipse cx="354" cy="318" rx="304" ry="182" stroke-width="1.7"/>
+      <ellipse cx="354" cy="318" rx="73" ry="45"/>
+      <ellipse cx="354" cy="318" rx="53" ry="32" stroke-width="1.6"/>
+      <ellipse cx="354" cy="318" rx="122" ry="73" opacity=".45"/>
+      <path d="M39 318 V331 A315 192 0 0 0 669 331 V318 M83 295 A278 163 0 0 1 273 162 M450 468 A273 160 0 0 0 601 387"/>
+      <path d="M116 256 Q134 224 202 201 M523 435 Q573 412 587 381" stroke-width="1.8" opacity=".65"/>
+      <path d="M213 419 L282 377 M227 428 L294 383 M414 254 L477 186 M426 262 L501 195" opacity=".5"/>
+    </g>
+  </g>
+</svg>

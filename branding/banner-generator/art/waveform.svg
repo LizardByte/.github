@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 494 494">
+  <defs>
+    <linearGradient id="signal" x2="0" y2="1">
+      <stop stop-color="#ff2330" stop-opacity="0"/>
+      <stop offset=".19" stop-color="#ff1e2b" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ff3b43"/>
+      <stop offset=".81" stop-color="#ff1e2b" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff2330" stop-opacity="0"/>
+    </linearGradient>
+    <path id="peak" fill="url(#signal)" d="M0 -1 Q3.1 0 0 1 Q-3.1 0 0 -1Z"/>
+  </defs>
+  <g transform="translate(0 269)">
+    <use xlink:href="#peak" transform="translate(0) scale(.8 1.2)" opacity="0.18"/>
+    <use xlink:href="#peak" transform="translate(7) scale(.8 1.8)" opacity="0.26"/>
+    <use xlink:href="#peak" transform="translate(16) scale(.8 2)" opacity="0.35"/>
+    <use xlink:href="#peak" transform="translate(24) scale(.8 2.3)" opacity="0.43"/>
+    <use xlink:href="#peak" transform="translate(33) scale(.8 3.4)" opacity="0.51"/>
+    <use xlink:href="#peak" transform="translate(41) scale(.8 4)" opacity="0.59"/>
+    <use xlink:href="#peak" transform="translate(50) scale(.8 5.2)" opacity="0.68"/>
+    <use xlink:href="#peak" transform="translate(58) scale(.8 6.4)" opacity="0.76"/>
+    <use xlink:href="#peak" transform="translate(66) scale(.8 6.6)" opacity="0.84"/>
+    <use xlink:href="#peak" transform="translate(75) scale(.8 8)" opacity="0.93"/>
+    <use xlink:href="#peak" transform="translate(84) scale(1 10)"/>
+    <use xlink:href="#peak" transform="translate(93) scale(1 12)"/>
+    <use xlink:href="#peak" transform="translate(102) scale(1 19)"/>
+    <use xlink:href="#peak" transform="translate(111) scale(1 27)"/>
+    <use xlink:href="#peak" transform="translate(120) scale(1 39)"/>
+    <use xlink:href="#peak" transform="translate(129) scale(1 38)"/>
+    <use xlink:href="#peak" transform="translate(137) scale(1 43)"/>
+    <use xlink:href="#peak" transform="translate(145) scale(1 56)"/>
+    <use xlink:href="#peak" transform="translate(153) scale(1 60)"/>
+    <use xlink:href="#peak" transform="translate(161) scale(1 81)"/>
+    <use xlink:href="#peak" transform="translate(169) scale(1 99)"/>
+    <use xlink:href="#peak" transform="translate(177) scale(1 90)"/>
+    <use xlink:href="#peak" transform="translate(185) scale(1 94)"/>
+    <use xlink:href="#peak" transform="translate(193) scale(1 104)"/>
+    <use xlink:href="#peak" transform="translate(201) scale(1 112)"/>
+    <use xlink:href="#peak" transform="translate(209) scale(1 102)"/>
+    <use xlink:href="#peak" transform="translate(217) scale(1 88)"/>
+    <use xlink:href="#peak" transform="translate(225) scale(1 76)"/>
+    <use xlink:href="#peak" transform="translate(233) scale(1 69)"/>
+    <use xlink:href="#peak" transform="translate(241) scale(1 72)"/>
+    <use xlink:href="#peak" transform="translate(249) scale(1 59)"/>
+    <use xlink:href="#peak" transform="translate(257) scale(1 80)"/>
+    <use xlink:href="#peak" transform="translate(265) scale(1 106)"/>
+    <use xlink:href="#peak" transform="translate(273) scale(1 115)"/>
+    <use xlink:href="#peak" transform="translate(281) scale(1 127)"/>
+    <use xlink:href="#peak" transform="translate(289) scale(1 144)"/>
+    <use xlink:href="#peak" transform="translate(297) scale(1 159)"/>
+    <use xlink:href="#peak" transform="translate(305) scale(1 167)"/>
+    <use xlink:href="#peak" transform="translate(313) scale(1 176)"/>
+    <use xlink:href="#peak" transform="translate(321) scale(1 179)"/>
+    <use xlink:href="#peak" transform="translate(329) scale(1 187)"/>
+    <use xlink:href="#peak" transform="translate(337) scale(1 172)"/>
+    <use xlink:href="#peak" transform="translate(345) scale(1 161)"/>
+    <use xlink:href="#peak" transform="translate(353) scale(1 141)"/>
+    <use xlink:href="#peak" transform="translate(361) scale(1 111)"/>
+    <use xlink:href="#peak" transform="translate(369) scale(1 96)"/>
+    <use xlink:href="#peak" transform="translate(377) scale(1 76)"/>
+    <use xlink:href="#peak" transform="translate(385) scale(1 56)"/>
+    <use xlink:href="#peak" transform="translate(393) scale(1 44)"/>
+    <use xlink:href="#peak" transform="translate(402) scale(1 33)"/>
+    <use xlink:href="#peak" transform="translate(412) scale(1 23)"/>
+    <use xlink:href="#peak" transform="translate(421) scale(1 19)"/>
+    <use xlink:href="#peak" transform="translate(431) scale(1 24)"/>
+    <use xlink:href="#peak" transform="translate(440) scale(1 34)"/>
+    <use xlink:href="#peak" transform="translate(449) scale(1 40)"/>
+    <use xlink:href="#peak" transform="translate(458) scale(1 38)"/>
+    <use xlink:href="#peak" transform="translate(467) scale(1 35)" opacity="0.9"/>
+    <use xlink:href="#peak" transform="translate(477) scale(1 30)" opacity="0.8"/>
+    <use xlink:href="#peak" transform="translate(486) scale(1 24)" opacity="0.7"/>
+    <use xlink:href="#peak" transform="translate(494) scale(1 16)" opacity="0.6"/>
+  </g>
+</svg>

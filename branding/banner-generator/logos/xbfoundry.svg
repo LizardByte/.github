@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">XbFoundry</title>
+  <g fill="#7AC450" fill-rule="evenodd">
+    <path d="M175 355H1047V441H930
+             C900 441 852 477 852 510
+             C852 527 856.0625 539 865.625 548
+             L881.5625 563H288
+             C306 539 324 516 324 492
+             C324 463 300 441 278 430
+             C244 409 203 391 175 355Z"/>
+    <path d="M288 586H409L480 688L554 586H664L543 754L641 897V642L680 586H906
+             L974 650V700L927 752L974 804V869L920 925H548L480 826L412 925H289L417 748Z
+             M738 647H861L887 675L849 718H738Z
+             M738 790H861L896 826L859 864H738Z"/>
+  </g>
+</svg>

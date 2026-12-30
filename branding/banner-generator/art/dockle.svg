@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#1474ff"/>
+      <stop offset=".32" stop-color="#40baff"/>
+      <stop offset=".56" stop-color="#a9f8ff"/>
+      <stop offset=".82" stop-color="#40baff"/>
+      <stop offset="1" stop-color="#1474ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#ffae26">
+      <path d="M195 158 H454 A54 54 0 0 1 454 266 H399 Q377 266 379 290 L398 483 Q402 533 348 533 H302
+        Q250 533 254 483 L273 290 Q275 266 252 266 H195 A54 54 0 0 1 195 158Z"/>
+      <path d="M196 171 H454 A41 41 0 0 1 454 253 H399 Q363 253 366 290 L385 483 Q387 520 348 520 H302
+        Q262 520 267 483 L286 290 Q288 253 252 253 H195 A41 41 0 0 1 196 171Z" stroke-width="1.5"/>
+    </g>
+    <path d="M18 358 C96 311 138 394 233 363 M417 363 C508 395 565 313 650 361
+      M18 426 C96 379 138 462 225 433 M425 433 C508 463 565 381 650 429"/>
+    <path d="M18 371 C96 324 138 407 233 376 M417 376 C508 408 565 326 650 374
+      M18 439 C96 392 138 475 225 446 M425 446 C508 476 565 394 650 442" stroke-width="1.5" opacity=".75"/>
+  </g>
+</svg>

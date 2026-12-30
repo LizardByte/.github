@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#eb5934"/>
+      <stop offset=".32" stop-color="#f6a25d"/>
+      <stop offset=".56" stop-color="#ffe1a7"/>
+      <stop offset=".82" stop-color="#f6a25d"/>
+      <stop offset="1" stop-color="#eb5934"/>
+    </linearGradient>
+    <path id="ears" d="M268 187 L352 42 Q365 22 371 55 L395 205
+      M170 242 L132 80 Q126 56 146 73 L279 190 L355 201 L395 205 L469 259 L550 270
+      Q594 275 568 305 L505 378 L418 404 L337 508 Q297 553 228 553 L159 541 L91 481 L169 331Z"/>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-23 0) scale(1.05)">
+      <use xlink:href="#ears" transform="translate(15 16) scale(.95)" opacity=".5" stroke-width="1.8"/>
+      <use xlink:href="#ears" stroke-width="4"/>
+      <path d="M169 242 L194 334 L168 500 M192 331 L265 374 L227 551 M263 375 L443 344 L535 325"/>
+      <path d="M159 106 L239 224 L170 243 M355 238 L407 257 L370 276 Z M522 271 L503 299 L543 315"/>
+      <path d="M285 397 L392 375 L505 350 M121 476 L137 409" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>

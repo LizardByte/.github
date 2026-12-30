@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#ff365b"/>
+      <stop offset=".32" stop-color="#ff7960"/>
+      <stop offset=".56" stop-color="#ffd492"/>
+      <stop offset=".82" stop-color="#ff7960"/>
+      <stop offset="1" stop-color="#ff365b"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(6 13) scale(.94) rotate(-12 315 302)">
+      <path d="M114 336 L49 456 L198 556 H526 L605 449 L482 336 H390 M257 336 H114"/>
+      <path d="M49 456 V488 L198 588 H526 L605 481 V449 M198 556 V588 M526 556 V588" stroke-width="2.4"/>
+      <path d="M287 352 C154 378 201 458 324 458 S493 378 361 352 M288 373 C210 398 240 437 324 437 S441 398 360 373"/>
+      <path d="M288 235 V389 C288 413 360 413 360 389 V235"/>
+      <circle cx="324" cy="143" r="99"/><circle cx="324" cy="143" r="86" stroke-width="1.6"/>
+      <path d="M255 135 Q263 85 310 77"/>
+      <ellipse cx="154" cy="419" rx="31" ry="19"/><ellipse cx="490" cy="417" rx="31" ry="19"/>
+    </g>
+  </g>
+</svg>

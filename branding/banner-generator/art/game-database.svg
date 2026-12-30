@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#7258ff"/>
+      <stop offset=".32" stop-color="#a28cff"/>
+      <stop offset=".56" stop-color="#eadcff"/>
+      <stop offset=".82" stop-color="#a28cff"/>
+      <stop offset="1" stop-color="#7258ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-9 326 320)">
+      <ellipse cx="326" cy="154" rx="213" ry="87"/>
+      <ellipse cx="326" cy="154" rx="188" ry="73" stroke-width="1.6"/>
+      <path d="M113 154 V471 A213 87 0 0 0 539 471 V154 M113 267 A213 87 0 0 0 539 267 M113 367 A213 87 0 0 0 539 367"/>
+      <path d="M113 253 A213 87 0 0 0 539 253 M113 353 A213 87 0 0 0 539 353 M113 457 A213 87 0 0 0 539 457" stroke-width="1.5"/>
+      <path d="M196 154 H274 M235 123 V185" stroke-width="6"/>
+      <circle cx="411" cy="127" r="11"/><circle cx="377" cy="154" r="11"/>
+      <circle cx="445" cy="154" r="11"/><circle cx="411" cy="181" r="11"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#7258ff"/>
+      <stop offset=".32" stop-color="#a28cff"/>
+      <stop offset=".56" stop-color="#eadcff"/>
+      <stop offset=".82" stop-color="#a28cff"/>
+      <stop offset="1" stop-color="#7258ff"/>
+    </linearGradient>
+    <path id="puzzle" d="M122 221 Q122 176 167 176 H260 A64 64 0 1 1 373 176 H468 Q513 176 513 221 V292
+      A64 64 0 1 1 513 405 V508 Q513 548 468 548 H373 A64 64 0 1 0 260 548 H167
+      Q122 548 122 508 V405 A64 64 0 1 0 122 292Z"/>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-14 326 320)">
+      <use xlink:href="#puzzle"/>
+      <use xlink:href="#puzzle" transform="translate(15 15) scale(.956)" stroke-width="1.5"/>
+      <use xlink:href="#puzzle" transform="translate(-32 -30) scale(1.1)" opacity=".26" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

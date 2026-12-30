@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="shell" gradientUnits="userSpaceOnUse" x1="32" y1="423" x2="598" y2="182">
+      <stop stop-color="#ff7400"/>
+      <stop offset=".2" stop-color="#ffc024"/>
+      <stop offset=".45" stop-color="#ffeb81"/>
+      <stop offset=".72" stop-color="#ffaf0b"/>
+      <stop offset="1" stop-color="#ff7c00"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2=".85" y1=".9" y2="0">
+      <stop stop-color="#ff8a00"/>
+      <stop offset=".46" stop-color="#fff5a2"/>
+      <stop offset=".78" stop-color="#ffc127"/>
+      <stop offset="1" stop-color="#ff8700"/>
+    </linearGradient>
+    <path id="case" d="M102 184 H538 Q601 184 611 241 C619 285 617 381 609 421
+      C600 467 543 470 515 451 Q496 437 470 437 H170 Q144 437 125 451
+      C97 470 40 467 31 421 C23 381 21 285 29 241 Q39 184 102 184Z"/>
+    <g id="controls">
+      <path d="M43 207 Q52 176 93 174 H136 L143 184" stroke="#ffae15" stroke-width="2.8"/>
+      <circle cx="115" cy="264" r="27" stroke-width="2.4"/>
+      <circle cx="115" cy="261" r="19.5" stroke="url(#gold)"/>
+      <path d="M103 262 A12 12 0 0 1 119 250" stroke-width="1.6"/>
+      <rect x="65" y="309" width="75" height="77" rx="12" stroke-width="2.8" opacity=".83"/>
+      <path d="M71 374 Q71 380 78 380 H127 Q134 380 134 374" stroke-width="1.4" opacity=".47"/>
+      <path d="M41 338 H51 M41 346 H51 M41 354 H51 M41 362 H51 M42 370 H51" stroke-width="2" opacity=".75"/>
+      <rect x="98" y="405" width="34" height="11" rx="5.5" stroke-width="2.1"/>
+      <path d="M117 209 H131" stroke="#ffcf49" stroke-width="3.5"/>
+    </g>
+  </defs>
+  <g transform="translate(320 320) scale(.945) rotate(-20) translate(-320 -320)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 341 Q19 449 60 465 Q91 482 131 459 Q148 448 171 448 H469
+      Q491 448 508 459 Q572 495 603 444 Q619 421 616 321" stroke="#ff8000" stroke-width="2.5" opacity=".8"/>
+    <use xlink:href="#case" stroke="url(#shell)" stroke-width="4.3"/>
+    <g stroke="url(#gold)" stroke-width="3.2">
+      <use xlink:href="#controls"/>
+      <use xlink:href="#controls" transform="translate(640 0) scale(-1 1)"/>
+      <path d="M-7 -18 Q-7 -22 -3 -22 H3 Q7 -22 7 -18 V-7 H18 Q22 -7 22 -3 V3 Q22 7 18 7 H7
+        V18 Q7 22 3 22 H-3 Q-7 22 -7 18 V7 H-18 Q-22 7 -22 3 V-3 Q-22 -7 -18 -7 H-7Z"
+        transform="translate(61 243)"/>
+      <g stroke="#ffda52" stroke-width="3">
+        <circle cx="579" cy="223" r="7"/>
+        <circle cx="559" cy="243" r="7"/>
+        <circle cx="599" cy="243" r="7"/>
+        <circle cx="579" cy="263" r="7"/>
+      </g>
+    </g>
+    <rect x="150" y="201" width="340" height="219" rx="16" stroke="url(#shell)" stroke-width="1.6" opacity=".72"/>
+    <rect x="159" y="210" width="322" height="201" rx="10" stroke="url(#shell)" stroke-width="3.1"/>
+    <g transform="rotate(-31 320 310)" stroke="url(#gold)">
+      <ellipse cx="320" cy="310" rx="118" ry="54" stroke-width="5"/>
+      <ellipse cx="320" cy="310" rx="128" ry="64" stroke-width="1.85"/>
+      <path d="M177 313 A145 70 0 0 1 277 244 M463 307 A145 70 0 0 1 363 376" stroke-width="2" opacity=".65"/>
+    </g>
+  </g>
+</svg>

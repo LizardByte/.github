@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="48" y1="492" x2="591" y2="159">
+      <stop stop-color="#ff7900"/>
+      <stop offset=".32" stop-color="#ffa609"/>
+      <stop offset=".56" stop-color="#ffeb70"/>
+      <stop offset=".82" stop-color="#ffa609"/>
+      <stop offset="1" stop-color="#ff7900"/>
+    </linearGradient>
+    <path id="spark" d="M322 71 Q345 285 547 320 Q345 348 322 566 Q296 351 97 320 Q301 284 322 71Z"/>
+  </defs>
+  <g fill="none" stroke="url(#light)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(11 326 320)">
+      <use xlink:href="#spark" opacity=".35" transform="translate(-32 -32) scale(1.1)"/>
+      <use xlink:href="#spark" stroke-width="4.5"/>
+      <use xlink:href="#spark" transform="translate(28 28) scale(.914)" stroke-width="1.6"/>
+    </g>
+    <g transform="rotate(-25 330 334)">
+      <path d="M135 263 C-109 309 103 436 458 410 S824 239 548 252"/>
+      <path d="M124 249 C-111 291 67 455 466 422 S817 224 569 239" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

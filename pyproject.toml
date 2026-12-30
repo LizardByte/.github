@@ -18,6 +18,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+banners = [
+    "markdown-it-py==4.4.0",
+    "pillow==13.0.0",
+    "resvg-py==0.6.0",
+]
 common-lint = [
     {include-group = "lint-c"},
     {include-group = "lint-yaml"},
@@ -35,6 +40,7 @@ lint-yaml = [
     "yamllint==1.38.0",
 ]
 test-python = [
+    {include-group = "banners"},
     {include-group = "lint-yaml"},
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
@@ -42,12 +48,14 @@ test-python = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["branding/banner-generator"]
 addopts = [
     "-rxXs",
     "--tb=native",
     "--verbose",
     "--color=yes",
     "--cov=.github/scripts",
+    "--cov=branding/banner-generator",
     "--cov-report=term-missing",
     "--cov-report=xml:coverage/python-coverage.xml",
     "--cov-fail-under=100",
