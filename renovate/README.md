@@ -5,7 +5,9 @@
 Set versions directly in the inputs to `actions/setup-python`, `actions/setup-node` and `ruby/setup-ruby`
 when possible. For shared variables and matrix values in `.github/workflows/`, put the matching annotation
 immediately above the quoted value. The [GitHub Actions preset](github-actions.json5) leaves unannotated
-values and expressions alone.
+values and expressions alone. For Python and Node.js, Renovate updates matching setup action inputs
+and annotated versions in the same PR for each runtime. Updates to the actions themselves stay in the
+`Official GitHub Actions` group.
 
 ```yaml
 env:
