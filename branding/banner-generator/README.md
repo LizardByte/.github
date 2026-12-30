@@ -25,6 +25,35 @@ uv run --locked --only-group banners branding/banner-generator/render.py libvirt
     --mode project --output branding/banners/libvirtualhid.png
 ```
 
+## Social profile covers
+
+The [LizardByte cover set](../banners/social/lizardbyte/) includes seven upload files.
+Use `social.py` to render the same layouts for any project or organization in the catalog.
+The default LizardByte organization covers use the horizontal [logo and wordmark](../logos/logo-wordmark-horizontal.svg).
+For a custom label, pass `--name` to typeset it beside the project mark.
+
+| Platform | Export | Dimensions |
+| --- | --- | --- |
+| [YouTube](https://support.google.com/youtube/answer/10456525) | `youtube.png` | 2560 × 1440 |
+| [X](https://help.x.com/en/managing-your-account/how-to-customize-your-profile) | `x.png` | 1500 × 500 |
+| [Facebook Page](https://en-gb.facebook.com/business/learn/lessons/facebook-creator-page) | `facebook-page.jpg` | 851 × 315 |
+| Facebook Group | `facebook-group.png` | 1920 × 1005, matching the previous cover |
+| [Patreon](https://support.patreon.com/hc/en-us/articles/203913369-How-to-change-your-cover-image) | `patreon.png` | 2500 × 625 |
+| [Reddit](https://support.reddithelp.com/hc/en-us/articles/15484339588884-Banner) | `reddit.png` | 1080 × 128, for desktop and mobile |
+| [Discord](https://support.discord.com/hc/en-us/articles/360028716472-Server-Banners) | `discord.png` | 1920 × 1080, artwork only |
+
+YouTube keeps the wordmark and illustration inside the centered mobile crop. X leaves room for the
+profile photo. Discord uses the artwork with a dark, quiet top edge for the server name.
+Select individual covers with repeatable `--platform` flags. Use `--art-only` to export the
+background and illustration for custom typography.
+
+```sh
+uv run --locked --only-group banners branding/banner-generator/social.py LizardByte/.github \
+    --output-dir branding/banners/social/lizardbyte
+uv run --locked --only-group banners branding/banner-generator/social.py SunshineStream/Sunshine \
+    --platform youtube --platform discord --output-dir build/sunshine-social
+```
+
 ## Release banners
 
 The default mode is `release`. Use `--headline`, `--version` and `--cta` to change the wording.
