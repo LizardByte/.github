@@ -86,7 +86,8 @@ def test_only_the_copy_changes():
     second = render.compose(parts, name, "Release candidate", "v2-rc.1", "See what changed")
     assert first.mode == "RGB"
     difference = ImageChops.difference(first, second).getbbox()
-    assert difference and difference[2] < 640
+    assert difference is not None
+    assert difference[2] < 640
 
 
 def test_rejects_invalid_layout_and_text():
@@ -217,6 +218,18 @@ def test_missing_or_empty_section(notes):
     assert render.release_highlights(notes) == ()
 
 
+def test_highlights_strip_trailing_references_and_credits():
+    notes = """## Highlights
+- Fix #12 on Linux (#123, #456) by @contributor
+- Faster startup #789
+- Improved audio https://example.org/release
+- Better #42 support
+"""
+    assert render.release_highlights(notes) == (
+        "Fix #12 on Linux", "Faster startup", "Improved audio", "Better #42 support",
+    )
+
+
 def test_first_six_unique_summaries_in_order():
     notes = "### Release highlights:\r\n" + "\r\n".join(
         f"{idx}. **Item {idx}.** Description" for idx in range(1, 10)
@@ -245,6 +258,20 @@ def test_automatic_labels_fit_the_font():
 def test_shortened_label_omits_trailing_connectors():
     notes = "## Highlights\n- **Hardware encoding on the " + "W" * 70 + ".** Full explanation."
     assert render.release_highlights(notes) == ("Hardware encoding…",)
+
+
+def test_release_notes_must_stay_in_working_directory(tmp_path, monkeypatch, capsys):
+    workspace = tmp_path / "project"
+    workspace.mkdir()
+    monkeypatch.chdir(workspace)
+    outside = tmp_path / "notes.md"
+    outside.write_text("## Highlights\n- Private draft", encoding="utf-8")
+    for source in ("../notes.md", str(outside)):
+        with pytest.raises(SystemExit) as error:
+            render.main(["Themerr", "--release-notes", source, "--output", "release.png"])
+        assert error.value.code == 2
+        assert "within the working directory" in capsys.readouterr().err
+    assert not (workspace / "release.png").exists()
 
 
 @pytest.mark.parametrize("source", ["-", "notes.md"])

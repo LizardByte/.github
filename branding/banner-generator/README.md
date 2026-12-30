@@ -58,8 +58,9 @@ The [shared release notifier](../../.github/workflows/__call-release-notifier.ym
 published release body and includes a versioned PNG in the blog post PR. The blog uses that file
 for both `thumbnail` and `share_image`. The post keeps the full release notes.
 
-To preview the same selection locally, pass `--release-notes FILE` or pipe Markdown to
-`--release-notes -`. Use this option on its own, without manual highlights.
+To preview the same selection locally, pass `--release-notes FILE` with a file inside the
+working directory or one of its subdirectories. For notes stored elsewhere, pipe Markdown
+to `--release-notes -`. Use this option on its own, without manual highlights.
 
 ```sh
 uv run --locked --only-group banners branding/banner-generator/render.py Sunshine \

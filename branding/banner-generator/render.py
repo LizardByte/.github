@@ -168,10 +168,13 @@ def summary(inline):
         if node.type in {"text", "code_inline"}:
             pieces.append(node.content)
     text = " ".join("".join(pieces).split())
-    text = re.split(r"\s+by @|https?://", text, maxsplit=1)[0]
+    text = re.split(r" by @|https?://", text, maxsplit=1)[0].rstrip()
     if lead is inline:
         text = re.split(r"(?:[.!?:]|\s[-–—])\s+", text, maxsplit=1)[0]
-    text = re.sub(r"\s*\(?#\d+(?:,\s*#\d+)*\)?$", "", text)
+    # Match each group once, keeping issue references within the label.
+    for references in re.finditer(r"\(?#\d+(?:, ?#\d+)*\)?", text):
+        if references.end() == len(text):
+            text = text[:references.start()]
     return text.strip(" .:;!–—")
 
 
@@ -179,33 +182,35 @@ def fit_highlight(label, font):
     """Shorten only auto-selected copy, measuring complete words including the ellipsis."""
     if len(label) <= 128 and font.getlength(label) <= HIGHLIGHT_WIDTH:
         return label
-    prefix = ""
+    words = []
     for word in label.split():
-        candidate = f"{prefix} {word}".strip()
+        candidate = " ".join([*words, word])
         if len(candidate) >= 128 or font.getlength(candidate + "…") > HIGHLIGHT_WIDTH:
             break
-        prefix = candidate
+        words.append(word)
     # Avoid ending a shortened label with a dangling phrase such as "encoding on…".
-    prefix = re.sub(r"(?:\s+(?:a|an|and|for|from|in|on|or|the|to|with))+$", "", prefix)
-    return prefix + "…" if prefix else ""
+    while len(words) > 1 and words[-1] in {"a", "an", "and", "for", "from", "in", "on", "or", "the", "to", "with"}:
+        words.pop()
+    return " ".join(words) + "…" if words else ""
 
 
-def highlight_labels(markdown):
-    """Read only top-level list items in the curated Highlights section."""
+def highlight_lists(markdown):
+    """Yield top-level lists up to the next heading or horizontal rule."""
     document = SyntaxTreeNode(MarkdownIt().parse(markdown))
     in_highlights = False
     for block in document.children:
+        if in_highlights and block.type in {"heading", "hr"}:
+            break
         if block.type == "heading":
-            if in_highlights:
-                break
             title = block.children[0].content
             in_highlights = bool(re.fullmatch(r"\W*(?:release\s+)?highlights\W*", title, re.IGNORECASE))
-        if not in_highlights:
-            continue
-        if block.type == "hr":
-            break
-        if block.type not in {"bullet_list", "ordered_list"}:
-            continue
+        elif in_highlights and block.type in {"bullet_list", "ordered_list"}:
+            yield block
+
+
+def highlight_labels(markdown):
+    """Summarize only the leading paragraph of each curated item."""
+    for block in highlight_lists(markdown):
         for item in block.children:
             if not item.children or item.children[0].type != "paragraph":
                 continue
@@ -256,51 +261,58 @@ def project_heading(title, width):
     return rows, size
 
 
+def draw_line(draw, text, position, size, weight, width, *, color="#f8f3e9", spaced=False, centered=False):
+    """Fit one line to its available width before drawing at the specified baseline."""
+    if not text:
+        return
+    if not text.isprintable() or len(text) > 128:
+        raise ValueError("Banner text must fit on a single line")
+    runs = text if spaced else [text]
+    for points in range(size, 17, -1):
+        font = typeface(points, weight)
+        tracking = points / 9 if spaced else 0
+        advance = sum(font.getlength(run) + tracking for run in runs) - tracking
+        if advance <= width:
+            break
+    else:
+        raise ValueError(f"Text too long for the banner: {text}")
+    # Keep short lines and scaled-down long labels on the same optical center.
+    x, y = position
+    y -= (size - points) * .35
+    if centered:
+        x -= advance / 2
+    for run in runs:
+        draw.text((x, y), run, fill=color, font=font, anchor="ls")
+        x += font.getlength(run) + tracking
+
+
+def draw_project_name(draw, name, layout):
+    """Center a plain project title or reserve room for the feature list below it."""
+    if layout.highlights:
+        draw_line(draw, name.upper(), (70, 275), 62, 800, 550, spaced=True)
+        return
+    rows, size = project_heading(name.upper(), 558)
+    for i, row in enumerate(rows):
+        baseline = 469 if len(rows) == 1 else 436 + i * 65
+        draw_line(draw, row, (layout.logo_center[0], baseline), size, 800, 558, spaced=True, centered=True)
+
+
 def lettering(name, headline=DEFAULT_HEADLINE, version="", cta=DEFAULT_CTA, layout=Layout()):
     ink = Image.new("RGBA", SIZE)
     draw = ImageDraw.Draw(ink)
-
-    def line(text, x, y, size, weight, width, color="#f8f3e9", spaced=False, centered=False):
-        if not text:
-            return
-        if not text.isprintable() or len(text) > 128:
-            raise ValueError("Banner text must fit on a single line")
-        for points in range(size, 17, -1):
-            font = typeface(points, weight)
-            tracking = points / 9 if spaced else 0
-            runs = text if spaced else [text]
-            advance = sum(font.getlength(run) + tracking for run in runs) - tracking
-            if advance <= width:
-                break
-        else:
-            raise ValueError(f"Text too long for the banner: {text}")
-        # Keep short lines and scaled-down long labels on the same optical center.
-        y -= (size - points) * .35
-        if centered:
-            x -= advance / 2
-        for run in runs:
-            draw.text((x, y), run, fill=color, font=font, anchor="ls")
-            x += font.getlength(run) + tracking
-
     if layout.mode == "project":
-        if layout.highlights:
-            line(name.upper(), 70, 275, 62, 800, 550, spaced=True)
-        else:
-            rows, size = project_heading(name.upper(), 558)
-            for i, row in enumerate(rows):
-                baseline = 469 if len(rows) == 1 else 436 + i * 65
-                line(row, layout.logo_center[0], baseline, size, 800, 558, spaced=True, centered=True)
+        draw_project_name(draw, name, layout)
     else:
-        line(name.upper(), 201, layout.logo_center[1] + 10, 35, 800, 425, spaced=True)
+        draw_line(draw, name.upper(), (201, layout.logo_center[1] + 10), 35, 800, 425, spaced=True)
         if layout.highlights:
             baseline = 290 - 12 * len(layout.highlights)
-            line(headline, 68, baseline if version else baseline + 26, 75, 800, 548)
-            line(version, 72, baseline + 49, 38, 450, 542, "#b6b2b0")
-            line(cta, 106, layout.cta_y + 11, 31, 500, 508)
+            draw_line(draw, headline, (68, baseline if version else baseline + 26), 75, 800, 548)
+            draw_line(draw, version, (72, baseline + 49), 38, 450, 542, color="#b6b2b0")
+            draw_line(draw, cta, (106, layout.cta_y + 11), 31, 500, 508)
         else:
-            line(headline, 66, 305 if version else 338, 90, 800, 548)
-            line(version, 72, 372, 44, 450, 542, "#b6b2b0")
-            line(cta, 109, layout.cta_y + 13, 36, 480, 505)
+            draw_line(draw, headline, (66, 305 if version else 338), 90, 800, 548)
+            draw_line(draw, version, (72, 372), 44, 450, 542, color="#b6b2b0")
+            draw_line(draw, cta, (109, layout.cta_y + 13), 36, 480, 505)
     if layout.highlights:
         draw_highlights(draw, layout)
     return ink
@@ -318,6 +330,36 @@ def compose(parts, name, headline=DEFAULT_HEADLINE, version="", cta=DEFAULT_CTA,
     return canvas.convert("RGB")
 
 
+def read_release_notes(source):
+    """Read piped Markdown or a file within the directory where the CLI was invoked."""
+    if source == Path("-"):
+        return sys.stdin.read()
+    path = source.resolve()
+    if not path.is_relative_to(Path.cwd().resolve()):
+        raise ValueError("Release notes must be within the working directory. Use --release-notes - to read stdin.")
+    return path.read_text(encoding="utf-8")
+
+
+def render_banner(args):
+    """Build the requested banner and export its optional layers."""
+    name, style = project_style(args.project, args.variant)
+    highlights = tuple(args.highlights)
+    if args.release_notes:
+        highlights = release_highlights(read_release_notes(args.release_notes))
+    layout = Layout(args.mode, highlights)
+    parts = layers(style, layout)
+    if args.output:
+        headline = args.headline if args.headline is not None else DEFAULT_HEADLINE
+        cta = args.cta if args.cta is not None else DEFAULT_CTA
+        result = compose(parts, args.name or name, headline, args.version or "", cta, layout)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        result.save(args.output, quality=95, subsampling=0)
+    if args.layers:
+        args.layers.mkdir(parents=True, exist_ok=True)
+        for key, layer in parts.items():
+            layer.save(args.layers / f"{key}.png")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", help="Project or owner/repository")
@@ -327,7 +369,7 @@ def main(argv=None):
     parser.add_argument("--highlights", action="extend", nargs="+", metavar="TEXT",
                         help=f"Short changes or features, in display order. Only the first {MAX_HIGHLIGHTS} are shown.")
     parser.add_argument("--release-notes", type=Path, metavar="FILE",
-                        help="Extract release highlights from Markdown. Use - to read standard input.")
+                        help="Read Markdown within the working directory or use - for standard input.")
     parser.add_argument("--name", help="Override the project label")
     parser.add_argument("--headline", help=f"Release heading (default: {DEFAULT_HEADLINE})")
     parser.add_argument("--version", help="Exact release version string, including any prefix")
@@ -346,23 +388,7 @@ def main(argv=None):
     if args.output and args.output.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
         parser.error("Use a PNG or JPEG output filename")
     try:
-        name, style = project_style(args.project, args.variant)
-        highlights = tuple(args.highlights)
-        if args.release_notes:
-            notes = sys.stdin.read() if args.release_notes == Path("-") else args.release_notes.read_text("utf-8")
-            highlights = release_highlights(notes)
-        layout = Layout(args.mode, highlights)
-        parts = layers(style, layout)
-        if args.output:
-            headline = args.headline if args.headline is not None else DEFAULT_HEADLINE
-            cta = args.cta if args.cta is not None else DEFAULT_CTA
-            result = compose(parts, args.name or name, headline, args.version or "", cta, layout)
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            result.save(args.output, quality=95, subsampling=0)
-        if args.layers:
-            args.layers.mkdir(parents=True, exist_ok=True)
-            for key, layer in parts.items():
-                layer.save(args.layers / f"{key}.png")
+        render_banner(args)
     except (ValueError, OSError) as error:
         parser.error(str(error))
 
