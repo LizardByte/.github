@@ -80,7 +80,7 @@ test('CPM rejects malformed properties and inaccessible property reads', async (
   }
 });
 
-test('license and stale matrices retain fork and issue eligibility rules and handle empty organizations', async () => {
+test('maintenance matrices retain fork and issue eligibility rules and handle empty organizations', async () => {
   const {github} = client([repo('Source', 'fork', 1, {fork: true}), repo('Project', 'no-issues', 2, {has_issues: false})]);
   assert.equal((await maintenanceMatrix(github, organizations, {includeForks: false})).include[0].owner, 'Project');
   assert.equal((await maintenanceMatrix(github, organizations, {issuesOnly: true})).include[0].repo, 'fork');
@@ -98,7 +98,7 @@ test('short-name entry points follow transfers and reject ambiguous or out-of-re
 });
 
 test('controller workflows wire qualified targets, bot credentials, and safe empty matrices', () => {
-  for (const file of ['__issues-stale.yml', '__update-cpm-cmake.yml', '__update_license_years.yml']) {
+  for (const file of ['__issues-stale.yml', '__update-cpm-cmake.yml']) {
     const source = readFileSync(`.github/workflows/${file}`, 'utf8');
     assert.match(source, /maintenanceMatrix\(github, readOrganizations\(\)/);
     assert.match(source, /github-token: \$\{\{ secrets.GH_BOT_TOKEN \}\}/);
