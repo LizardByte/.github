@@ -14,12 +14,16 @@
       "matchUpdateTypes": ["digest"],
       "enabled": false,
     },
-    // Schedule Lucide updates weekly because it releases frequently
+    // Batch monthly Lucide updates across npm, CDN assets, and GitHub tags.
     {
       "matchPackageNames": [
         "lucide",
+        "lucide-*",
+        "lucide/**",
+        "lucide-icons/**",
+        "@lucide/**",
       ],
-      "schedule": ["* 1-7 * * 1"],
+      "schedule": ["* 1-7 1-7 * 1"],
     },
   ],
   "customManagers": [

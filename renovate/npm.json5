@@ -19,6 +19,18 @@
         "highlightjs/highlight.js",
       ],
     },
+    // Update Vue I18n and its message compiler together.
+    {
+      "groupName": "Vue I18n",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "@intlify/message-compiler",
+        "vue-i18n",
+      ],
+      "schedule": ["* 1-7 1-7 * 1"],
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false,
+    },
     // Group Renovate updates in the .github repository and schedule them weekly
     {
       "groupName": "Renovate",

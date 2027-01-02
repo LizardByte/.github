@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Python dependency groups and uv rollback policy",
+  "description": "Python dependency groups, update schedules, and uv rollback policy",
   "packageRules": [
     // Rollback PRs miscalculate PEP 440 values for uv-backed pinned dependencies.
     {
@@ -11,6 +11,26 @@
         "pep621",
       ],
       "rollbackPrs": false,
+    },
+    // FastAPI depends on Starlette, which applications may also pin directly.
+    {
+      "groupName": "FastAPI and Starlette",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": [
+        "fastapi",
+        "starlette",
+      ],
+      "schedule": ["* 1-7 1-7 * 1"],
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false,
+    },
+    {
+      "groupName": "SQLAlchemy and Alembic",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": [
+        "sqlalchemy",
+        "alembic",
+      ],
     },
     // Group pytest
     {
