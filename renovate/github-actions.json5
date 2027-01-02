@@ -30,6 +30,11 @@
       ],
       "separateMultipleMajor": false,
     },
+    {
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["astral-sh/setup-uv"],
+      "schedule": ["* 1-7 1-7 * 1"],
+    },
   ],
   "customDatasources": {
     // Use the VM action's tested releases and exclude alternate images such as 15.2-zfs.

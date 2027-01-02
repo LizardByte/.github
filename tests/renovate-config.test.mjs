@@ -34,6 +34,7 @@ import {init as initPresetCache} from 'renovate/dist/util/cache/memory/index.js'
 import {GithubHttp} from 'renovate/dist/util/http/github.js';
 import {lookupUpdates} from 'renovate/dist/workers/repository/process/lookup/index.js';
 import {PackageFiles} from 'renovate/dist/workers/repository/package-files.js';
+import {normalizeDepNames} from 'renovate/dist/workers/repository/extract/manager-files.js';
 import {doAutoReplace} from 'renovate/dist/workers/repository/update/branch/auto-replace.js';
 import {branchifyUpgrades} from 'renovate/dist/workers/repository/updates/branchify.js';
 
@@ -1642,10 +1643,6 @@ test('preserves grouping and schedule overrides after resolving the split preset
       {groupName: undefined, separateMultipleMajor: true},
     ],
     [
-      {packageName: 'lucide'},
-      {groupName: undefined, separateMultipleMajor: true, schedule: ['* 1-7 * * 1']},
-    ],
-    [
       {packageName: 'pytest', categories: ['python']},
       {groupName: 'pytest', separateMultipleMajor: false},
     ],
@@ -1662,4 +1659,99 @@ test('preserves grouping and schedule overrides after resolving the split preset
       assert.deepEqual(resolved[key], value, `${dependency.packageName}: ${key}`);
     }
   }
+});
+
+test('applies monthly maintenance and update windows through the shared preset', async () => {
+  const monthly = ['* 1-7 1-7 * 1'];
+  assert.equal(renovateConfig.lockFileMaintenance.enabled, true);
+  assert.deepEqual(renovateConfig.lockFileMaintenance.schedule, monthly);
+
+  const config = {...mergeChildConfig(getConfig(), renovateConfig), repository: 'LizardByte/example'};
+  for (const [packageName, manager, datasource] of [
+    ['lucide', 'npm', 'npm'],
+    ['lucide-react', 'npm', 'npm'],
+    ['@lucide/vue', 'npm', 'npm'],
+    ['lucide/lucide.min.js', 'regex', 'cdnjs'],
+    ['lucide-icons/lucide', 'regex', 'github-tags'],
+    ['fastapi', 'pep621', 'pypi'],
+    ['fastapi', 'pip_requirements', 'pypi'],
+    ['starlette', 'pep621', 'pypi'],
+    ['astral-sh/setup-uv', 'github-actions', 'github-tags'],
+  ]) {
+    const resolved = await applyPackageRules({...config, packageName, manager, datasource});
+    assert.deepEqual(resolved.schedule, monthly, packageName);
+    assert.equal(resolved.updateNotScheduled, true, packageName);
+    assert.equal(resolved.rebaseWhen, 'never', packageName);
+  }
+
+  const unrelatedPackage = await applyPackageRules({
+    ...config,
+    packageName: 'fastapi',
+    manager: 'npm',
+    datasource: 'npm',
+  });
+  assert.deepEqual(unrelatedPackage.schedule, config.schedule);
+});
+
+test('groups Vue I18n packages on one monthly branch in a consumer repository', async () => {
+  const config = {
+    ...mergeChildConfig(getConfig(), renovateConfig),
+    errors: [],
+    repository: 'LizardByte/example',
+    warnings: [],
+  };
+  const packageNames = ['@intlify/message-compiler', 'vue-i18n'];
+  const packageFile = 'package.json';
+  const extracted = extractPackageJson({
+    dependencies: Object.fromEntries(packageNames.map(name => [name, '11.7.2'])),
+  }, packageFile);
+  for (const dependency of extracted.deps) {
+    normalizeDepNames(dependency);
+    dependency.updates = [{updateType: 'patch', newValue: '11.7.3', newMajor: 11}];
+  }
+  const {branches} = await branchifyUpgrades(config, {npm: [{...extracted, packageFile}]});
+  assert.equal(branches.length, 2);
+  const maintenance = branches.find(branch => branch.isLockFileMaintenance);
+  assert.deepEqual(maintenance?.schedule, ['* 1-7 1-7 * 1']);
+  assert.equal(maintenance.updateNotScheduled, true);
+  assert.equal(maintenance.rebaseWhen, 'never');
+  const branch = branches.find(branch => !branch.isLockFileMaintenance);
+  assert.equal(branch.groupName, 'Vue I18n');
+  assert.deepEqual(branch.schedule, ['* 1-7 1-7 * 1']);
+  assert.equal(branch.updateNotScheduled, true);
+  assert.equal(branch.rebaseWhen, 'never');
+  assert.deepEqual(branch.upgrades.map(upgrade => upgrade.packageName).sort(), packageNames);
+});
+
+test('groups FastAPI and SQLAlchemy with their companion packages in Python projects', async () => {
+  const config = {
+    ...mergeChildConfig(getConfig(), renovateConfig),
+    errors: [],
+    repository: 'LizardByte/example',
+    warnings: [],
+  };
+  const deps = [
+    ['fastapi', '0.169.1', '0.170.9', 'minor', 0],
+    ['starlette', '1.11.1', '1.11.2', 'patch', 1],
+    ['sqlalchemy', '2.1.9', '2.1.10', 'patch', 2],
+    ['alembic', '1.20.0', '1.20.1', 'patch', 1],
+  ].map(([name, currentVersion, newVersion, updateType, newMajor]) => ({
+    depName: name,
+    packageName: name,
+    datasource: 'pypi',
+    currentValue: `==${currentVersion}`,
+    updates: [{updateType, newValue: `==${newVersion}`, newVersion, newMajor}],
+  }));
+  const {branches} = await branchifyUpgrades(config, {pep621: [{packageFile: 'pyproject.toml', deps}]});
+  const updateBranches = branches.filter(branch => !branch.isLockFileMaintenance);
+  assert.equal(updateBranches.length, 2);
+  const packagesByGroup = Object.fromEntries(updateBranches.map(branch => [
+    branch.groupName,
+    branch.upgrades.map(upgrade => upgrade.packageName).sort(),
+  ]));
+  assert.deepEqual(packagesByGroup, {
+    'FastAPI and Starlette': ['fastapi', 'starlette'],
+    'SQLAlchemy and Alembic': ['alembic', 'sqlalchemy'],
+  });
+  assert.deepEqual(updateBranches.find(branch => branch.groupName === 'SQLAlchemy and Alembic').schedule, config.schedule);
 });
