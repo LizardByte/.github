@@ -20,7 +20,7 @@ dependencies = [
 [dependency-groups]
 banners = [
     "markdown-it-py==4.4.0",
-    "pillow==13.0.0",
+    "pillow==13.1.0",
     "resvg-py==0.6.0",
 ]
 common-lint = [
